@@ -20,6 +20,7 @@ function Hero({ site, icons }) {
         <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }}>
           Field notebook · Powai, Mumbai
         </motion.p>
+        <div className="hero-head">
         <h1 className="hero-name">
           {name.map((w, i) => (
             <span className="line" key={w}>
@@ -27,6 +28,11 @@ function Hero({ site, icons }) {
             </span>
           ))}
         </h1>
+        <motion.img className="hero-photo" src="/assets/images/profile.png" alt="Portrait of Somdeep Kundu"
+          width="150" height="150" decoding="async"
+          initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: .9, delay: .35, ease }} />
+        </div>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .45, ease }}>
           <p className="hero-role"><span>{site.role}</span> <span className="sep">/</span> <span>{site.lab}</span></p>
           <p className="hero-lede">
@@ -137,7 +143,6 @@ function About({ icons }) {
           <figcaption>
             <a href="/assets/files/IndiaAI-ImpactSummit-Somdeep.pdf" target="_blank" rel="noopener">View IndiaAI Summit poster <span aria-hidden="true">↗</span></a>
           </figcaption>
-          <img className="about-portrait" src="/assets/images/profile.png" alt="Portrait of Somdeep Kundu" loading="lazy" />
         </motion.figure>
       </div>
     </section>
