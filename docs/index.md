@@ -93,6 +93,7 @@ body[data-md-color-scheme="slate"]{
       </span>
       <span class="ann-arrow">→</span>
     </a>
+
   </div>
 </section>
 
@@ -104,7 +105,9 @@ body[data-md-color-scheme="slate"]{
     <h1>Somdeep Kundu</h1>
     <p><strong>PhD Scholar, IIT Bombay | RuDRA Lab, C-TARA</strong></p>
     <p><em>Generalised Abstract Spatio-temporal madness</em></p>
+
   </div>
+
 </div>
 
 ---
@@ -112,6 +115,7 @@ body[data-md-color-scheme="slate"]{
 ## About Me
 
 <div class="about-section" markdown>
+
 <div class="about-text" markdown>
 
 I am a PhD Scholar at the Centre for Technology Alternatives for Rural Areas (C-TARA) at Indian Institute of Technology, Bombay, and part of the RuDRA (Rural Data Research Analysis) Lab. Building on my background in Civil Engineering and a PG diploma in Disaster Management with Remote Sensing & GIS from IIRS, ISRO, my work addresses agricultural water optimization for rural Maharashtra, especially for small holding farmers in this extreme times of rainfall vulnerability. My methodology centers on field-operationalizable approaches, learning from bottom up, need assessment then implement hydrological modeling rather than purely theoretical machine learning. By integrating ancient agrometeorology with multimodal satellite data (such as NISAR and Sentinel) and multi-temporal ground-truthing from inhouse built CropView v2.0 app, I utilize Python, QGIS, and Google Earth Engine to translate complex geospatial data into actionable rural applications. 
@@ -121,6 +125,7 @@ I am a PhD Scholar at the Centre for Technology Alternatives for Rural Areas (C-
 <div class="about-image">
   <img src="assets/images/about.png" alt="About">
   <p><a href="https://somdeepkundu.github.io/assets/files/IndiaAI-ImpactSummit-Somdeep.pdf" target="_blank" rel="noopener">View IndiaAI Summit poster →</a></p>
+
 </div>
 
 </div>

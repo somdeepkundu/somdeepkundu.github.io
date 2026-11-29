@@ -11,14 +11,17 @@ hide:
   <span class="badge">Firebase</span>
   <span class="badge">PWA</span>
   <span class="badge">Web Audio API</span>
+
 </div>
 
 A retro arcade shooter set above Mumbai — pilot your spaceship through 10 iconic city landmarks, destroy incoming asteroids, and race for the top of a live global leaderboard. Built entirely in vanilla JavaScript with zero dependencies.
 
 <div class="project-cta-row" markdown>
+
 [🎮 Play Now](https://somdeepkundu.github.io/bombay-asteroids/){ .md-button .md-button--primary target="_blank" }
 [📂 Source Code](https://github.com/somdeepkundu/bombay-asteroids){ .md-button target="_blank" }
 [📺 Watch Interview](http://www.youtube.com/watch?v=4pejCuZ3O9o){ .md-button target="_blank" }
+
 </div>
 
 ![Bombay Asteroids Showcase](../assets/images/bombay-asteroids-showcase.jpg)

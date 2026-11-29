@@ -208,3 +208,9 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Astro site (web/)
+web/node_modules/
+web/dist/
+web/.astro/
+!web/src/lib/

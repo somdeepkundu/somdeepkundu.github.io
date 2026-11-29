@@ -119,9 +119,11 @@ og:
 <p class="fv-pills"><span>Camera · GPS · Compass</span><span>v1.1</span><span>During + after flood</span><span>Works offline</span><span>DRR Day 2026</span></p>
 
 </div>
+
 </div>
 
 <div class="fv-announce" markdown>
+
 <p class="fv-kicker"><span>13 Oct 2026</span> International Day for Disaster Risk Reduction</p>
 
 **We are pleased to announce FloodView** on this year's DRR Day, themed [Resilience Starts at Home](https://www.undrr.org/news/undrr-announces-resilience-starts-home-theme-2026-international-day-disaster-risk-reduction). In a flood, the first people to see the water are the people at home. FloodView lets them record it as data that a flood map can be checked against.
@@ -137,21 +139,26 @@ og:
 - **Open by default.** Free and open source. GeoJSON and CSV open in QGIS, with no account or server.
 
 </details>
+
 </div>
 
 <p class="fv-intro">A field camera for flood ground truthing. One tap saves a geo-tagged photo labelled flooded, waterlogged or dry, with its look direction, ground footprint and the exact spot under the crosshair, so you can mark the waterline from dry ground. After the flood, it records flood marks and damage.</p>
 
 <div class="fv-links" markdown>
+
 [Launch App →](https://somdeepkundu.github.io/floodview/){ .md-button .md-button--primary }
 [Explorer](https://somdeepkundu.github.io/floodview/explorer.html){ .md-button }
 [GitHub](https://github.com/somdeepkundu/floodview){ .md-button }
 [Sibling: CropView](cropview.md){ .md-button }
+
 </div>
 
 <div class="fv-safety" markdown>
+
 :material-alert-outline:
 
 **Stay safe.** Never wade into moving water: 15 cm of fast water can knock an adult over, and 30 cm can carry a car away. The crosshair point is there so you can tag water without standing in it.
+
 </div>
 
 ## In the field
@@ -159,67 +166,83 @@ og:
 <div class="fv-steps" markdown>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">01</span> :material-cellphone-check:
 
 **Open & allow**
 
 Tap “Grant Permissions & Continue” and allow camera, location and motion sensors.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">02</span> :material-clipboard-text-outline:
 
 **Name the survey**
 
 Set the camera height above the ground, or above the water if you're in it, on a boat or on a bridge.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">03</span> :material-crosshairs-gps:
 
 **Wait for GPS**
 
 Stand in the open until the GPS button turns green. Direction off? Tap the compass and draw a figure-8.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">04</span> :material-tag-multiple-outline:
 
 **Set the tags**
 
 Depth, flow, rising or receding, and what's flooded. They stay on until you change them.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">05</span> :material-gesture-tap-button:
 
 **Tap the class**
 
 <b class="fl">FLOODED</b>, <b class="wl">WATERLOGGED</b> or <b class="dr">DRY</b>: one tap saves the photo with that label.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">06</span> :material-vector-polyline:
 
 **Trace the edge**
 
 Switch <b class="ed">〰 Edge</b> on and put the crosshair on the waterline. Walk the boundary from dry ground.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">07</span> :material-pencil-outline:
 
 **Fix on the spot**
 
 On the DATA tab, tap EDIT on any capture to change its class, tags, edge flag or note.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">08</span> :material-share-variant-outline:
 
 **Export & share**
 
 Tap EXPORT ZIP, or SHARE ZIP straight to WhatsApp or Drive. Then open it in the [Explorer](#explorer).
+
 </div>
 
 </div>
@@ -231,27 +254,33 @@ Tap EXPORT ZIP, or SHARE ZIP straight to WhatsApp or Drive. Then open it in the 
 <div class="fv-steps fv-3" markdown>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">📏</span> :material-ruler:
 
 **Flood mark**
 
 The water line left on walls and trees. Note its height above the ground.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">🏚</span> :material-home-alert-outline:
 
 **Damage**
 
 What is damaged (house, road, bridge, crops, embankment, well, power line…) and how bad: minor, major or destroyed.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">✅</span> :material-check-circle-outline:
 
 **Not flooded**
 
 Places that stayed dry. Just as useful for checking a flood map.
+
 </div>
 
 </div>
@@ -263,16 +292,19 @@ Places that stayed dry. Just as useful for checking a flood map.
 <div class="fv-figs" markdown>
 
 <figure markdown>
+
 ![Crosshair point on the waterline](../assets/images/floodview-aim.png)
 <figcaption>The crosshair lands h · tan θ ahead. On the waterline, that spot is the water edge.</figcaption>
 </figure>
 
 <figure markdown>
+
 ![Water edge traced from crosshair points](../assets/images/floodview-edge-trace.png)
 <figcaption>Edge points join in capture order to trace the flood boundary.</figcaption>
 </figure>
 
 <figure markdown>
+
 ![Body-scale water depth](../assets/images/floodview-depth.png)
 <figcaption>Depth on a body scale, or a measured value in cm.</figcaption>
 </figure>
@@ -282,6 +314,7 @@ Places that stayed dry. Just as useful for checking a flood map.
 <p class="fv-note">The crosshair point is most reliable with the phone tilted 40–80° from straight down, the green band on the tilt bar. Each capture also stores its ± uncertainty. Look direction, tilt and footprint use the same sensor code as CropView.</p>
 
 <div class="fv-data" markdown>
+
 <span class="fv-label">Every capture carries</span>
 `flood_class` `water_depth_class` `water_depth_cm` `flow` `level_trend` `flooded_land_cover` `water_edge` `heading_deg` `tilt_deg_from_nadir` `aim_lat` `aim_lon` `aim_uncertainty_m` `gps_accuracy_m`
 
@@ -290,6 +323,7 @@ Places that stayed dry. Just as useful for checking a flood map.
 
 <span class="fv-label">Filename</span>
 `Survey_FV-ID_YYYYMMDDHHMMSS_lat_lon.jpg`
+
 </div>
 
 ## Explorer
@@ -299,51 +333,63 @@ Places that stayed dry. Just as useful for checking a flood map.
 <div class="fv-steps fv-3" markdown>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">01</span> :material-folder-zip-outline:
 
 **Load ZIPs**
 
 Drop one or more ZIPs on the map. Each survey gets its own colour. CropView ZIPs open too.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">02</span> :material-map-marker-radius-outline:
 
 **Read the map**
 
 Click a point to see its photo. Layers: footprints, crosshair points, water-edge trace, arrows, cones, walking path.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">03</span> :material-palette-outline:
 
 **Colour & filter**
 
 Colour points by class, depth, flow, level trend or capture time. Hide a class, or show only edge points.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">04</span> :material-image-multiple-outline:
 
 **Browse & zoom photos**
 
 Open any photo full screen. Pinch, scroll or double-tap to zoom, and drag to look around. On phones, swipe for the next photo.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">05</span> :material-clipboard-check-outline:
 
 **Review**
 
 Fix the class, depth or edge flag in the table, on the map or in the photo viewer. The original field labels stay beside your edits.
+
 </div>
 
 <div class="fv-step" markdown>
+
 <span class="fv-num">06</span> :material-download-outline:
 
 **Export & resume**
 
 Export reviewed points, water edges or a CSV; the GeoJSON opens in QGIS. Reopen the same ZIPs later and your edits come back.
+
 </div>
 
 </div>
