@@ -16,6 +16,7 @@ An agent-based SIR epidemic on the real map of Mumbai, Thane, Navi Mumbai and Mi
 <source src="../../assets/videos/epidemic-sim-brag.mp4" type="video/mp4">
 </video>
 <p>The simulator in 17 seconds: census population, commuting, and what density does to an epidemic.</p>
+
 </div>
 
 <style>

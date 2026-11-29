@@ -10,6 +10,7 @@ A selection of my geospatial and AI projects. Click any card to explore.
 <div class="grid" markdown>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/road-check-card.png)
 
 **[Road Check](road-check.md)**
@@ -19,9 +20,11 @@ Ride a road and see how rough it is. The phone's shake becomes a score for every
 `PWA` `Accelerometer` `GPS` `Road roughness` `Leaflet` `LLM-ready`
 
 [View Project →](road-check.md){ .md-button } [Launch App →](https://somdeepkundu.github.io/geo-dev-skills-bysomdeep/apps/road-check/){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/epidemic-sim-card.jpg)
 
 **[Mumbai Epidemic Simulator](epidemic-sim.md)**
@@ -31,9 +34,11 @@ An epidemic spreading person by person across the real map of Mumbai, Thane and 
 `Agent-based model` `SIR` `Census 2011` `Gravity model` `Semivariogram` `Leaflet`
 
 [View Project →](epidemic-sim.md){ .md-button } [Open Simulator →](https://somdeepkundu.github.io/epidemic-sim/){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/pujo-map-card.jpg)
 
 **[Mumbai Durga Pujo Map](pujo-map.md)** · <span lang="bn">মুম্বাই পুজো পরিক্রমা</span>
@@ -43,9 +48,11 @@ An epidemic spreading person by person across the real map of Mumbai, Thane and 
 `Leaflet` `deck.gl` `Compass` `Geocoding` `Bilingual` `Durga Puja`
 
 [View Project →](pujo-map.md){ .md-button } [Open Map →](https://somdeepkundu.github.io/pujo-map/){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/floodview-card.png)
 
 **[FloodView](floodview.md)**
@@ -55,9 +62,11 @@ A field camera for flood ground truthing. One tap saves a photo labelled flooded
 `PWA` `Flood mapping` `Ground truth` `GPS` `Compass` `Leaflet`
 
 [View Project →](floodview.md){ .md-button } [Launch App →](https://somdeepkundu.github.io/floodview/){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/cropview-card.png)
 
 **[CropView](cropview.md)**
@@ -67,9 +76,11 @@ A field capture app that turns every photo into a mapped ground footprint, with 
 `PWA` `Android` `GPS` `Compass` `Leaflet`
 
 [View Project →](cropview.md){ .md-button } [Launch App →](https://somdeepkundu.github.io/cropview-v3/){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/ibrd-debt-preview.svg)
 
 **[IBRD Debt Visualization](ibrd-debt-visualization.md)**
@@ -79,9 +90,11 @@ Interactive exploration of World Bank debt trajectories (1946–2025) with slope
 `D3.js` `Data Visualization` `Economics` `Interactive` `Responsive`
 
 [Explore Now →](ibrd-debt-visualization.md){ .md-button } [GitHub →](https://github.com/somdeepkundu/ibrd-debt-visualization){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/bombay-asteroids-preview.png)
 
 **[Bombay Asteroids](bombay-asteroids-gallery.md)**
@@ -91,9 +104,11 @@ A high-octane arcade shooter with procedural difficulty scaling. Pilot your spac
 `HTML5` `Canvas` `Web Audio` `Firestore` `PWA`
 
 [View Project →](bombay-asteroids-gallery.md){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/india-ai-impact-summit.jpg)
 
 **[India AI Impact Summit 2026](../assets/files/IndiaAI-ImpactSummit-Somdeep.pdf)**
@@ -103,9 +118,11 @@ Participated in 3 pre-summit events. Selected for HSBC Pune's Deccan Digital Dia
 `AI Research` `India AI` `HSBC` `IIT Bombay`
 
 [View Poster →](../assets/files/IndiaAI-ImpactSummit-Somdeep.pdf){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](../assets/images/alok-kriti-techconnect.jpg)
 
 **[Alok Kriti 2.0](https://ee-kundusomdeeo.projects.earthengine.app/view/alokkriti20)**
@@ -115,9 +132,11 @@ A geospatial app for night lights analysis using Google Earth Engine. Compare ye
 `Google Earth Engine` `JavaScript` `Geospatial` `Remote Sensing`
 
 [Launch App →](https://ee-kundusomdeeo.projects.earthengine.app/view/alokkriti20){ .md-button } [Slides →](../assets/files/Alok-Kriti-2.0.pptx){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](https://github.com/user-attachments/assets/de6b3637-2caf-42c2-9252-329435c065c0)
 
 **[NFHS Spatio-Temporal Data Analysis](https://github.com/somdeepkundu/lisa-moran-nss77)**
@@ -127,9 +146,11 @@ Local and Global Moran's I analysis on NFHS (NSS 77th round) data to uncover spa
 `Python` `LISA` `Moran's I` `Spatial Statistics` `NFHS`
 
 [View on GitHub →](https://github.com/somdeepkundu/lisa-moran-nss77){ .md-button }
+
 </div>
 
 <div class="project-card" markdown>
+
 ![](https://opengraph.githubassets.com/1/somdeepkundu/space-time-statistics)
 
 **[Spatial Process Modelling](https://github.com/somdeepkundu/space-time-statistics)**
@@ -139,6 +160,7 @@ Exploration of space-time statistical methods including variogram modelling, kri
 `R` `Python` `Spatial Statistics` `Geostatistics` `Space-Time`
 
 [View on GitHub →](https://github.com/somdeepkundu/space-time-statistics){ .md-button }
+
 </div>
 
 </div>

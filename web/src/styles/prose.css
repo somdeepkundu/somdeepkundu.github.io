@@ -1,0 +1,64 @@
+/* Markdown pages (publications, experience, contact, project write-ups).
+   .md-typeset is kept as the class name so the per-page styles written for
+   MkDocs Material (CropView, FloodView, Road Check, Pujo Map…) still apply. */
+.md-typeset { font-size: .8rem; line-height: 1.7; color: var(--ink); overflow-wrap: break-word; }
+.md-typeset > :first-child { margin-top: 0; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 { font-family: var(--display); font-weight: 600; color: var(--ink); letter-spacing: -.01em; line-height: 1.2; scroll-margin-top: 84px; }
+.md-typeset h1 { font-size: 2.1rem; margin: 0 0 1.1rem; font-weight: 500; }
+.md-typeset h2 { font-size: 1.25rem; margin: 2.4rem 0 .9rem; position: relative; }
+.md-typeset h2::after { content: ""; display: block; width: 2.4rem; height: 3px; margin-top: .45rem; border-radius: 3px; background: linear-gradient(90deg, var(--paddy), var(--turmeric)); }
+.md-typeset h3 { font-size: .98rem; margin: 1.6rem 0 .5rem; }
+.md-typeset p, .md-typeset ul, .md-typeset ol, .md-typeset table, .md-typeset figure { margin: 0 0 1em; }
+.md-typeset ul, .md-typeset ol { padding-left: 1.3em; }
+.md-typeset li { margin: .25em 0; }
+.md-typeset li::marker { color: var(--soil); }
+.md-typeset a:not(.md-button) { color: var(--monsoon); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--monsoon) 40%, transparent); transition: text-decoration-color .2s; }
+.md-typeset a:not(.md-button):hover { text-decoration-color: currentColor; }
+.md-typeset hr { border: 0; height: 1px; margin: 2rem 0; background: var(--line); }
+.md-typeset img { height: auto; border-radius: 12px; }
+.md-typeset video, .md-typeset iframe { max-width: 100%; border-radius: 12px; }
+.md-typeset code { font-family: var(--mono); font-size: .86em; padding: .1em .38em; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); }
+.md-typeset pre { padding: 1rem 1.1rem; border-radius: 12px; overflow: auto; border: 1px solid var(--line); font-size: .7rem; }
+.md-typeset pre code { padding: 0; border: 0; background: none; }
+.md-typeset blockquote { margin: 1.2rem 0; padding: .2rem 1rem; border-left: 3px solid var(--turmeric); color: var(--ink-2); }
+.md-typeset table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: .74rem; }
+.md-typeset th, .md-typeset td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.md-typeset thead th { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.md-typeset tbody tr { transition: background .2s; }
+.md-typeset tbody tr:hover { background: color-mix(in srgb, var(--turmeric) 8%, transparent); }
+.md-typeset small { font-size: .85em; color: var(--mute); }
+.md-typeset .twemoji { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; color: var(--soil); }
+.md-typeset .twemoji svg, svg.twemoji { fill: currentColor; }
+.md-typeset .md-button { font-size: .7rem; margin: .2rem .3rem .2rem 0; padding: .6rem .95rem; }
+
+/* page frame */
+.page { padding: 48px 0 0; }
+.page .md-typeset { max-width: 820px; margin-inline: auto; }
+.page.wide .md-typeset { max-width: 1000px; }
+.crumbs { max-width: 820px; margin: 0 auto 26px; display: flex; gap: 10px; align-items: center; }
+.page.wide .crumbs { max-width: 1000px; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--ink); }
+
+/* experience timeline */
+.md-typeset .timeline { position: relative; margin: 1.2rem 0 2rem; padding-left: 1.6rem; }
+.md-typeset .timeline::before { content: ""; position: absolute; left: 5px; top: .4rem; bottom: .4rem; width: 2px; background: repeating-linear-gradient(var(--line) 0 6px, transparent 6px 11px); }
+.md-typeset .timeline-entry { position: relative; padding: .2rem 0 1.2rem; }
+.md-typeset .timeline-entry::before { content: ""; position: absolute; left: calc(-1.6rem + 0px); top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--paddy); transition: background .25s, transform .25s; }
+.md-typeset .timeline-entry:hover::before { background: var(--paddy); transform: scale(1.15); }
+.md-typeset .timeline-entry h3 { margin-top: 0; }
+
+/* badges, feature grids, project hero used on a few write-ups */
+.md-typeset .tech-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.2rem; }
+.md-typeset .badge, .chip { display: inline-block; font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
+.md-typeset .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; margin: 1rem 0 1.6rem; }
+.md-typeset .feature-item { padding: 1rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); transition: transform .25s, box-shadow .25s; }
+.md-typeset .feature-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.md-typeset .feature-item h3 { margin-top: 0; }
+.md-typeset .project-cta-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.md-typeset .project-hero { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.md-typeset .project-hero-text { flex: 1; }
+.md-typeset .project-hero-img { flex: 0 0 340px; max-width: 100%; }
+
+/* MkDocs Material layout helpers that a few pages rely on */
+.md-typeset .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }

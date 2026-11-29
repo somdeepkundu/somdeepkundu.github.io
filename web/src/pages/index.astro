@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/react/Home.jsx';
+import '../styles/home.css';
+import { site, skills, social } from '../data/site.js';
+import { projects } from '../data/projects.js';
+import { iconMap } from '../lib/icons.js';
+---
+<Base imageAlt="Somdeep Kundu: geospatial portfolio, map layers of terrain, crops and night lights">
+  <Home client:load site={site} projects={projects} skills={skills} social={social} icons={iconMap()} />
+</Base>

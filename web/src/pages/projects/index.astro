@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectsGrid from '../../components/react/ProjectsGrid.jsx';
+import '../../styles/home.css';
+import { projects, kinds } from '../../data/projects.js';
+---
+<Base title="Projects" description="Geospatial field apps, maps, models and data projects by Somdeep Kundu.">
+  <div class="wrap">
+    <header class="ppage-head">
+      <p class="label">The whole field</p>
+      <h1>Projects</h1>
+      <p>Field apps for farmers and engineers, maps for the city, and a few experiments with data. Pick a plot.</p>
+    </header>
+    <ProjectsGrid client:load projects={projects} kinds={kinds} />
+  </div>
+</Base>

@@ -103,15 +103,18 @@ og:
 <p class="cv-pills"><span>Camera · GPS · Compass</span><span>v3.6</span><span>Web + Android</span></p>
 
 </div>
+
 </div>
 
 <p class="cv-intro">A field capture app that turns every photo into a mapped ground footprint, with its location, look direction and tilt.</p>
 
 <div class="cv-links" markdown>
+
 [Launch App →](https://somdeepkundu.github.io/cropview-v3/){ .md-button .md-button--primary }
 [Data Explorer](https://somdeepkundu.github.io/cropview-v3/cropview-viewer-v2.html){ .md-button }
 [Field Manual (PDF)](../assets/files/CropView_Field_Manual_v3.4.pdf){ .md-button }
 [GitHub](https://github.com/somdeepkundu/cropview-v3){ .md-button }
+
 </div>
 
 ## In the field
@@ -119,67 +122,83 @@ og:
 <div class="cv-steps" markdown>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">01</span> :material-cellphone-check:
 
 **Open & allow**
 
 Tap “Grant Permissions & Continue” and allow camera, location and compass.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">02</span> :material-clipboard-text-outline:
 
 **Start a session**
 
 Name the project. Standing? Keep the camera height at 1.5 m.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">03</span> :material-crosshairs-gps:
 
 **Wait for GPS**
 
 Stand in the open until the GPS button turns blue. Direction off? Tap the compass.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">04</span> :material-sprout-outline:
 
 **Aim**
 
 Tilt until the side bar shows ✓ GOOD. Crop surveys: pick the Kc stage in DATA first.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">05</span> :material-camera-iris:
 
 **Capture**
 
 Hold still and tap CAPTURE. Location, look direction and tilt are saved.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">06</span> :material-map-outline:
 
 **Map**
 
 See your camera POV and ground footprint on the map.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">07</span> :material-package-variant-closed:
 
 **Export**
 
 Before closing, open DATA, scroll down and tap EXPORT ZIP.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">08</span> :material-map-search-outline:
 
 **Explore**
 
 Open the ZIP in the [Data Explorer](#data-explorer), guide below.
+
 </div>
 
 </div>
@@ -189,16 +208,19 @@ Open the ZIP in the [Data Explorer](#data-explorer), guide below.
 <div class="cv-figs" markdown>
 
 <figure markdown>
+
 ![Ground footprint of a capture](../assets/images/cropview-hero.png)
 <figcaption>Each photo is mapped as a ground footprint.</figcaption>
 </figure>
 
 <figure markdown>
+
 ![Camera tilt from nadir](../assets/images/cropview-camera-tilt.png)
 <figcaption>Phone at chest, 28–55° from nadir reads ✓ GOOD.</figcaption>
 </figure>
 
 <figure markdown>
+
 ![Anatomy of a capture](../assets/images/cropview-capture-anatomy.png)
 <figcaption>h: camera height · θ: tilt from nadir.</figcaption>
 </figure>
@@ -206,11 +228,13 @@ Open the ZIP in the [Data Explorer](#data-explorer), guide below.
 </div>
 
 <div class="cv-data" markdown>
+
 <span class="cv-label">Every frame carries</span>
 `lat` `lon` `azimuth` `tilt` `altitude` `acc_h` `fp_w_m` `fp_d_m` `heading_source`
 
 <span class="cv-label">Filename</span>
 `ProjectName_ID_YYYYMMDDHHMMSS_lat_lon.jpg`
+
 </div>
 
 ## Data Explorer
@@ -220,51 +244,63 @@ Open the ZIP in the [Data Explorer](#data-explorer), guide below.
 <div class="cv-steps cv-3" markdown>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">01</span> :material-folder-zip-outline:
 
 **Load ZIPs**
 
 Drop one or more exported ZIPs on the upload box. Each ZIP becomes its own colour-coded set.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">02</span> :material-map-marker-radius-outline:
 
 **Read the map**
 
 Click a point to see its photo and footprint. Switch layers on or off: footprint, azimuth arrow, FOV cone, capture path.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">03</span> :material-palette-outline:
 
 **Colour & align**
 
 Colour points by project, azimuth, tilt, altitude or index. Arrows look off? Turn them with Rotation Offset.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">04</span> :material-image-multiple-outline:
 
 **Browse & zoom photos**
 
 Open any photo full screen. Pinch, scroll or double-tap to zoom, and drag to look around. On phones, swipe for the next photo.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">05</span> :material-tag-outline:
 
 **Annotate**
 
 On the Annotate tab, select points, type a 2-digit class code and tap Apply to selected. 1st digit: crop or land type. 2nd: growth stage.
+
 </div>
 
 <div class="cv-step" markdown>
+
 <span class="cv-num">06</span> :material-download-outline:
 
 **Export & resume**
 
 Export Annotated GeoJSON; it opens in QGIS. Import it later to pick up where you left off.
+
 </div>
 
 </div>

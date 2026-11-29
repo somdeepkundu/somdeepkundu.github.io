@@ -123,21 +123,26 @@ og:
 <p class="rc-pills"><span>Accelerometer · GPS</span><span>v0.2.0</span><span>20 m stretches</span><span>Works offline</span><span>Experimental</span></p>
 
 </div>
+
 </div>
 
 <p class="rc-intro">A phone web app that logs how rough the road is while you ride a motorbike, scooter, bicycle or car. It turns the phone's shake into a roughness score for every 20 m of road, marks sharp bumps, and colours the route on a map. One ZIP holds everything, including a ready brief for an LLM to look up road types, surfaces and speed breakers and make a report poster.</p>
 
 <div class="rc-links" markdown>
+
 [Launch App →](https://somdeepkundu.github.io/geo-dev-skills-bysomdeep/apps/road-check/){ .md-button .md-button--primary }
 [GitHub](https://github.com/somdeepkundu/geo-dev-skills-bysomdeep/tree/main/apps/road-check){ .md-button }
 [Sibling: CropView](cropview.md){ .md-button }
 [Sibling: FloodView](floodview.md){ .md-button }
+
 </div>
 
 <div class="rc-safety" markdown>
+
 :material-alert-outline:
 
 **Ride first, data second.** Set the app up while you are stopped, then don't touch the phone on the move. Use a proper handlebar mount, never a hand.
+
 </div>
 
 ## On the ride
@@ -145,67 +150,83 @@ og:
 <div class="rc-steps" markdown>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">01</span> :material-cellphone-arrow-down:
 
 **Open once online**
 
 Open the app with internet once. It then works with no network, and can be added to the home screen.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">02</span> :material-map-outline:
 
 **Save the map**
 
 At home on wifi, tap “Save the map around me” for about 1.5 km of street map to use offline.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">03</span> :material-motorbike:
 
 **Pick vehicle & mount**
 
 Choose the vehicle and where the phone sits. A handlebar mount gives the cleanest data; a pocket adds your own movement.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">04</span> :material-play-circle-outline:
 
 **Start ride**
 
 Allow location and motion. Wait for “logging” and a GPS figure of ±10 m or better.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">05</span> :material-brightness-4:
 
 **Dim screen**
 
 A locked phone stops the sensors, so the screen stays on but goes black and ignores touches. Hold the ring 2 s to wake it.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">06</span> :material-flag-checkered:
 
 **End ride**
 
 Tap End twice. The summary shows distance, share of each road class, and the roughest stretches.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">07</span> :material-folder-zip-outline:
 
 **Export ZIP**
 
 GeoJSON and CSV for QGIS, the raw readings, <code>datapackage.json</code> and <code>PROMPT.md</code>.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">08</span> :material-robot-outline:
 
 **Ask an LLM**
 
 Tap “Copy LLM prompt”, or hand over the ZIP. The brief asks for a road-type analysis and a report poster.
+
 </div>
 
 </div>
@@ -227,32 +248,39 @@ Tap “Copy LLM prompt”, or hand over the ZIP. The brief asks for a road-type 
 <div class="rc-steps rc-3" markdown>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">169</span> :material-check-all:
 
 **Automated tests pass**
 
 Checks on the maths and in a real browser, including a full ride with the network switched off.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">±5%</span> :material-angle-acute:
 
 **Any phone angle**
 
 Against known vibration, with the phone tilted six ways, readings stay within 5%.
+
 </div>
 
 <div class="rc-step" markdown>
+
 <span class="rc-num">3</span> :material-map-marker-path:
 
 **Field rides**
 
 Validated in rural Bengal and Mumbai. Rides in Delhi–Noida are going on.
+
 </div>
 
 </div>
 
 <figure markdown>
+
 ![Bench test: measured against true vibration](../assets/images/road-check-bench.png){ style="max-width:460px" }
 <figcaption>Bench test: every reading sits on the 1:1 line whatever the phone's angle.</figcaption>
 </figure>
@@ -269,6 +297,7 @@ Validated in rural Bengal and Mumbai. Rides in Delhi–Noida are going on.
 ## In the ZIP
 
 <div class="rc-data" markdown>
+
 <span class="rc-label">Every 20 m stretch carries</span>
 `index` `class` `rms_v` `peak_v` `rms_lateral` `bumps` `speed_kmh` `heading_deg` `curve_radius_gps_m` `curve_radius_gyro_m` `rate_hz` `gps_acc_max_m` `flags`
 
@@ -277,10 +306,13 @@ Validated in rural Bengal and Mumbai. Rides in Delhi–Noida are going on.
 
 <span class="rc-label">The LLM brief asks for</span>
 `OSM road type & surface` `speed breakers` `rain` `ranked stretches` `report poster`
+
 </div>
 
 <div class="rc-qr" markdown>
+
 ![QR code for Road Check](../assets/images/road-check-qr.png)
+
 </div>
 <p class="rc-note">Scan to open on a phone. Works on Android Chrome; on iPhone, Safari asks for motion permission when you start.</p>
 
