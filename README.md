@@ -31,7 +31,7 @@ npm run dev      # http://localhost:4321
 ```
 
 ## Versions
-* `mkdocs-v1` (git tag): the last MkDocs version of the site. To look at it: `git checkout mkdocs-v1`.
+* `mkdocs-v1` (branch): the last MkDocs version of the site, kept frozen. To look at it: `git checkout mkdocs-v1`. Tip: on GitHub you can also make a tag or Release from it.
   To go back to it for good, restore `mkdocs.yml`, `requirements.txt`, `overrides/` and the old
   `.github/workflows/deploy.yml` from that tag.
 <!---

@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 # Builds the Astro + React site in web/ and publishes it to the gh-pages branch,
 # the same branch MkDocs used, so the GitHub Pages settings do not change.
-# To go back to the MkDocs site: check out the tag mkdocs-v1 (see README).
+# To go back to the MkDocs site: check out the branch mkdocs-v1 (see README).
 on:
   push:
     branches:
