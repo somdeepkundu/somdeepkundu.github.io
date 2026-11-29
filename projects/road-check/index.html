@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Road Check · Somdeep Kundu</title><meta name="description" content="A phone web app that logs road roughness while you ride: a score for every 20 m, sharp bumps, a coloured map and an LLM-ready ZIP. Works offline."><meta name="author" content="Somdeep Kundu"><link rel="canonical" href="https://somdeepkundu.github.io/projects/road-check/"><link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png"><link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Somdeep Kundu - Geospatial Portfolio"><meta property="og:title" content="Road Check · Somdeep Kundu"><meta property="og:description" content="A phone web app that logs road roughness while you ride: a score for every 20 m, sharp bumps, a coloured map and an LLM-ready ZIP. Works offline."><meta property="og:url" content="https://somdeepkundu.github.io/projects/road-check/"><meta property="og:image" content="https://somdeepkundu.github.io/assets/images/road-check-card.png"><meta property="og:image:alt" content="Road Check · Somdeep Kundu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Road Check · Somdeep Kundu"><meta name="twitter:description" content="A phone web app that logs road roughness while you ride: a score for every 20 m, sharp bumps, a coloured map and an LLM-ready ZIP. Works offline."><meta name="twitter:image" content="https://somdeepkundu.github.io/assets/images/road-check-card.png"><meta name="theme-color" content="#f7f2e8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>
+    // Set the colour scheme before first paint. Same attribute MkDocs Material used,
+    // so the per-project page styles keep working in dark mode.
+    (function () {
+      function pick() {
+        var s = null;
+        try { s = localStorage.getItem('scheme'); } catch (e) {}
+        return s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'slate' : 'default');
+      }
+      window.__applyScheme = function (s) {
+        s = s || pick();
+        document.documentElement.setAttribute('data-md-color-scheme', s);
+        if (document.body) document.body.setAttribute('data-md-color-scheme', s);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = s === 'slate' ? '#15130f' : '#f7f2e8';
+      };
+      window.__applyScheme();
+      document.addEventListener('DOMContentLoaded', function () { window.__applyScheme(); });
+      document.addEventListener('astro:after-swap', function () { window.__applyScheme(); });
+    })();
+  </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BknrYL1v.css"><style>[data-astro-transition-scope="astro-uotb56u2-2"] { view-transition-name: main; }@layer astro { ::view-transition-old(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="site-header" data-astro-transition-persist="astro-lizqkyun-1"> <div class="wrap"> <a class="brand" href="/" aria-label="Somdeep Kundu, home"> <img src="/assets/images/logo.svg" alt="" width="28" height="28"> <span>somdeep</span> </a> <nav class="nav" id="nav" aria-label="Main"> <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/publications/">Publications</a><a href="/experience/">Experience</a><a href="/contact/">Contact</a> </nav> <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark"> <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg> <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg> </button> <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg> </button> </div> </header> <main id="main" data-astro-transition-scope="astro-uotb56u2-2">  <div class="page wrap wide"> <p class="crumbs label"><a href="/projects/">All projects</a></p> <article class="md-typeset"> <style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+/* FloodView page only: app font (Comfortaa) and monsoon palette, with a silt accent.
+   Same structure as the CropView page (cv-*), scoped under .rc-page. */
+.rc-page{--rc-navy:#1b1d1a;--rc-sky:#f2b84b;--rc-river:#1f4d3a;--rc-deep:#1f4d3a;--rc-teal:#c2410c;--rc-silt:#8a6a45;--rc-sand:#d8c39a;--rc-edge:#e2549a;--rc-paper:#f6f9fb;--rc-line:#d9e3ea;--rc-ink:#14212b;--rc-mute:#5b6875;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--rc-ink)}
+[data-md-color-scheme="slate"] .rc-page{--rc-paper:#0e1628;--rc-line:#24304a;--rc-ink:#e8f0fe;--rc-mute:#9fb0c3;--rc-river:#f2b84b;--rc-silt:#d8c39a;--rc-edge:#f472b6}
+.md-typeset .rc-page p,.md-typeset .rc-page li,.md-typeset .rc-page figcaption{font-family:inherit}
+.md-typeset .rc-page h2{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-weight:700;font-size:1.1rem;color:var(--rc-ink);margin:2.2rem 0 .2rem}
+.md-typeset .rc-page h2::after,[data-md-color-scheme="slate"] .md-typeset .rc-page h2::after{width:3rem;background:linear-gradient(90deg,var(--rc-deep),var(--rc-sky),var(--rc-teal),var(--rc-silt))}
+.md-typeset .rc-page .rc-sub{margin:.55rem 0 0;font-size:.74rem;color:var(--rc-mute)}
+.md-typeset .rc-page a:not(.md-button):not(.md-tabs__link):not(.md-nav__link):not(.md-footer__link):not(.md-source__link):not(.md-header__button){color:var(--rc-river)!important;text-decoration-color:rgba(31,77,58,.35)}
+[data-md-color-scheme="slate"] .md-typeset .rc-page a:not(.md-button):not(.md-tabs__link):not(.md-nav__link):not(.md-footer__link):not(.md-source__link):not(.md-header__button){color:var(--rc-sky)!important;text-decoration-color:rgba(242,184,75,.4)}
+/* hero: app navy with two rows of waves and a water-to-silt band */
+.rc-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.25rem;padding:1.5rem 1.7rem 2.7rem;margin:0 0 1.3rem;border-radius:16px;background:radial-gradient(130% 160% at 0% 0%,#2b3a2f 0%,#22261f 55%,#1b1d1a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -26px rgba(7,13,28,.8)}
+.rc-hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#1f4d3a,#f2b84b,#c2410c,#8a6a45)}
+.rc-hero::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:40px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40' viewBox='0 0 48 40'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 14 Q12 6 24 14 T48 14' stroke='%23bae6fd' stroke-width='1.6'/%3E%3Cpath d='M0 28 Q12 20 24 28 T48 28' stroke='%237dd3fc' stroke-width='1.3' stroke-opacity='.6'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom left/48px 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.md-typeset .rc-hero>p{margin:0;flex:none;position:relative;z-index:1}
+.rc-hero-text{position:relative;z-index:1}
+.rc-hero-text::before{content:"";position:absolute;inset:-3rem -40vw auto auto;width:22rem;height:14rem;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(242,184,75,.12),transparent);pointer-events:none}
+.md-typeset .rc-hero img.rc-logo{display:block;width:78px;height:78px;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3),0 10px 28px -6px rgba(242,184,75,.4)}
+.md-typeset .rc-hero h1.rc-wordmark{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-weight:700;font-size:2.2rem;line-height:1.1;margin:0;color:#f2b84b;letter-spacing:.01em}
+.md-typeset .rc-hero .rc-tagline{margin:.3rem 0 0;color:#d9d3c3;font-size:.8rem}
+.md-typeset .rc-hero .rc-pills{margin:.6rem 0 0}
+.rc-pills span{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ece4cf;border:1px solid rgba(242,184,75,.35);border-radius:999px;padding:.14rem .62rem;margin:0 .35rem .3rem 0;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:520px){.rc-hero{flex-direction:column;align-items:flex-start;padding:1.2rem 1.2rem 2.7rem}}
+.md-typeset .rc-page .rc-intro{font-size:.82rem;line-height:1.6}
+/* glass: translucent tiles with a top highlight, a faint sky/teal glow behind the top of the page */
+.rc-page{position:relative;isolation:isolate;--rc-glass:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.54));--rc-gedge:rgba(20,60,90,.13);--rc-shine:inset 0 1px 0 rgba(255,255,255,.9);--rc-gdrop:0 10px 28px -20px rgba(20,45,70,.45)}
+[data-md-color-scheme="slate"] .rc-page{--rc-glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));--rc-gedge:rgba(255,255,255,.09);--rc-shine:inset 0 1px 0 rgba(255,255,255,.07);--rc-gdrop:0 14px 30px -22px rgba(0,0,0,.9)}
+.rc-page::before{content:"";position:absolute;inset:0 0 auto;height:min(70vh,640px);z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent);
+  background:radial-gradient(60% 50% at 10% 0%,rgba(242,184,75,.08),transparent 70%),radial-gradient(55% 45% at 95% 30%,rgba(194,65,12,.06),transparent 70%)}
+/* buttons */
+.md-typeset .rc-page .md-button{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.02em;border-radius:999px;padding:.5em 1.2em;margin:0 .35rem .45rem 0;color:var(--rc-ink);border:1.5px solid var(--rc-gedge);background:var(--rc-glass);box-shadow:var(--rc-shine)}
+.md-typeset .rc-page .md-button:hover{box-shadow:var(--rc-shine),0 6px 18px rgba(31,77,58,.16);border-color:var(--rc-sky);color:var(--rc-ink)}
+.md-typeset .rc-page .md-button--primary,[data-md-color-scheme="slate"] .md-typeset .rc-page .md-button--primary{background:linear-gradient(180deg,#2b3a2f,#1b1d1a);border-color:#1b1d1a;color:#f2b84b;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px -10px rgba(242,184,75,.5)}
+[data-md-color-scheme="slate"] .md-typeset .rc-page .md-button--primary{border-color:#f2b84b}
+.md-typeset .rc-page .md-button--primary:hover{border-color:#f2b84b;color:#c7bfa6}
+[data-md-color-scheme="slate"] .md-typeset .rc-page .md-button:not(.md-button--primary){color:var(--rc-ink)}
+[data-md-color-scheme="slate"] .md-typeset .rc-page .md-button:not(.md-button--primary):hover{color:#fff;border-color:var(--rc-sky)}
+/* safety note */
+.rc-safety{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0 .4rem;padding:.75rem .95rem;border-radius:14px;background:rgba(251,191,36,.09);border:1px solid rgba(217,119,6,.32);box-shadow:var(--rc-shine)}
+.md-typeset .rc-safety p{margin:0;font-size:.7rem;line-height:1.65;color:#6b4206}
+.md-typeset .rc-safety strong{color:#9a5b05}
+[data-md-color-scheme="slate"] .rc-safety{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.28)}
+[data-md-color-scheme="slate"] .md-typeset .rc-safety p{color:#fcd9a0}
+[data-md-color-scheme="slate"] .md-typeset .rc-safety strong{color:#fbbf24}
+.rc-safety .twemoji{color:#d97706;flex:none;margin-top:.1rem}
+/* step tiles */
+.rc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:.9rem 0 .4rem}
+.rc-steps.rc-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.rc-steps,.rc-steps.rc-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.rc-steps,.rc-steps.rc-3{grid-template-columns:1fr}}
+.rc-step{background:var(--rc-glass);border:1px solid var(--rc-gedge);border-radius:14px;padding:.8rem .95rem .85rem;box-shadow:var(--rc-shine),var(--rc-gdrop);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.rc-step:hover{border-color:var(--rc-sky);transform:translateY(-2px);box-shadow:var(--rc-shine),0 16px 32px -20px rgba(242,184,75,.4)}
+.md-typeset .rc-step p{margin:.25rem 0 0;font-size:.68rem;line-height:1.6;color:var(--rc-mute)}
+.md-typeset .rc-step p:first-child{display:flex;justify-content:space-between;align-items:center;margin:0}
+.md-typeset .rc-step p strong{color:var(--rc-ink);font-size:.78rem;font-weight:700}
+.rc-num{font-size:.62rem;font-weight:700;letter-spacing:.1em;color:var(--rc-silt)}
+.md-typeset .rc-step .twemoji{color:var(--rc-river)}
+.md-typeset .rc-step b.fl{color:#2563eb}.md-typeset .rc-step b.wl{color:#0d9488}.md-typeset .rc-step b.dr{color:#b45309}.md-typeset .rc-step b.ed{color:var(--rc-edge)}
+[data-md-color-scheme="slate"] .md-typeset .rc-step b.fl{color:#60a5fa}[data-md-color-scheme="slate"] .md-typeset .rc-step b.wl{color:#2dd4bf}[data-md-color-scheme="slate"] .md-typeset .rc-step b.dr{color:#fbbf24}
+/* figures (always on light paper so the line drawings read in both themes) */
+.rc-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:.9rem 0 1.2rem}
+@media (max-width:900px){.rc-figs{grid-template-columns:1fr}}
+.md-typeset .rc-figs figure{width:auto;max-width:none;margin:0;padding:.7rem .7rem .6rem;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(246,249,251,.92));border:1px solid var(--rc-gedge);border-radius:14px;box-shadow:var(--rc-shine),var(--rc-gdrop)}
+.md-typeset .rc-figs figure img{width:100%;height:190px;object-fit:contain}
+.md-typeset .rc-figs figcaption{max-width:none;margin:.45rem 0 0;font-size:.62rem;font-style:normal;color:#4f5d68}
+/* data chips */
+.rc-data{margin:.3rem 0 .6rem}
+.md-typeset .rc-data p{margin:0 0 .75rem}
+.rc-label{display:block;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rc-silt);margin-bottom:.35rem}
+.md-typeset .rc-page code{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-weight:600;font-size:.62rem;border-radius:999px;padding:.12rem .6rem;margin:0 .15rem .3rem 0;display:inline-block;background:var(--rc-glass);border:1px solid var(--rc-gedge);color:var(--rc-ink)}
+.md-typeset .rc-page kbd{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:.6rem;font-weight:700;border-radius:6px;padding:.1rem .45rem;background:var(--rc-glass);border:1px solid var(--rc-gedge);box-shadow:0 1px 0 var(--rc-line);color:var(--rc-ink)}
+.md-typeset .rc-page .rc-keys{font-size:.66rem;color:var(--rc-mute);margin:.7rem 0 0}
+.md-typeset .rc-page .rc-note{font-size:.7rem;line-height:1.65;color:var(--rc-mute)}
+.md-typeset .rc-page .rc-foot{font-size:.7rem;color:var(--rc-mute)}
+.md-typeset .rc-page hr{border-bottom-color:var(--rc-line)}
+/* DRR Day 2026 announcement */
+.rc-announce{position:relative;margin:0 0 1.1rem;padding:.9rem 1.05rem .85rem 1.25rem;border-radius:14px;background:var(--rc-glass);border:1px solid rgba(217,119,6,.28);box-shadow:var(--rc-shine),var(--rc-gdrop);overflow:hidden}
+.rc-announce::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#fbbf24,#f2b84b)}
+[data-md-color-scheme="slate"] .rc-announce{border-color:rgba(251,191,36,.25)}
+.md-typeset .rc-announce p{margin:.45rem 0 0;font-size:.74rem;line-height:1.65}
+.md-typeset .rc-announce p.rc-kicker{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a5b05}
+[data-md-color-scheme="slate"] .md-typeset .rc-announce p.rc-kicker{color:#fcd34d}
+.rc-kicker span{background:#fbbf24;color:#1b1d1a;border-radius:999px;padding:.12rem .55rem;letter-spacing:.1em}
+.md-typeset .rc-announce details.rc-why{margin:.6rem 0 0;border:none;box-shadow:none;background:none;padding:0;font-size:.72rem}
+.md-typeset .rc-announce details.rc-why>summary{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rc-gedge);background:var(--rc-glass);box-shadow:var(--rc-shine);font-size:.66rem;font-weight:700;color:var(--rc-ink)}
+.md-typeset .rc-announce details.rc-why>summary::-webkit-details-marker{display:none}
+.md-typeset .rc-announce details.rc-why>summary::before,.md-typeset .rc-announce details.rc-why>summary::after{display:none}
+.md-typeset .rc-announce details.rc-why>summary .rc-chev{display:inline-block;transition:transform .2s ease;color:var(--rc-river)}
+.md-typeset .rc-announce details.rc-why[open]>summary .rc-chev{transform:rotate(90deg)}
+.md-typeset .rc-announce details.rc-why ul{margin:.6rem 0 0 1rem}
+.md-typeset .rc-announce details.rc-why li{font-size:.7rem;line-height:1.6;margin-bottom:.3rem}
+@media (prefers-reduced-transparency:reduce){.rc-pills span{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.rc-figs.rc-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md-typeset .rc-figs figure img{height:auto;max-height:300px}
+.md-typeset .rc-poster img{width:100%;border-radius:12px;border:1px solid var(--rc-gedge)}
+.md-typeset .rc-page table{font-size:.66rem}
+.md-typeset .rc-qr img{width:150px;border-radius:12px;background:#fff;padding:6px}
+</style>
+<div class="rc-page" markdown="">
+<div class="rc-hero" markdown="">
+<p><img src="/assets/images/road-check-icon.png" alt="Road Check logo" class="rc-logo"></p>
+<div class="rc-hero-text" markdown="">
+<h1 class="rc-wordmark" id="road-check">Road Check</h1>
+<p class="rc-tagline">How rough is the road? Ride it and find out.</p>
+<p class="rc-pills"><span>Accelerometer · GPS</span><span>v0.2.0</span><span>20 m stretches</span><span>Works offline</span><span>Experimental</span></p>
+</div>
+</div>
+<p class="rc-intro">A phone web app that logs how rough the road is while you ride a motorbike, scooter, bicycle or car. It turns the phone's shake into a roughness score for every 20 m of road, marks sharp bumps, and colours the route on a map. One ZIP holds everything, including a ready brief for an LLM to look up road types, surfaces and speed breakers and make a report poster.</p>
+<div class="rc-links" markdown="">
+<p><a href="https://somdeepkundu.github.io/geo-dev-skills-bysomdeep/apps/road-check/" class="md-button md-button--primary">Launch App →</a>
+<a href="https://github.com/somdeepkundu/geo-dev-skills-bysomdeep/tree/main/apps/road-check" class="md-button">GitHub</a>
+<a href="/projects/cropview/" class="md-button">Sibling: CropView</a>
+<a href="/projects/floodview/" class="md-button">Sibling: FloodView</a></p>
+</div>
+<div class="rc-safety" markdown="">
+<p><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M12 2L1 21h22M12 6l7.53 13H4.47M11 10v4h2v-4m-2 6v2h2v-2"></path></svg></p>
+<p><strong>Ride first, data second.</strong> Set the app up while you are stopped, then don't touch the phone on the move. Use a proper handlebar mount, never a hand.</p>
+</div>
+<h2 id="on-the-ride">On the ride</h2>
+<div class="rc-steps" markdown="">
+<div class="rc-step" markdown="">
+<p><span class="rc-num">01</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2m0 18H7V5h10zm-1-6h-3V8h-2v5H8l4 4z"></path></svg></p>
+<p><strong>Open once online</strong></p>
+<p>Open the app with internet once. It then works with no network, and can be added to the home screen.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">02</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="m20.5 3l-.16.03L15 5.1L9 3L3.36 4.9c-.21.07-.36.25-.36.48V20.5a.5.5 0 0 0 .5.5l.16-.03L9 18.9l6 2.1l5.64-1.9c.21-.07.36-.25.36-.48V3.5a.5.5 0 0 0-.5-.5M10 5.47l4 1.4v11.66l-4-1.4zm-5 .99l3-1.01v11.7l-3 1.16zm14 11.08l-3 1.01V6.86l3-1.16z"></path></svg></p>
+<p><strong>Save the map</strong></p>
+<p>At home on wifi, tap “Save the map around me” for about 1.5 km of street map to use offline.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">03</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="m17.42 10l-4.01-4H9v2h3.59l2 2H6.5C4 10 2 12 2 14.5S4 19 6.5 19c2.22 0 4.06-1.62 4.42-3.73L13.04 14c-.04.17-.04.33-.04.5c0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5s-2-4.5-4.5-4.5m-8.66 5.26C8.5 16.27 7.58 17 6.47 17a2.5 2.5 0 0 1 0-5c1.12 0 2.03.74 2.37 1.75H6v1.5zM17.47 17a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 1 2.5 2.5a2.5 2.5 0 0 1-2.5 2.5"></path></svg></p>
+<p><strong>Pick vehicle &#x26; mount</strong></p>
+<p>Choose the vehicle and where the phone sits. A handlebar mount gives the cleanest data; a pocket adds your own movement.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">04</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5l6-4.5l-6-4.5z"></path></svg></p>
+<p><strong>Start ride</strong></p>
+<p>Allow location and motion. Wait for “logging” and a GPS figure of ±10 m or better.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">05</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6a6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69L8.69 4H4v4.69L.69 12L4 15.31V20h4.69L12 23.31L15.31 20H20v-4.69L23.31 12z"></path></svg></p>
+<p><strong>Dim screen</strong></p>
+<p>A locked phone stops the sensors, so the screen stays on but goes black and ignores touches. Hold the ring 2 s to wake it.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">06</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M14.4 6H20v10h-7l-.4-2H7v7H5V4h9zm-.4 8h2v-2h2v-2h-2V8h-2v2l-1-2V6h-2v2H9V6H7v2h2v2H7v2h2v-2h2v2h2v-2l1 2zm-3-4V8h2v2zm3 0h2v2h-2z"></path></svg></p>
+<p><strong>End ride</strong></p>
+<p>Tap End twice. The summary shows distance, share of each road class, and the roughest stretches.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">07</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m0 12h-4v-2h-2v2H4V8h10v2h2V8h4zm-4-6v-2h2v2zm-2 0h2v2h-2zm4 4h-2v-2h2z"></path></svg></p>
+<p><strong>Export ZIP</strong></p>
+<p>GeoJSON and CSV for QGIS, the raw readings, <code>datapackage.json</code> and <code>PROMPT.md</code>.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">08</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M17.5 15.5c0 1.11-.89 2-2 2s-2-.89-2-2s.9-2 2-2s2 .9 2 2m-9-2c-1.1 0-2 .9-2 2s.9 2 2 2s2-.89 2-2s-.89-2-2-2M23 15v3c0 .55-.45 1-1 1h-1v1c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2v-1H2c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h1c0-3.87 3.13-7 7-7h1V5.73c-.6-.34-1-.99-1-1.73c0-1.1.9-2 2-2s2 .9 2 2c0 .74-.4 1.39-1 1.73V7h1c3.87 0 7 3.13 7 7h1c.55 0 1 .45 1 1m-2 1h-2v-2c0-2.76-2.24-5-5-5h-4c-2.76 0-5 2.24-5 5v2H3v1h2v3h14v-3h2z"></path></svg></p>
+<p><strong>Ask an LLM</strong></p>
+<p>Tap “Copy LLM prompt”, or hand over the ZIP. The brief asks for a road-type analysis and a report poster.</p>
+</div>
+</div>
+<h2 id="how-it-scores-the-road">How it scores the road</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertical shake</strong></td>
+<td>The phone's acceleration is projected on a slowly averaged gravity direction, so the phone can sit at any angle.</td>
+</tr>
+<tr>
+<td><strong>20 m stretches</strong></td>
+<td>The ride is cut by distance, not time, interpolated between GPS fixes. Each stretch gets <code>rms_v</code>, <code>peak_v</code>, bumps, speed and curve.</td>
+</tr>
+<tr>
+<td><strong>Speed-adjusted index</strong></td>
+<td><code>rms_v × (30 km/h ÷ speed)</code>. Classes: smooth &#x3C; 1.0 · fair &#x3C; 2.0 · rough &#x3C; 3.5 · very rough.</td>
+</tr>
+<tr>
+<td><strong>No guessing</strong></td>
+<td>Below 10 km/h, under 20 readings a second, or with weak GPS, a stretch is left unscored (empty, never 0). Standing still is trimmed.</td>
+</tr>
+<tr>
+<td><strong>Sharp bumps</strong></td>
+<td>Peaks over 4 m/s², merged within 0.25 s, saved as points.</td>
+</tr>
+</tbody>
+</table>
+<p class="rc-note">Raw readings are kept in 10 s chunks on the phone, either all of them or a rolling window of the last 5 or 30 minutes plus ±2 s around every bump. Nothing leaves the phone until you export.</p>
+<h2 id="validation">Validation</h2>
+<div class="rc-steps rc-3" markdown="">
+<div class="rc-step" markdown="">
+<p><span class="rc-num">169</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M.41 13.41L6 19l1.41-1.42L1.83 12m20.41-6.42L11.66 16.17L7.5 12l-1.43 1.41L11.66 19l12-12M18 7l-1.41-1.42l-6.35 6.35l1.42 1.41z"></path></svg></p>
+<p><strong>Automated tests pass</strong></p>
+<p>Checks on the maths and in a real browser, including a full ride with the network switched off.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">±5%</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M20 19H4.09L14.18 4.43l1.64 1.14l-4.54 6.56c1.61.83 2.72 2.49 2.72 4.41c0 .16 0 .31-.03.46H20zM7.91 17h4.05c.04-.15.04-.3.04-.46c0-1.26-.76-2.32-1.86-2.76z"></path></svg></p>
+<p><strong>Any phone angle</strong></p>
+<p>Against known vibration, with the phone tilted six ways, readings stay within 5%.</p>
+</div>
+<div class="rc-step" markdown="">
+<p><span class="rc-num">3</span> <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M18 15a3 3 0 0 1 3 3a3 3 0 0 1-3 3a2.99 2.99 0 0 1-2.83-2H14v-2h1.17c.41-1.17 1.52-2 2.83-2m0 2a1 1 0 0 0-1 1a1 1 0 0 0 1 1a1 1 0 0 0 1-1a1 1 0 0 0-1-1m0-9a1.43 1.43 0 0 0 1.43-1.43a1.43 1.43 0 1 0-2.86 0A1.43 1.43 0 0 0 18 8m0-5.43a4 4 0 0 1 4 4C22 9.56 18 14 18 14s-4-4.44-4-7.43a4 4 0 0 1 4-4M8.83 17H10v2H8.83A2.99 2.99 0 0 1 6 21a3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V14h2v1.17c.85.3 1.53.98 1.83 1.83M6 17a1 1 0 0 0-1 1a1 1 0 0 0 1 1a1 1 0 0 0 1-1a1 1 0 0 0-1-1M6 3a3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83V10H5V8.83A2.99 2.99 0 0 1 3 6a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1a1 1 0 0 0 1 1a1 1 0 0 0 1-1a1 1 0 0 0-1-1m5 14v-2h2v2zm-4-6H5v-2h2z"></path></svg></p>
+<p><strong>Field rides</strong></p>
+<p>Validated in rural Bengal and Mumbai. Rides in Delhi–Noida are going on.</p>
+</div>
+</div>
+<figure markdown="">
+<p><img src="/assets/images/road-check-bench.png" alt="Bench test: measured against true vibration" class="" style="max-width:460px"></p>
+<figcaption>Bench test: every reading sits on the 1:1 line whatever the phone's angle.</figcaption>
+</figure>
+<h2 id="who-it-helps">Who it helps</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Road policy makers &#x26; PWD / PMGSY engineers</strong></td>
+<td>A cheap, repeatable roughness map to rank repairs and check new roads after handover.</td>
+</tr>
+<tr>
+<td><strong>Municipalities &#x26; panchayats</strong></td>
+<td>Evidence for budget asks, ward by ward or village by village.</td>
+</tr>
+<tr>
+<td><strong>Researchers</strong></td>
+<td>Open, explained data for road, transport and rural-access studies.</td>
+</tr>
+<tr>
+<td><strong>Riders &#x26; citizens</strong></td>
+<td>Rough stretches and speed breakers mapped from an everyday phone.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-the-zip">In the ZIP</h2>
+<div class="rc-data" markdown="">
+<p><span class="rc-label">Every 20 m stretch carries</span>
+<code>index</code> <code>class</code> <code>rms_v</code> <code>peak_v</code> <code>rms_lateral</code> <code>bumps</code> <code>speed_kmh</code> <code>heading_deg</code> <code>curve_radius_gps_m</code> <code>curve_radius_gyro_m</code> <code>rate_hz</code> <code>gps_acc_max_m</code> <code>flags</code></p>
+<p><span class="rc-label">Files</span>
+<code>data/*_segments.geojson</code> <code>data/*_segments.csv</code> <code>data/*_bumps.geojson</code> <code>raw/*_raw.csv</code> <code>ride.json</code> <code>datapackage.json</code> <code>PROMPT.md</code> <code>README.txt</code></p>
+<p><span class="rc-label">The LLM brief asks for</span>
+<code>OSM road type &#x26; surface</code> <code>speed breakers</code> <code>rain</code> <code>ranked stretches</code> <code>report poster</code></p>
+</div>
+<div class="rc-qr" markdown="">
+<p><img src="/assets/images/road-check-qr.png" alt="QR code for Road Check"></p>
+</div>
+<p class="rc-note">Scan to open on a phone. Works on Android Chrome; on iPhone, Safari asks for motion permission when you start.</p>
+<hr>
+<p class="rc-foot">Made by <a href="https://somdeepkundu.github.io/">Somdeep Kundu</a> with ❤️ at RuDRA Lab, C-TARA, IIT Bombay · Built on the phone-field-sensors skill · MIT License</p>
+</div> </article> </div>  </main> <footer class="site-footer"> <div class="furrows" aria-hidden="true"></div> <div class="wrap"> <span>© 2026 Somdeep Kundu · RuDRA Lab, C-TARA, IIT Bombay</span> <span class="coords" title="IIT Bombay, Powai">19.1334° N · 72.9133° E</span> <div class="social"> <a href="https://github.com/somdeepkundu" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.97em" height="1em" viewBox="0 0 496 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6c-3.3.3-5.6-1.3-5.6-3.6c0-2 2.3-3.6 5.2-3.6c3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9c2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9c.3 2 2.9 3.3 5.9 2.6c2.9-.7 4.9-2.6 4.6-4.6c-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2c12.8 2.3 17.3-5.6 17.3-12.1c0-6.2-.3-40.4-.3-61.4c0 0-70 15-84.7-29.8c0 0-11.4-29.1-27.8-36.6c0 0-22.9-15.7 1.6-15.4c0 0 24.9 2 38.6 25.8c21.9 38.6 58.6 27.5 72.9 20.9c2.3-16 8.8-27.1 16-33.7c-55.9-6.2-112.3-14.3-112.3-110.5c0-27.5 7.6-41.3 23.6-58.9c-2.6-6.5-11.1-33.3 2.6-67.9c20.9-6.5 69 27 69 27c20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27c13.7 34.7 5.2 61.4 2.6 67.9c16 17.7 25.8 31.5 25.8 58.9c0 96.5-58.9 104.2-114.8 110.5c9.2 7.9 17 22.9 17 46.4c0 33.7-.3 75.4-.3 83.6c0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252C496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2c1.6 1.6 3.9 2.3 5.2 1c1.3-1 1-3.3-.7-5.2c-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9c1.6 1 3.6.7 4.3-.7c.7-1.3-.3-2.9-2.3-3.9c-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2c2.3 2.3 5.2 2.6 6.5 1c1.3-1.3.7-4.3-1.3-6.2c-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2c-1.4-2.3-4-3.3-5.6-2"/></svg></a><a href="https://linkedin.com/in/somdeep-kundu" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.88em" height="1em" viewBox="0 0 448 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5c0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7c-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5c67.2 0 79.7 44.3 79.7 101.9z"/></svg></a><a href="https://www.researchgate.net/profile/Somdeep-Kundu-2" aria-label="ResearchGate" title="ResearchGate" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.88em" height="1em" viewBox="0 0 448 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M0 32v448h448V32zm262.2 334.4c-6.6 3-33.2 6-50-14.2c-9.2-10.6-25.3-33.3-42.2-63.6c-8.9 0-14.7 0-21.4-.6v46.4c0 23.5 6 21.2 25.8 23.9v8.1c-6.9-.3-23.1-.8-35.6-.8c-13.1 0-26.1.6-33.6.8v-8.1c15.5-2.9 22-1.3 22-23.9V225c0-22.6-6.4-21-22-23.9V193c25.8 1 53.1-.6 70.9-.6c31.7 0 55.9 14.4 55.9 45.6c0 21.1-16.7 42.2-39.2 47.5c13.6 24.2 30 45.6 42.2 58.9c7.2 7.8 17.2 14.7 27.2 14.7zm22.9-135c-23.3 0-32.2-15.7-32.2-32.2V167c0-12.2 8.8-30.4 34-30.4s30.4 17.9 30.4 17.9l-10.7 7.2s-5.5-12.5-19.7-12.5c-7.9 0-19.7 7.3-19.7 19.7v26.8c0 13.4 6.6 23.3 17.9 23.3c14.1 0 21.5-10.9 21.5-26.8h-17.9v-10.7h30.4c0 20.5 4.7 49.9-34 49.9m-116.5 44.7c-9.4 0-13.6-.3-20-.8v-69.7c6.4-.6 15-.6 22.5-.6c23.3 0 37.2 12.2 37.2 34.5c0 21.9-15 36.6-39.7 36.6"/></svg></a><a href="https://www.somdeepkundu.in/" aria-label="Website" title="Website" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></a><a href="mailto:somdeepkundu@gmail.com" aria-label="Email" title="Email" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z"/></svg></a> </div> </div> </footer> <script type="module">function s(){const e=document.querySelector(".site-header"),t=document.getElementById("nav"),n=document.querySelector(".menu-btn"),r=document.querySelector(".theme-btn");if(!e||e.dataset.wired)return;e.dataset.wired="1";const c=()=>e.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",c,{passive:!0}),c(),n?.addEventListener("click",()=>{const o=t?.classList.toggle("open");n.setAttribute("aria-expanded",String(!!o))}),r?.addEventListener("click",()=>{const o=document.documentElement.getAttribute("data-md-color-scheme")==="slate"?"default":"slate";try{localStorage.setItem("scheme",o)}catch{}const a=()=>window.__applyScheme(o);document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(a):a()})}function d(){const e=location.pathname;document.querySelectorAll("#nav a").forEach(t=>{const n=t.getAttribute("href")||"";(n==="/"?e==="/":e.startsWith(n))?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")}),document.getElementById("nav")?.classList.remove("open"),document.querySelector(".menu-btn")?.setAttribute("aria-expanded","false")}s();document.addEventListener("astro:page-load",()=>{s(),d()});</script> </body> </html>

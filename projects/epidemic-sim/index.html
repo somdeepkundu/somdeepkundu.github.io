@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mumbai Epidemic Simulator · Somdeep Kundu</title><meta name="description" content="Mumbai Epidemic Simulator: watch an epidemic spread person by person across the real map of Mumbai, Thane and Navi Mumbai. Agent-based SIR, Monte Carlo, semivariogram and Moran's I, in the browser."><meta name="author" content="Somdeep Kundu"><link rel="canonical" href="https://somdeepkundu.github.io/projects/epidemic-sim/"><link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png"><link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Somdeep Kundu - Geospatial Portfolio"><meta property="og:title" content="Mumbai Epidemic Simulator · Somdeep Kundu"><meta property="og:description" content="Mumbai Epidemic Simulator: watch an epidemic spread person by person across the real map of Mumbai, Thane and Navi Mumbai. Agent-based SIR, Monte Carlo, semivariogram and Moran's I, in the browser."><meta property="og:url" content="https://somdeepkundu.github.io/projects/epidemic-sim/"><meta property="og:image" content="https://somdeepkundu.github.io/assets/images/social-card.jpg"><meta property="og:image:alt" content="Mumbai Epidemic Simulator · Somdeep Kundu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mumbai Epidemic Simulator · Somdeep Kundu"><meta name="twitter:description" content="Mumbai Epidemic Simulator: watch an epidemic spread person by person across the real map of Mumbai, Thane and Navi Mumbai. Agent-based SIR, Monte Carlo, semivariogram and Moran's I, in the browser."><meta name="twitter:image" content="https://somdeepkundu.github.io/assets/images/social-card.jpg"><meta name="theme-color" content="#f7f2e8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>
+    // Set the colour scheme before first paint. Same attribute MkDocs Material used,
+    // so the per-project page styles keep working in dark mode.
+    (function () {
+      function pick() {
+        var s = null;
+        try { s = localStorage.getItem('scheme'); } catch (e) {}
+        return s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'slate' : 'default');
+      }
+      window.__applyScheme = function (s) {
+        s = s || pick();
+        document.documentElement.setAttribute('data-md-color-scheme', s);
+        if (document.body) document.body.setAttribute('data-md-color-scheme', s);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = s === 'slate' ? '#15130f' : '#f7f2e8';
+      };
+      window.__applyScheme();
+      document.addEventListener('DOMContentLoaded', function () { window.__applyScheme(); });
+      document.addEventListener('astro:after-swap', function () { window.__applyScheme(); });
+    })();
+  </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/_slug_.BknrYL1v.css"><style>[data-astro-transition-scope="astro-uotb56u2-2"] { view-transition-name: main; }@layer astro { ::view-transition-old(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-uotb56u2-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-uotb56u2-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="site-header" data-astro-transition-persist="astro-lizqkyun-1"> <div class="wrap"> <a class="brand" href="/" aria-label="Somdeep Kundu, home"> <img src="/assets/images/logo.svg" alt="" width="28" height="28"> <span>somdeep</span> </a> <nav class="nav" id="nav" aria-label="Main"> <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/publications/">Publications</a><a href="/experience/">Experience</a><a href="/contact/">Contact</a> </nav> <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark"> <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg> <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg> </button> <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg> </button> </div> </header> <main id="main" data-astro-transition-scope="astro-uotb56u2-2">  <div class="page wrap wide"> <p class="crumbs label"><a href="/projects/">All projects</a></p> <article class="md-typeset"> <h1 id="mumbai-epidemic-simulator">Mumbai Epidemic Simulator</h1>
+<p>An agent-based SIR epidemic on the real map of Mumbai, Thane, Navi Mumbai and Mira-Bhayandar. Each dot is one person, placed where the 2011 Census counted people. They roam near home, many travel to a job centre each working day, meet people nearby, fall ill, recover and may lose immunity. The app compares the result with the classic SIR equations and measures how clustered the epidemic is in space.</p>
+<p><a href="https://somdeepkundu.github.io/epidemic-sim/" class="md-button md-button--primary">Open the simulator →</a>
+<a href="https://somdeepkundu.github.io/epidemic-sim/model.js" class="md-button">Model code (model.js)</a></p>
+<div class="es-video">
+<video controls playsinline muted preload="none" poster="../../assets/images/epidemic-sim-brag.jpg" aria-label="A 17 second tour of the Mumbai Epidemic Simulator on a phone">
+<source src="../../assets/videos/epidemic-sim-brag.mp4" type="video/mp4">
+</video>
+<p>The simulator in 17 seconds: census population, commuting, and what density does to an epidemic.</p>
+</div>
+<style>
+.es-video{max-width:300px;margin:1.4rem auto .8rem;text-align:center}
+.md-typeset .es-video video{display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(46,42,79,.18);box-shadow:0 14px 34px -22px rgba(46,42,79,.6);background:#F2F1F5}
+.md-typeset .es-video p{margin:.55rem 0 0;font-size:.66rem;opacity:.75}
+</style>
+<p><img src="/assets/images/epidemic-sim-card.jpg" alt="The simulator: people on the Mumbai map, the epidemic curve and the semivariogram"></p>
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+<li><strong>Real population.</strong> People are placed by the 2011 Census population of each of Mumbai's 24 wards, plus Thane, Navi Mumbai and Mira-Bhayandar, with a slider for the share living in slum clusters. Each dot stands for about 8,000 residents.</li>
+<li><strong>Commuting and migration.</strong> A share of people travel to a job centre from 9 am to 6 pm, chosen by a gravity model with a typical commute distance. Infected travellers can arrive at the main stations and the airport, and commuting can be stopped from any day.</li>
+<li><strong>Watch it spread on the map.</strong> Shade each ward by the share infected, or turn on 1 km hotspots or each infected person's contact radius.</li>
+<li><strong>Start it anywhere.</strong> The first cases begin at IIT Bombay; press <em>Infect on the map</em> and tap any place to add cases there.</li>
+<li><strong>Nearby or well mixed.</strong> Spatial mode passes the disease only to people within the contact radius. Well-mixed mode lets anyone meet anyone, as in the textbook SIR model.</li>
+<li><strong>Different people, different values.</strong> Contacts per day, infectivity and illness duration each take a min–max range, and every person draws their own value.</li>
+<li><strong>Interventions.</strong> Vaccinate a share of people at the start, or let immunity wane so the epidemic can return (SIRS).</li>
+<li><strong>Monte Carlo.</strong> Press <em>Repeat 10 times</em> and see how much chance alone changes the peak and its timing. Every run is reproducible from its seed.</li>
+<li><strong>Spatial statistics.</strong> An indicator semivariogram and Moran's I of “ever infected” show whether neighbours share infection status.</li>
+<li><strong>Export.</strong> The epidemic curve as CSV, and every person's position and state as GeoJSON for QGIS or Python.</li>
+</ul>
+<h2 id="methods">Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Method</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compartments</td>
+<td>Susceptible → Infected → Recovered</td>
+<td>Kermack &#x26; McKendrick (1927), <em>Proc. R. Soc. A</em> 115</td>
+</tr>
+<tr>
+<td>Check of well-mixed mode</td>
+<td>Final-size relation z = 1 − e<sup>−R0·z</sup></td>
+<td>Kermack &#x26; McKendrick (1927)</td>
+</tr>
+<tr>
+<td>Stochastic simulation</td>
+<td>Monte Carlo, 0.1-day steps, seeded Mulberry32 generator</td>
+<td>Metropolis &#x26; Ulam (1949), <em>JASA</em> 44</td>
+</tr>
+<tr>
+<td>Contacts per step</td>
+<td>Poisson numbers by Knuth's method</td>
+<td>Knuth (1997), <em>TAOCP</em> Vol. 2</td>
+</tr>
+<tr>
+<td>Mean-field model</td>
+<td>SIR ordinary differential equations by Euler's method</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Neighbour search</td>
+<td>Uniform grid (cell list) with cells the size of the contact radius</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Land</td>
+<td>Land polygons rasterised to a 100 m mask by scanline filling</td>
+<td>OpenStreetMap, DataMeet</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Ward census counts spread over 100 m land cells, split between slum and other cells</td>
+<td>Census of India 2011; DataMeet</td>
+</tr>
+<tr>
+<td>Commuting</td>
+<td>Gravity model, P(job centre j) ∝ w<sub>j</sub>·e<sup>−d/β</sup></td>
+<td>Wilson (1971), <em>Environment and Planning A</em> 3</td>
+</tr>
+<tr>
+<td>Arrivals</td>
+<td>Poisson stream of infected travellers at stations and the airport</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Indicator semivariogram, Matheron estimator</td>
+<td>Matheron (1963), <em>Economic Geology</em> 58</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Global Moran's I with distance-band weights</td>
+<td>Moran (1950), <em>Biometrika</em> 37</td>
+</tr>
+</tbody>
+</table>
+<p>With the lab defaults (R0 = 3.75) the well-mixed mode infects about 96–98% of people, against 97.4% from the final-size relation.</p>
+<h2 id="limits">Limits</h2>
+<p>This is a teaching and exploration tool, not a forecast. Populations are from 2011 and spread evenly within each ward apart from slum clusters. The Thane outline is approximate, because no open boundary was found. Job centres and their sizes are illustrative, and local trains are not modelled route by route.</p>
+<h2 id="data">Data</h2>
+<p>Ward populations from the Census of India 2011 Primary Census Abstract, collated by ward in <a href="https://github.com/mickeykedia/Mumbai-Population-Map">Mumbai-Population-Map</a>. Ward, Navi Mumbai, Mira-Bhayandar and slum cluster boundaries from <a href="https://github.com/datameet/Municipal_Spatial_Data">DataMeet Municipal Spatial Data</a>, CC BY-SA 2.5 India. The script that builds the population grid is in <code>tools/epidemic-sim/</code> in this site's repository.</p>
+<p style="font-size:.7rem;opacity:.75">Made by <a href="https://somdeepkundu.github.io/">Somdeep Kundu</a>, a PhD student of IIT Bombay working on Agriculture and Rural Water Management using Earth Observation and bottom-up ground data. Ideas or bugs? Write to <a href="mailto:somdeepkundu@gmail.com?subject=Mumbai%20Epidemic%20Simulator">somdeepkundu@gmail.com</a>. Map © OpenStreetMap contributors. Code under the MIT licence. Version 1.1.1 · earlier: <a href="https://somdeepkundu.github.io/epidemic-sim/v1.1/">v1.1</a>, <a href="https://somdeepkundu.github.io/epidemic-sim/v1.0/">v1.0</a></p> </article> </div>  </main> <footer class="site-footer"> <div class="furrows" aria-hidden="true"></div> <div class="wrap"> <span>© 2026 Somdeep Kundu · RuDRA Lab, C-TARA, IIT Bombay</span> <span class="coords" title="IIT Bombay, Powai">19.1334° N · 72.9133° E</span> <div class="social"> <a href="https://github.com/somdeepkundu" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.97em" height="1em" viewBox="0 0 496 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6c-3.3.3-5.6-1.3-5.6-3.6c0-2 2.3-3.6 5.2-3.6c3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9c2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9c.3 2 2.9 3.3 5.9 2.6c2.9-.7 4.9-2.6 4.6-4.6c-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2c12.8 2.3 17.3-5.6 17.3-12.1c0-6.2-.3-40.4-.3-61.4c0 0-70 15-84.7-29.8c0 0-11.4-29.1-27.8-36.6c0 0-22.9-15.7 1.6-15.4c0 0 24.9 2 38.6 25.8c21.9 38.6 58.6 27.5 72.9 20.9c2.3-16 8.8-27.1 16-33.7c-55.9-6.2-112.3-14.3-112.3-110.5c0-27.5 7.6-41.3 23.6-58.9c-2.6-6.5-11.1-33.3 2.6-67.9c20.9-6.5 69 27 69 27c20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27c13.7 34.7 5.2 61.4 2.6 67.9c16 17.7 25.8 31.5 25.8 58.9c0 96.5-58.9 104.2-114.8 110.5c9.2 7.9 17 22.9 17 46.4c0 33.7-.3 75.4-.3 83.6c0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252C496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2c1.6 1.6 3.9 2.3 5.2 1c1.3-1 1-3.3-.7-5.2c-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9c1.6 1 3.6.7 4.3-.7c.7-1.3-.3-2.9-2.3-3.9c-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2c2.3 2.3 5.2 2.6 6.5 1c1.3-1.3.7-4.3-1.3-6.2c-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2c-1.4-2.3-4-3.3-5.6-2"/></svg></a><a href="https://linkedin.com/in/somdeep-kundu" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.88em" height="1em" viewBox="0 0 448 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5c0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7c-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5c67.2 0 79.7 44.3 79.7 101.9z"/></svg></a><a href="https://www.researchgate.net/profile/Somdeep-Kundu-2" aria-label="ResearchGate" title="ResearchGate" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="0.88em" height="1em" viewBox="0 0 448 512" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M0 32v448h448V32zm262.2 334.4c-6.6 3-33.2 6-50-14.2c-9.2-10.6-25.3-33.3-42.2-63.6c-8.9 0-14.7 0-21.4-.6v46.4c0 23.5 6 21.2 25.8 23.9v8.1c-6.9-.3-23.1-.8-35.6-.8c-13.1 0-26.1.6-33.6.8v-8.1c15.5-2.9 22-1.3 22-23.9V225c0-22.6-6.4-21-22-23.9V193c25.8 1 53.1-.6 70.9-.6c31.7 0 55.9 14.4 55.9 45.6c0 21.1-16.7 42.2-39.2 47.5c13.6 24.2 30 45.6 42.2 58.9c7.2 7.8 17.2 14.7 27.2 14.7zm22.9-135c-23.3 0-32.2-15.7-32.2-32.2V167c0-12.2 8.8-30.4 34-30.4s30.4 17.9 30.4 17.9l-10.7 7.2s-5.5-12.5-19.7-12.5c-7.9 0-19.7 7.3-19.7 19.7v26.8c0 13.4 6.6 23.3 17.9 23.3c14.1 0 21.5-10.9 21.5-26.8h-17.9v-10.7h30.4c0 20.5 4.7 49.9-34 49.9m-116.5 44.7c-9.4 0-13.6-.3-20-.8v-69.7c6.4-.6 15-.6 22.5-.6c23.3 0 37.2 12.2 37.2 34.5c0 21.9-15 36.6-39.7 36.6"/></svg></a><a href="https://www.somdeepkundu.in/" aria-label="Website" title="Website" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></a><a href="mailto:somdeepkundu@gmail.com" aria-label="Email" title="Email" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="twemoji" aria-hidden="true"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z"/></svg></a> </div> </div> </footer> <script type="module">function s(){const e=document.querySelector(".site-header"),t=document.getElementById("nav"),n=document.querySelector(".menu-btn"),r=document.querySelector(".theme-btn");if(!e||e.dataset.wired)return;e.dataset.wired="1";const c=()=>e.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",c,{passive:!0}),c(),n?.addEventListener("click",()=>{const o=t?.classList.toggle("open");n.setAttribute("aria-expanded",String(!!o))}),r?.addEventListener("click",()=>{const o=document.documentElement.getAttribute("data-md-color-scheme")==="slate"?"default":"slate";try{localStorage.setItem("scheme",o)}catch{}const a=()=>window.__applyScheme(o);document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(a):a()})}function d(){const e=location.pathname;document.querySelectorAll("#nav a").forEach(t=>{const n=t.getAttribute("href")||"";(n==="/"?e==="/":e.startsWith(n))?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")}),document.getElementById("nav")?.classList.remove("open"),document.querySelector(".menu-btn")?.setAttribute("aria-expanded","false")}s();document.addEventListener("astro:page-load",()=>{s(),d()});</script> </body> </html>
