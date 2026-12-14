@@ -1,0 +1,20 @@
+/* Computer Modern (CMU), the LaTeX typeface. Subset to Latin, self-hosted. OFL, see /assets/fonts/CMU-OFL.txt */
+@font-face { font-family: 'CMU Serif'; src: url('/assets/fonts/cmu-serif-500-roman.woff2') format('woff2'); font-weight: 100 549; font-style: normal; font-display: swap; }
+@font-face { font-family: 'CMU Serif'; src: url('/assets/fonts/cmu-serif-700-roman.woff2') format('woff2'); font-weight: 550 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'CMU Serif'; src: url('/assets/fonts/cmu-serif-500-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'CMU Typewriter'; src: url('/assets/fonts/cmu-typewriter-text-500-roman.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+html:root {
+  --display: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
+  --sans: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
+  --mono: 'CMU Typewriter', 'Latin Modern Mono', ui-monospace, monospace;
+}
+/* Computer Modern has a small x-height and thin strokes: set it a touch larger and darker than a sans */
+html body { font-size: 17px; font-kerning: normal; font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility; }
+.hero-name { letter-spacing: -.015em; font-variation-settings: normal; }
+.hero-lede { font-size: 19.5px; color: var(--ink); }
+.hero-role { font-size: 17px; }
+.shead h2, .connect-card h2 { letter-spacing: -.01em; }
+.btn, .site-nav a, .skills-tab { font-size: 16.5px; }
+/* real small caps instead of tracked uppercase for little labels */
+.plane-label, .facts dt { text-transform: none; letter-spacing: .02em; }
