@@ -31,7 +31,7 @@ function Hero({ site, icons }) {
             I work on agriculture and rural water management: reading the land from satellites,
             then checking it on the ground with the farmers who live with the rain.
           </p>
-          <p className="hero-motto"><em>{site.motto}</em></p>
+          <p className="hero-motto">{site.motto}</p>
           <div className="hero-cta">
             <a className="btn primary" href="/projects/">See my projects</a>
             <a className="btn" href="/assets/Somdeep-Kundu-CV.pdf"><Icon svg={icons.download} /> Download CV</a>
@@ -48,22 +48,19 @@ function Hero({ site, icons }) {
 function NowLive() {
   return (
     <motion.section className="wrap live" aria-label="Latest launches" {...reveal}>
-      <p className="live-label"><span>Now live</span></p>
       <div className="live-row">
         <a className="live-card live-road" href="/projects/road-check/">
           <img src="/assets/images/road-check-icon.png" alt="" width="46" height="46" />
           <span className="live-body">
-            <span className="live-tag">New field app</span>
             <span className="live-title">Road Check</span>
-            <span className="live-sub">Ride a road and map how rough it is, every 20 m. Works offline.</span>
+            <span className="live-sub"><span className="live-tag">New field app.</span> Ride a road and map how rough it is, every 20 m. Works offline.</span>
           </span>
         </a>
         <a className="live-card live-flood" href="/projects/floodview/">
           <img src="/assets/images/floodview-icon.png" alt="" width="46" height="46" />
           <span className="live-body">
-            <span className="live-tag">Launched on DRR Day</span>
             <span className="live-title">FloodView</span>
-            <span className="live-sub">A free field camera for flood ground truthing</span>
+            <span className="live-sub"><span className="live-tag">Launched on DRR Day.</span> A free field camera for flood ground truthing.</span>
           </span>
         </a>
       </div>
