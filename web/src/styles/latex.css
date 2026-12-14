@@ -18,3 +18,9 @@ html body { font-size: 17px; font-kerning: normal; font-variant-ligatures: commo
 .btn, .site-nav a, .skills-tab { font-size: 16.5px; }
 /* real small caps instead of tracked uppercase for little labels */
 .plane-label, .facts dt { text-transform: none; letter-spacing: .02em; }
+
+/* Apu Roman: Somdeep's own display face, after Satyajit Ray's lettering. Name and headings only. */
+@font-face { font-family: 'Apu Roman'; src: url('/assets/fonts/apu-roman.woff2') format('woff2'); font-display: swap; }
+html:root { --display: 'Apu Roman', 'CMU Serif', Georgia, serif; }
+.hero-name, .shead h2, .connect-card h2 { font-weight: 400; letter-spacing: 0; }
+.hero-name { font-size: clamp(50px, 8vw, 100px); line-height: 1.02; }
