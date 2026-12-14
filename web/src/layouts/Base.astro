@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
-  <meta name="theme-color" content="#fbfbf9" />
+  <meta name="theme-color" content="#f7f2e8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script is:inline>
@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
         document.documentElement.setAttribute('data-md-color-scheme', s);
         if (document.body) document.body.setAttribute('data-md-color-scheme', s);
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.content = s === 'slate' ? '#15130f' : '#fbfbf9';
+        if (m) m.content = s === 'slate' ? '#15130f' : '#f7f2e8';
       };
       window.__applyScheme();
       document.addEventListener('DOMContentLoaded', function () { window.__applyScheme(); });

@@ -318,9 +318,9 @@ export default function Layers() {
         </div>
       </div>
       <div className="plane-labels" aria-hidden="true">
-        <span className="plane-label"><b>Terrain + water</b>contours · river · flood plain</span>
-        <span className="plane-label"><b>Crops + fields</b>plots · furrows · seasons</span>
-        <span className="plane-label"><b>Night lights</b>settlements · roads</span>
+        <span className="plane-label"><b>Terrain + water</b>contours, river, flood plain</span>
+        <span className="plane-label"><b>Crops + fields</b>plots, furrows, seasons</span>
+        <span className="plane-label"><b>Night lights</b>settlements, roads</span>
       </div>
       <div className="season" role="status" aria-live="polite">
         <span className={`season-dot s-${s.key}`} />
