@@ -81,7 +81,7 @@ function Work({ projects }) {
   const featured = projects.filter((p) => p.featured);
   return (
     <section className="wrap block" id="work">
-      <SectionHead n={1} kicker="Selected work" title="Tools I built for the field, and maps for the city">
+      <SectionHead n={1} kicker="Selected work" title="Tools I built for the field, maps for the community">
         Each one has its own colours. Hover a card to see them.
       </SectionHead>
       <div className="work-grid">
