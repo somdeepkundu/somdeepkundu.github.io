@@ -9,9 +9,7 @@ export default function ProjectCard({ p, size = 'md', index = 0 }) {
       layout
       className={`pcard pcard-${size}`}
       style={{ '--accent': p.accent }}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
+      initial={false}
       exit={{ opacity: 0, scale: .97 }}
       transition={{ duration: .5, delay: Math.min(index, 6) * .06, ease: [.2, .8, .2, 1] }}
     >
@@ -30,7 +28,7 @@ export default function ProjectCard({ p, size = 'md', index = 0 }) {
         <div className="pcard-links">
           {p.links.map((l) => (
             <a key={l.href} href={l.href} className={l === main ? 'go primary' : 'go'} target={ext(l.href) ? '_blank' : undefined} rel="noopener">
-              {l.label}<span className="arrow" aria-hidden="true">{ext(l.href) ? '↗' : '→'}</span>
+              {l.label}{ext(l.href) && <span className="arrow" aria-hidden="true">↗</span>}
             </a>
           ))}
         </div>

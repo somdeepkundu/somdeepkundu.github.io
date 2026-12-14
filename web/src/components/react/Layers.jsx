@@ -216,7 +216,8 @@ export default function Layers() {
   useEffect(() => {
     const el = root.current, stack = stackRef.current;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dpr = Math.min(2, devicePixelRatio || 1);
+    const weak = (navigator.hardwareConcurrency || 8) <= 4 || navigator.connection?.saveData || (navigator.deviceMemory || 8) <= 4;
+    const dpr = weak ? 1 : Math.min(2, devicePixelRatio || 1);
     const planes = [...stack.querySelectorAll('.plane')], labels = [...el.querySelectorAll('.plane-label')];
     let S = 0, raf = 0, visible = true, last = performance.now(), clock = STAGE_MS * 1.2, lastDraw = 0;
     const ctx = cv.map((r) => r.current.getContext('2d'));

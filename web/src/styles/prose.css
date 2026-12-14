@@ -20,7 +20,7 @@
 .md-typeset code { font-family: var(--mono); font-size: .86em; padding: .1em .38em; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); }
 .md-typeset pre { padding: 1rem 1.1rem; border-radius: 12px; overflow: auto; border: 1px solid var(--line); font-size: .7rem; }
 .md-typeset pre code { padding: 0; border: 0; background: none; }
-.md-typeset blockquote { margin: 1.2rem 0; padding: .2rem 1rem; border-left: 3px solid var(--turmeric); color: var(--ink-2); }
+.md-typeset blockquote { margin: 1.2rem 0; padding: .2rem 1rem; color: var(--ink-2); font-style: italic; }
 .md-typeset table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: .74rem; }
 .md-typeset th, .md-typeset td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .md-typeset thead th { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }

@@ -4,12 +4,7 @@ import Layers from './Layers.jsx';
 import ProjectCard from './ProjectCard.jsx';
 
 const ease = [.2, .8, .2, 1];
-const reveal = {
-  initial: { opacity: 0, y: 22 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: .7, ease },
-};
+const reveal = {};
 const Icon = ({ svg, className }) => <span className={`ic ${className ?? ''}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 
 function Hero({ site, icons }) {
@@ -17,9 +12,6 @@ function Hero({ site, icons }) {
   return (
     <section className="hero wrap">
       <div className="hero-text">
-        <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6 }}>
-          Field notebook · Powai, Mumbai
-        </motion.p>
         <div className="hero-head">
         <h1 className="hero-name">
           {name.map((w, i) => (
@@ -28,7 +20,7 @@ function Hero({ site, icons }) {
             </span>
           ))}
         </h1>
-        <motion.img className="hero-photo" src="/assets/images/profile.png" alt="Portrait of Somdeep Kundu"
+        <motion.img className="hero-photo" src="/assets/images/profile.webp" alt="Portrait of Somdeep Kundu"
           width="150" height="150" decoding="async"
           initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: .9, delay: .35, ease }} />
@@ -41,7 +33,7 @@ function Hero({ site, icons }) {
           </p>
           <p className="hero-motto"><em>{site.motto}</em></p>
           <div className="hero-cta">
-            <a className="btn primary" href="/projects/">See my projects <span className="arrow" aria-hidden="true">→</span></a>
+            <a className="btn primary" href="/projects/">See my projects</a>
             <a className="btn" href="/assets/Somdeep-Kundu-CV.pdf"><Icon svg={icons.download} /> Download CV</a>
           </div>
         </motion.div>
@@ -61,11 +53,10 @@ function NowLive() {
         <a className="live-card live-road" href="/projects/road-check/">
           <img src="/assets/images/road-check-icon.png" alt="" width="46" height="46" />
           <span className="live-body">
-            <span className="live-tag">New · field app</span>
+            <span className="live-tag">New field app</span>
             <span className="live-title">Road Check</span>
             <span className="live-sub">Ride a road and map how rough it is, every 20 m. Works offline.</span>
           </span>
-          <span className="live-arrow" aria-hidden="true">→</span>
         </a>
         <a className="live-card live-flood" href="/projects/floodview/">
           <img src="/assets/images/floodview-icon.png" alt="" width="46" height="46" />
@@ -74,7 +65,6 @@ function NowLive() {
             <span className="live-title">FloodView</span>
             <span className="live-sub">A free field camera for flood ground truthing</span>
           </span>
-          <span className="live-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </motion.section>
@@ -84,7 +74,6 @@ function NowLive() {
 function SectionHead({ n, kicker, title, children }) {
   return (
     <motion.header className="shead" {...reveal}>
-      <p className="label">Plot {String(n).padStart(2, '0')} · {kicker}</p>
       <h2>{title}</h2>
       {children && <p className="shead-sub">{children}</p>}
     </motion.header>
@@ -102,7 +91,7 @@ function Work({ projects }) {
         {featured.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} size={i < 2 ? 'lg' : 'md'} />)}
       </div>
       <motion.div className="work-more" {...reveal}>
-        <a className="btn" href="/projects/">All {projects.length} projects <span className="arrow" aria-hidden="true">→</span></a>
+        <a className="btn" href="/projects/">All {projects.length} projects</a>
       </motion.div>
     </section>
   );
@@ -138,8 +127,8 @@ function About({ icons }) {
             {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </motion.div>
-        <motion.figure className="about-photo" {...reveal} transition={{ ...reveal.transition, delay: .1 }}>
-          <img src="/assets/images/about.png" alt="Somdeep presenting a research poster" loading="lazy" />
+        <motion.figure className="about-photo" {...reveal}>
+          <img src="/assets/images/about.webp" alt="Somdeep presenting a research poster" loading="lazy" />
           <figcaption>
             <a href="/assets/files/IndiaAI-ImpactSummit-Somdeep.pdf" target="_blank" rel="noopener">View IndiaAI Summit poster <span aria-hidden="true">↗</span></a>
           </figcaption>
@@ -188,7 +177,6 @@ function Connect({ social, icons }) {
   return (
     <section className="wrap block connect">
       <motion.div className="connect-card" {...reveal}>
-        <p className="label">Plot 04 · Say hello</p>
         <h2>Working on rural water, crops or field data? Let’s talk.</h2>
         <a className="connect-mail" href="mailto:somdeepkundu@gmail.com">somdeepkundu@gmail.com</a>
         <div className="connect-links">
