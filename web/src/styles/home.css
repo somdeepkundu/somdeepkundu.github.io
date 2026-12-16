@@ -219,9 +219,9 @@ main { position: relative; }
   pointer-events: none; opacity: 0; transition: opacity 1.8s ease; mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 28% 42%, #000 25%, transparent 78%);
           mask-image: radial-gradient(ellipse 70% 80% at 28% 42%, #000 25%, transparent 78%); }
-.hero-topo.ready { opacity: .22; }
+.hero-topo.ready { opacity: .28; }
 .hero-topo.on-dark { mix-blend-mode: screen; }
-.hero-topo.on-dark.ready { opacity: .16; }
+.hero-topo.on-dark.ready { opacity: .2; }
 .hero-topo canvas { display: block; }
 .read-line { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 200; background: var(--soil, #8a5a3b);
   transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; opacity: .85; }
