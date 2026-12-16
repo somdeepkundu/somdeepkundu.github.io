@@ -181,6 +181,11 @@ function Connect({ social, icons }) {
             <a key={s.label} className="btn" href={s.href} target="_blank" rel="noopener"><Icon svg={icons[s.icon]} /> {s.label}</a>
           ))}
         </div>
+        <p className="connect-archive">
+          <a href="/assets/Somdeep-Kundu-CV.pdf">Current CV (Dec 2026)</a>
+          <span aria-hidden="true">  /  </span>
+          <a href="/assets/Somdeep-Kundu-CV-2023.pdf">Archived CV, 2023</a>
+        </p>
       </motion.div>
     </section>
   );
