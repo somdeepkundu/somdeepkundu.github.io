@@ -97,12 +97,25 @@ async function topology() {
   // stop drawing when the hero is off screen or the tab is hidden
   // let the contours etch in for a few seconds, then hold still: a texture, not a screensaver
   const p = () => fx?.p5;
-  const settle = () => setTimeout(() => p()?.noLoop(), 6000);
+  let budget = 18000, timer = 0;                    // total ms of drawing allowed, so lines never pile up into smudges
+  const run = (ms) => {
+    ms = Math.min(ms, budget); if (ms <= 0) return;
+    budget -= ms; clearTimeout(timer); p()?.loop();
+    timer = setTimeout(() => p()?.noLoop(), ms);
+  };
+  const settle = () => run(6000);
   settle();
+  // hovering the hero wakes the contours for a few seconds, then they hold still again
+  const hero = document.querySelector('.hero');
+  let last = 0;
+  hero?.addEventListener('pointerenter', () => {
+    const now = performance.now(); if (now - last < 1500) return; last = now;
+    run(4000);
+  });
   // follow the theme toggle
   new MutationObserver(() => {
     if (box.classList.contains('on-dark') === dark()) return;
-    fx?.destroy(); fx = make(); settle(); box.classList.toggle('on-dark', dark());
+    fx?.destroy(); fx = make(); budget = 18000; settle(); box.classList.toggle('on-dark', dark());
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-md-color-scheme'] });
 }
 
