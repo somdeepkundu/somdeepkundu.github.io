@@ -62,3 +62,8 @@
 
 /* MkDocs Material layout helpers that a few pages rely on */
 .md-typeset .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
+/* Apu Roman has one weight: big headings in it at 400, small ones in CMU bold */
+.md-typeset h1 { font-weight: 400; font-size: clamp(2.3rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: 0; }
+.md-typeset h2 { font-weight: 400; font-size: 1.7rem; letter-spacing: 0; }
+.md-typeset h3, .md-typeset h4 { font-family: var(--sans); font-weight: 700; letter-spacing: 0; }

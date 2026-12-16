@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/prose.css';
+import '../styles/latex.css';
 import { site, nav, social } from '../data/site.js';
 import { iconSvg } from '../lib/remark-mkdocs.mjs';
 
@@ -63,7 +64,7 @@ const year = new Date().getFullYear();
   </script>
   <ClientRouter fallback="swap" />
   <slot name="head" />
-  {Astro.url.pathname === "/" && <link rel="preload" href="/assets/fonts/apu-roman.woff2" as="font" type="font/woff2" crossorigin />}
+  <link rel="preload" href="/assets/fonts/apu-roman.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -101,6 +102,7 @@ const year = new Date().getFullYear();
     </div>
   </footer>
 
+  <script>import '../scripts/site-motion.js';</script>
   <script>
     function wire() {
       const header = document.querySelector('.site-header');
