@@ -211,3 +211,19 @@
 /* wide and ultrawide screens: let the page breathe, not stretch */
 @media (min-width: 2000px) { :root { --wrap: 1320px; } }
 .about-grid > * { min-width: 0; } .about-copy { overflow-wrap: anywhere; }
+
+/* ---- motion details (scripts/home-motion.js) ---- */
+.hero { position: relative; z-index: 1; }
+main { position: relative; }
+.hero-topo { position: absolute; z-index: 0; top: -70px; left: 0; right: 0; height: min(880px, calc(100svh + 40px));
+  pointer-events: none; opacity: 0; transition: opacity 1.8s ease; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 28% 42%, #000 25%, transparent 78%);
+          mask-image: radial-gradient(ellipse 70% 80% at 28% 42%, #000 25%, transparent 78%); }
+.hero-topo.ready { opacity: .22; }
+.hero-topo.on-dark { mix-blend-mode: screen; }
+.hero-topo.on-dark.ready { opacity: .16; }
+.hero-topo canvas { display: block; }
+.read-line { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 200; background: var(--soil, #8a5a3b);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; opacity: .85; }
+@media (hover: hover) and (pointer: fine) { .pcard-media img { transition: filter .5s; } }
+@media (prefers-reduced-motion: reduce) { .read-line { display: none; } }
