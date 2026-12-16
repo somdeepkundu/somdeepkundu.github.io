@@ -8,5 +8,7 @@ import { projects } from '../data/projects.js';
 import { iconMap } from '../lib/icons.js';
 ---
 <Base imageAlt="Somdeep Kundu: geospatial portfolio, map layers of terrain, crops and night lights">
+  <div class="hero-topo" aria-hidden="true"></div>
   <Home client:load site={site} projects={projects} skills={skills} social={social} icons={iconMap()} />
+  <script>import "../scripts/home-motion.js";</script>
 </Base>
