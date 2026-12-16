@@ -10,6 +10,7 @@ import { projects, kinds } from '../../data/projects.js';
       <h1>Projects</h1>
       <p>Field apps for farmers and engineers, maps for the communities they serve, and a few experiments with data.</p>
     </header>
+    <h2 class="sr-only">All projects</h2>
     <ProjectsGrid client:load projects={projects} kinds={kinds} />
   </div>
 </Base>

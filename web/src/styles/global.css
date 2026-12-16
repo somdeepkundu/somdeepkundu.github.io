@@ -4,7 +4,7 @@
    Sizes in px on purpose: html stays at 125% so the old MkDocs project
    pages (which use small rem values) keep their exact proportions.
    ------------------------------------------------------------------ */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Comfortaa:wght@700&display=swap');
+/* fonts are self-hosted: see styles/latex.css and /assets/fonts */
 
 :root {
   --paper: #f7f2e8;

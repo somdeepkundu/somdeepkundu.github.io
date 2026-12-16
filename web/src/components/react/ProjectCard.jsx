@@ -14,7 +14,7 @@ export default function ProjectCard({ p, size = 'md', index = 0 }) {
       transition={{ duration: .5, delay: Math.min(index, 6) * .06, ease: [.2, .8, .2, 1] }}
     >
       <a className="pcard-media" href={p.links[0].href} tabIndex={-1} aria-hidden="true" target={ext(p.links[0].href) ? '_blank' : undefined} rel="noopener">
-        <img src={p.image} alt="" loading="lazy" decoding="async" />
+        <img src={p.image} alt="" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} decoding="async" />
       </a>
       <div className="pcard-body">
         <h3>

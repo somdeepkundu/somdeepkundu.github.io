@@ -2,9 +2,8 @@
 // Lenis: smooth scrolling. GSAP: a few purposeful touches (no fade-in-on-scroll).
 // Vanta TOPOLOGY: faint ink contour lines behind the hero, only on capable devices.
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { onScroll } from './site-motion.js';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -46,9 +45,10 @@ function cardDepth() {
 
 // the field map sinks a touch slower than the page as you scroll past the hero
 function heroParallax() {
-  if (reduced) return;
-  gsap.to('.hero-visual', { yPercent: 7, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  const vis = document.querySelector('.hero-visual'), hero = document.querySelector('.hero');
+  if (reduced || !vis || !hero) return;
+  const setY = gsap.quickSetter(vis, 'yPercent');
+  onScroll((y) => { const h = hero.offsetHeight || 1; if (y <= h) setY(7 * y / h); });
 }
 
 // faint contour lines behind the hero (Vanta TOPOLOGY, drawn with p5)
