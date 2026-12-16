@@ -3,7 +3,6 @@
 // Vanta TOPOLOGY: faint ink contour lines behind the hero, only on capable devices.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,32 +10,6 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || navigator.connection?.saveData;
 const dark = () => document.documentElement.dataset.mdColorScheme === 'slate' || document.body.dataset.mdColorScheme === 'slate';
-
-function smoothScroll() {
-  if (reduced) return;
-  const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  // in-page links glide instead of jumping
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || a.getAttribute('href').length < 2) return;
-    const el = document.querySelector(a.getAttribute('href'));
-    if (!el) return;
-    e.preventDefault();
-    lenis.scrollTo(el, { offset: -72, duration: 1.1 });
-  });
-}
-
-// a hairline of ink across the top that fills as you read
-function readingLine() {
-  const bar = document.createElement('div');
-  bar.className = 'read-line';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-}
 
 // the two hero buttons lean a little toward the cursor, then settle back
 function magnetic(sel) {
@@ -81,7 +54,10 @@ function heroParallax() {
 // faint contour lines behind the hero (Vanta TOPOLOGY, drawn with p5)
 async function topology() {
   const box = document.querySelector('.hero-topo');   // static element in index.astro, outside React
-  if (!box || reduced || weak || innerWidth < 760) return;
+  // real desktops only: phones in "desktop site" mode report big screens and many cores, but choke on a full-width p5 canvas
+  const touch = navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
+  if (!box || box.dataset.on || reduced || weak || touch || !finePointer || innerWidth < 760) return;
+  box.dataset.on = '1';
   const [{ default: p5 }] = await Promise.all([import('p5')]);
   window.p5 = p5;
   const { default: TOPOLOGY } = await import('vanta/dist/vanta.topology.min.js');
@@ -92,6 +68,8 @@ async function topology() {
     backgroundColor: dark() ? 0x000000 : 0xffffff,
   });
   let fx = make();
+  fx?.p5?.pixelDensity(1);   // contours are soft texture; 1x is plenty and 4-9x cheaper on high-DPI screens
+  document.addEventListener('astro:before-swap', () => { fx?.destroy(); fx = null; }, { once: true });
   box.classList.toggle('on-dark', dark());
   requestAnimationFrame(() => box.classList.add('ready'));
   // stop drawing when the hero is off screen or the tab is hidden
@@ -115,7 +93,7 @@ async function topology() {
   // follow the theme toggle
   new MutationObserver(() => {
     if (box.classList.contains('on-dark') === dark()) return;
-    fx?.destroy(); fx = make(); budget = 18000; settle(); box.classList.toggle('on-dark', dark());
+    fx?.destroy(); fx = make(); fx?.p5?.pixelDensity(1); budget = 18000; settle(); box.classList.toggle('on-dark', dark());
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-md-color-scheme'] });
 }
 
@@ -140,10 +118,12 @@ function portrait() {
   }
 }
 
-smoothScroll();
-readingLine();
-magnetic('.hero-cta .btn, .connect-card .btn');
-heroParallax();
-setTimeout(portrait, 1200);   // after the photo's own entrance animation
-const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-idle(() => { cardDepth(); topology(); });
+// run on first load and every time the router brings us back to the home page
+document.addEventListener('astro:page-load', () => {
+  if (location.pathname !== '/') return;
+  magnetic('.hero-cta .btn, .connect-card .btn');
+  heroParallax();
+  setTimeout(portrait, 1200);   // after the photo's own entrance animation
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
+  idle(() => { cardDepth(); topology(); });
+});
