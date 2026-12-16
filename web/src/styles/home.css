@@ -227,3 +227,7 @@ main { position: relative; }
   transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; opacity: .85; }
 @media (hover: hover) and (pointer: fine) { .pcard-media img { transition: filter .5s; } }
 @media (prefers-reduced-motion: reduce) { .read-line { display: none; } }
+
+.connect-archive { position: relative; margin: 28px 0 0; font-size: 13.5px; color: rgba(246,239,226,.55); }
+.connect-archive a { color: rgba(246,239,226,.72); text-decoration: none; border-bottom: 1px solid rgba(246,239,226,.22); }
+.connect-archive a:hover { color: #f6efe2; border-bottom-color: rgba(246,239,226,.6); }
