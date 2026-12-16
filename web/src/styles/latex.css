@@ -24,3 +24,9 @@ html body { font-size: 17px; font-kerning: normal; font-variant-ligatures: commo
 html:root { --display: 'Apu Roman', 'CMU Serif', Georgia, serif; }
 .hero-name, .shead h2, .connect-card h2 { font-weight: 400; letter-spacing: 0; }
 .hero-name { font-size: clamp(50px, 8vw, 100px); line-height: 1.02; }
+
+/* the "somdeep" wordmark: Comfortaa Bold, cut to just its letters (1.6 KB, OFL) */
+@font-face { font-family: 'Comfortaa'; src: url('/assets/fonts/comfortaa-brand.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+/* Bengali on the site: Apu Bangla, cut to the letters the pages use (OFL, based on Noto Sans Bengali) */
+@font-face { font-family: 'Apu Bangla'; src: url('/assets/fonts/apu-bangla-sub.woff2') format('woff2'); font-display: swap; }
+:lang(bn), .pcard-sub { font-family: 'Apu Bangla', 'CMU Serif', serif; }

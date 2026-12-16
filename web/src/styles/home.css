@@ -125,7 +125,7 @@
 .pcard h3 a { text-decoration: none; transition: color .3s; }
 .pcard:hover h3 a { color: var(--accent); }
 [data-md-color-scheme="slate"] .pcard:hover h3 a { color: color-mix(in srgb, var(--accent) 45%, white); }
-.pcard-sub { display: block; font: 400 14px/1.4 'Hind Siliguri', var(--sans); color: var(--mute); margin-top: 3px; }
+.pcard-sub { display: block; font: 400 14px/1.5 'Apu Bangla', var(--sans); color: var(--mute); margin-top: 3px; }
 .pcard-blurb { margin: 0 0 14px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .pcard-tags { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .pcard-tags li { font: 500 12px/1 var(--mono); padding: 5px 8px; border-radius: 6px; background: var(--paper-2); color: var(--ink-2); transition: background .3s, color .3s; }
