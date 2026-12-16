@@ -231,3 +231,6 @@ main { position: relative; }
 .connect-archive { position: relative; margin: 28px 0 0; font-size: 13.5px; color: rgba(246,239,226,.55); }
 .connect-archive a { color: rgba(246,239,226,.72); text-decoration: none; border-bottom: 1px solid rgba(246,239,226,.22); }
 .connect-archive a:hover { color: #f6efe2; border-bottom-color: rgba(246,239,226,.6); }
+
+.hero-photo { position: relative; z-index: 2; cursor: zoom-in; will-change: transform; transition: box-shadow .35s ease; -webkit-tap-highlight-color: transparent; }
+.hero-photo.is-big { z-index: 20; cursor: zoom-out; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(60,40,20,.55); }

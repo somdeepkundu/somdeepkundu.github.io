@@ -119,9 +119,31 @@ async function topology() {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-md-color-scheme'] });
 }
 
+// the round portrait grows when you hover it (desktop) or tap it (phone), quick and smooth
+function portrait() {
+  const img = document.querySelector('.hero-photo');
+  if (!img) return;
+  let big = false;
+  const set = (on) => {
+    big = on;
+    img.classList.toggle('is-big', on);
+    gsap.to(img, { scale: on ? 1.9 : 1, duration: reduced ? 0 : (on ? 0.38 : 0.32), ease: on ? 'power3.out' : 'power2.inOut', overwrite: 'auto',
+      transformOrigin: innerWidth < 600 ? '100% 40%' : '50% 45%' });
+  };
+  if (finePointer) {
+    img.addEventListener('pointerenter', () => set(true));
+    img.addEventListener('pointerleave', () => set(false));
+  } else {
+    img.addEventListener('click', (e) => { e.stopPropagation(); set(!big); });
+    document.addEventListener('click', () => big && set(false));
+    addEventListener('scroll', () => big && set(false), { passive: true });
+  }
+}
+
 smoothScroll();
 readingLine();
 magnetic('.hero-cta .btn, .connect-card .btn');
 heroParallax();
+setTimeout(portrait, 1200);   // after the photo's own entrance animation
 const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
 idle(() => { cardDepth(); topology(); });
