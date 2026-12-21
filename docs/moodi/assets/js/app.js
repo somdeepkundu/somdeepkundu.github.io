@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -516,8 +516,8 @@
     var meLayer = sv("g", { id: "me" }, world);
     meEls.acc = sv("circle", { class: "me-acc", r: 0, cx: 0, cy: 0 }, meLayer);
     meEls.dot = scalable(sv("g", { class: "me-dot" }, meLayer), 0, 0);
-    sv("circle", { class: "me-halo", r: 17 }, meEls.dot);
-    sv("circle", { class: "me-core", r: 9 }, meEls.dot);
+    sv("circle", { class: "me-halo", r: 24 }, meEls.dot);
+    sv("circle", { class: "me-core", r: 12 }, meEls.dot);
     meEls.spot = scalable(sv("g", { class: "spot-pin" }, meLayer), 0, 0);
     sv("path", { class: "spot-body", d: "M0 0C-4-9-15-15-15-27a15 15 0 0 1 30 0C15-15 4-9 0 0Z" }, meEls.spot);
     sv("circle", { class: "spot-eye", cy: -27, r: 6 }, meEls.spot);
@@ -813,7 +813,7 @@
   function stopLocate(silent) {
     if (ME.watch != null && navigator.geolocation) navigator.geolocation.clearWatch(ME.watch);
     ME = { on: false, watch: null, pending: false, fix: null, map: null, onCampus: false, msg: "" };
-    if (S.from === "me") S.from = "auto";
+    if (S.from === "me") S.from = store("mi-from") === "me" ? "g2" : (store("mi-from") || "g2");
     renderGeo();
     if (SETUP.on) { enableSetup(); S.tab = "setup"; drawSetupDots(); var firstT = allTargets().filter(function (t) { return !calibPoints().some(function (p) { return p.id === t.id; }); })[0]; showTarget(firstT ? firstT.id : null, false); } refreshRoute(false);
     if (!silent) render(true);
@@ -829,7 +829,11 @@
     if (m) ME.onCampus = insideCampus(m); // calibrated: use the real campus outline
     else ME.onCampus = metresBetween([c.latitude, c.longitude], GEO.centre || [c.latitude, c.longitude]) <= (GEO.campusRadius || 230);
     ME.map = m && ME.onCampus ? [Math.round(m[0]), Math.round(m[1])] : null;
-    if (ME.map && S.from !== "spot" && !ME.autoFrom) { S.from = "me"; ME.autoFrom = true; }
+    if (ME.map && S.from !== "spot" && !ME.autoFrom) {
+      S.from = "me"; ME.autoFrom = true;
+      // First fix on campus: show the visitor where they are.
+      if (!routeTarget) fitBox([ME.map[0] - 220, ME.map[1] - 220, ME.map[0] + 220, ME.map[1] + 220], { pad: 0.05, maxK: 2.4 });
+    }
     ME.msg = "";
     renderGeo();
     if (SETUP.on) { enableSetup(); S.tab = "setup"; drawSetupDots(); var firstT = allTargets().filter(function (t) { return !calibPoints().some(function (p) { return p.id === t.id; }); })[0]; showTarget(firstT ? firstT.id : null, false); }
@@ -838,7 +842,7 @@
   }
   function onPosErr(e) {
     ME.pending = false;
-    if (e && e.code === 1) { ME.on = false; ME.msg = "Location access is off for this site. Tap Set my spot to start routes from where you are."; }
+    if (e && e.code === 1) { ME.on = false; ME.msg = ME.auto ? "" : "Location access is off for this site. Tap Set my spot to start routes from where you are."; if (ME.auto) store("mi-geo", "0"); }
     else if (e && e.code === 3) ME.msg = "Still looking for GPS. Indoors it can take a while.";
     else ME.msg = "Your location isn't available right now. Tap Set my spot instead.";
     renderGeo();
@@ -1972,7 +1976,9 @@
       render(true);
     });
     $("#locateBtn").innerHTML = icon("locate");
-    $("#locateBtn").addEventListener("click", function () { if (ME.on) stopLocate(); else startLocate(); });
+    $("#locateBtn").addEventListener("click", function () { if (ME.on) { store("mi-geo", "0"); stopLocate(); } else { store("mi-geo", "1"); startLocate(); } });
+    // Use GPS from the start, unless the visitor turned it off or refused it before.
+    if (store("mi-geo") !== "0" && navigator.geolocation && ENV === "web") { startLocate(); ME.auto = true; }
     $("#spotBtn").addEventListener("click", function () {
       S.picking = !S.picking;
       mapwrap.classList.toggle("picking", S.picking);
