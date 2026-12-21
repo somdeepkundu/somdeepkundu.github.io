@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.3.3";
+  var VERSION = "1.4.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -1070,7 +1070,16 @@
   /* ------------------------------------------------------------------ */
   var track = $("#track"), playheadEl, nowEl, spineEls = {};
   function narrowShelf() { return window.matchMedia && window.matchMedia("(max-width: 820px)").matches; }
-  function pct(m) { var d = D(); return ((m - d.w0) / (d.w1 - d.w0)) * 100; }
+  // The timeline can be zoomed (pinch, wheel) to a window [a, b] of the day; null = the whole day.
+  var TZ = null;
+  function win() { var d = D(); return TZ && TZ.day === S.day ? TZ : { a: d.w0, b: d.w1 }; }
+  function pct(m) { var w = win(); return ((m - w.a) / (w.b - w.a)) * 100; }
+  function setZoom(a, b) {
+    var d = D(), full = d.w1 - d.w0, span = clamp(b - a, Math.min(60, full), full);
+    if (span >= full - 0.5) TZ = null;
+    else { a = clamp(a, d.w0, d.w1 - span); TZ = { a: a, b: a + span, day: S.day }; }
+    buildShelf(); renderShelf();
+  }
   function buildShelf() {
     var d = D();
     track.innerHTML = "";
@@ -1080,16 +1089,24 @@
     }).join("");
     track.style.setProperty("--lanes", d.lanes.length);
     track.style.height = "calc(18px + " + d.lanes.length + " * var(--lane-h) + " + (d.lanes.length - 1) + " * var(--lane-gap))";
-    var narrow = track.clientWidth < 420;
-    for (var m = d.w0; m <= d.w1; m += 30) {
+    var w = win(), zoomed = !!(TZ && TZ.day === S.day);
+    var pxHour = (track.clientWidth || 300) * 60 / (w.b - w.a), every = pxHour >= 34 ? 1 : 2;
+    var tstep = pxHour >= 160 ? 15 : 30, firstLbl = true;
+    track.classList.toggle("zoomed", zoomed);
+    $("#tzReset").hidden = !zoomed;
+    for (var m = d.w0; m <= d.w1; m += tstep) {
+      if (m < w.a - 0.5 || m > w.b + 0.5) continue;
       var tk = document.createElement("div");
       tk.className = "tick" + (m % 60 ? " half" : "");
       tk.style.left = pct(m) + "%";
-      if (m % 60 === 0 && (!narrow || ((m - d.w0) / 60) % 2 === 0)) {
-        var h = m / 60, lbl = (h % 12 || 12) + (h === 12 || m === d.w0 || m === d.w1 ? (h >= 12 ? " pm" : " am") : "");
+      if (m % 60 === 0 && ((m - d.w0) / 60) % every === 0) {
+        var h = m / 60, hh = h % 24;
+        var lbl = (hh % 12 || 12) + (hh === 12 || m === d.w0 || m === d.w1 || (zoomed && firstLbl) ? (hh >= 12 ? " pm" : " am") : "");
         tk.innerHTML = "<b>" + lbl + "</b>";
+        if (m >= w.b - (w.b - w.a) * 0.04) tk.querySelector("b").style.transform = "translateX(-100%)";
+        else if (m <= w.a + (w.b - w.a) * 0.04) tk.querySelector("b").style.transform = "none";
+        firstLbl = false;
       }
-      if (m === d.w1) tk.querySelector("b") && (tk.querySelector("b").style.transform = "translateX(-100%)");
       track.appendChild(tk);
     }
     spineEls = {};
@@ -1122,6 +1139,9 @@
   }
   function renderShelf() {
     var d = D(), t = S.t;
+    if (TZ && TZ.day === S.day && (t < TZ.a || t > TZ.b) && t >= d.w0 && t <= d.w1) {
+      var sp = TZ.b - TZ.a, a = clamp(t - sp / 2, d.w0, d.w1 - sp); TZ = { a: a, b: a + sp, day: S.day }; buildShelf();
+    }
     playheadEl.style.left = pct(clamp(t, d.w0, d.w1)) + "%";
     track.setAttribute("aria-valuenow", Math.round(t));
     track.setAttribute("aria-valuetext", fmt(t));
@@ -1147,24 +1167,60 @@
   function bindShelf() {
     var drag = null;
     function minuteAt(clientX) {
-      var r = track.getBoundingClientRect(), d = D();
-      var m = d.w0 + clamp((clientX - r.left) / r.width, 0, 1) * (d.w1 - d.w0);
+      var r = track.getBoundingClientRect(), d = D(), w = win();
+      var m = w.a + clamp((clientX - r.left) / r.width, 0, 1) * (w.b - w.a);
       return clamp(Math.round(m / SNAP) * SNAP, d.w0, d.w1);
     }
+    function rawMinute(clientX) { var r = track.getBoundingClientRect(), w = win(); return w.a + ((clientX - r.left) / r.width) * (w.b - w.a); }
+    // Two fingers on the timeline: pinch to zoom, slide to pan.
+    var pts = {}, pinch = null, zraf = 0, zwant = null;
+    function zoomSoon(a, b) { zwant = [a, b]; if (!zraf) zraf = requestAnimationFrame(function () { zraf = 0; if (zwant) setZoom(zwant[0], zwant[1]); zwant = null; }); }
+    function twoPts() { var k = Object.keys(pts); return k.length >= 2 ? [pts[k[0]], pts[k[1]]] : null; }
     track.addEventListener("pointerdown", function (e) {
       if (e.button !== undefined && e.button > 0) return;
       try { track.setPointerCapture(e.pointerId); } catch (x) {}
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var two = twoPts();
+      if (two) {
+        var w = win(), mid = (two[0].x + two[1].x) / 2;
+        pinch = { d0: Math.max(20, Math.abs(two[0].x - two[1].x)), span0: w.b - w.a, anchor: rawMinute(mid) };
+        drag = null; if (SCRUB) { SCRUB = false; render(); }
+        return;
+      }
+      if (pinch) return;
       var sp = e.target.closest && e.target.closest(".spine");
+      // Set the time on lift or drag, not on touch-down, so a pinch never makes the time jump.
       drag = { x: e.clientX, moved: false, spine: sp && sp.getAttribute("data-id") };
-      if (!sp) setTime(minuteAt(e.clientX), true);
     });
     track.addEventListener("pointermove", function (e) {
+      if (pts[e.pointerId]) pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch) {
+        var two = twoPts(); if (!two) return;
+        var r = track.getBoundingClientRect(), mid = (two[0].x + two[1].x) / 2;
+        var span = pinch.span0 * pinch.d0 / Math.max(20, Math.abs(two[0].x - two[1].x));
+        var dd = D(); span = clamp(span, Math.min(60, dd.w1 - dd.w0), dd.w1 - dd.w0);
+        var a = pinch.anchor - ((mid - r.left) / r.width) * span;
+        zoomSoon(a, a + span);
+        return;
+      }
       if (!drag) return;
       if (!drag.moved && Math.abs(e.clientX - drag.x) > 4) drag.moved = true;
-      if (drag.moved) { SCRUB = true; setTime(minuteAt(e.clientX), true); }
+      if (drag.moved) {
+        SCRUB = true;
+        // Zoomed in: scrubbing into either edge slides the window along.
+        if (TZ && TZ.day === S.day) {
+          var rr = track.getBoundingClientRect(), f = (e.clientX - rr.left) / rr.width, sp = TZ.b - TZ.a;
+          if (f < 0.06) setZoom(TZ.a - sp * 0.04, TZ.b - sp * 0.04);
+          else if (f > 0.94) setZoom(TZ.a + sp * 0.04, TZ.b + sp * 0.04);
+        }
+        setTime(minuteAt(e.clientX), true);
+      }
     });
     function up(e) {
+      delete pts[e.pointerId];
+      if (pinch) { if (!twoPts()) pinch = null; drag = null; return; }
       if (!drag) return;
+      if (!drag.moved && !drag.spine && e.type === "pointerup") setTime(minuteAt(e.clientX), true);
       if (!drag.moved && drag.spine && e.type === "pointerup") {
         var s = D().byId[drag.spine];
         if (S.selected !== s.id) setTime(clamp(Math.max(S.t, s.s), s.s, s.e - SNAP), true);
@@ -1175,6 +1231,19 @@
       scheduleListScroll();
     }
     track.addEventListener("pointerup", up);
+    // Mouse wheel / trackpad: wheel zooms around the pointer, sideways scroll pans.
+    track.addEventListener("wheel", function (e) {
+      var w = win(), span = w.b - w.a;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        if (!TZ) return;
+        e.preventDefault(); var sh = e.deltaX / (track.clientWidth || 300) * span; zoomSoon(w.a + sh, w.b + sh); return;
+      }
+      e.preventDefault();
+      var k = Math.exp(clamp(e.deltaY, -120, 120) * 0.004), at = rawMinute(e.clientX), ns = span * k;
+      var r = track.getBoundingClientRect(), a = at - ((e.clientX - r.left) / r.width) * ns;
+      zoomSoon(a, a + ns);
+    }, { passive: false });
+    $("#tzReset").addEventListener("click", function () { TZ = null; buildShelf(); renderShelf(); });
     track.addEventListener("pointercancel", up);
     track.addEventListener("keydown", function (e) {
       var step = e.shiftKey ? 30 : SNAP, d = D(), m = null;
