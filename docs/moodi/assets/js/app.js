@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.1";
+  var VERSION = "1.3.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -440,8 +440,11 @@
     if (C.campus) {
       sv("path", { class: "m-ground m-campus", d: polyD(C.campus, true) }, world);
       (C.campusExtra || []).forEach(function (pts) { sv("path", { class: "m-ground m-campus", d: polyD(pts, true) }, world); });
-      (C.grounds || []).forEach(function (pts) { sv("path", { class: "m-green", d: polyD(pts, true) }, world); });
-      (C.roads || []).forEach(function (r) { sv("path", { class: "m-road", d: polyD(r.pts), "stroke-width": Math.max(5, Math.min(12, r.w || 8)) }, world); });
+      // Static layers are drawn as one path each (not hundreds), so pan, zoom and repaints stay cheap on phones.
+      sv("path", { class: "m-green", d: (C.grounds || []).map(function (pts) { return polyD(pts, true); }).join("") }, world);
+      var byW = {};
+      (C.roads || []).forEach(function (r) { var w = Math.max(5, Math.min(12, Math.round(r.w || 8))); (byW[w] = byW[w] || []).push(polyD(r.pts)); });
+      Object.keys(byW).forEach(function (w) { sv("path", { class: "m-road", d: byW[w].join(""), "stroke-width": w }, world); });
     }
     if (C.labels && C.labels.sea) sv("rect", { class: "m-sea", x: VB[0] - 2000, y: VB[1] - 2000, width: VB[2] + 4000, height: 2000 + (b.y - VB[1]) }, world);
     for (var wi = 0; C.labels && C.labels.sea && wi < 3; wi++) {
@@ -452,8 +455,8 @@
     if (!C.campus) sv("rect", { class: "m-ground", x: b.x, y: b.y, width: b.w, height: b.h, rx: b.r }, world);
 
     C.parking.forEach(function (p) { sv("rect", { class: "m-parking", x: p[0], y: p[1], width: p[2], height: p[3], rx: 4 }, world); });
-    C.buildings.forEach(function (pts) { sv("path", { class: "m-building", d: polyD(pts, true) }, world); });
-    C.paths.forEach(function (p) { if (!p.hidden) sv("path", { class: "m-path", d: polyD(p.pts) }, world); });
+    sv("path", { class: "m-building", d: C.buildings.map(function (pts) { return polyD(pts, true); }).join("") }, world);
+    sv("path", { class: "m-path", d: C.paths.filter(function (p) { return !p.hidden; }).map(function (p) { return polyD(p.pts); }).join("") }, world);
 
     if (C.labels && C.labels.title) {
       var tt = sv("text", { class: "m-title", x: C.labels.title.at[0], y: C.labels.title.at[1] }, world);
@@ -1158,7 +1161,7 @@
     track.addEventListener("pointermove", function (e) {
       if (!drag) return;
       if (!drag.moved && Math.abs(e.clientX - drag.x) > 4) drag.moved = true;
-      if (drag.moved) setTime(minuteAt(e.clientX), true);
+      if (drag.moved) { SCRUB = true; setTime(minuteAt(e.clientX), true); }
     });
     function up(e) {
       if (!drag) return;
@@ -1168,6 +1171,7 @@
         selectSession(drag.spine, { fly: true, scroll: true, toggle: true });
       }
       drag = null;
+      if (SCRUB) { SCRUB = false; render(); }
       scheduleListScroll();
     }
     track.addEventListener("pointerup", up);
@@ -1920,6 +1924,7 @@
   /* Render                                                              */
   /* ------------------------------------------------------------------ */
   var rq = false, rqForce = false;
+  var SCRUB = false; // timeline drag in progress: the list waits for the drag to end
   function render(force) {
     if (force) rqForce = true;
     if (rq) return;
@@ -1930,7 +1935,7 @@
       renderClock();
       renderShelf();
       renderMapState();
-      renderPanel(f);
+      if (!SCRUB || f) renderPanel(f);
     });
   }
 
