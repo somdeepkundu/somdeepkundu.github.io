@@ -80,8 +80,9 @@ def rect(c, w, h, rot=0):
 PLACES = [
     dict(id="gym", name="Gymkhana Ground", short="Gymkhana Ground", lane="Gymkhana", type="outdoor",
          footprint="Gymkhana Ground", note="Main stage for the nights (Pronites)."),
+    # OAT point from Somdeep (21 Dec 2026): the amphitheatre inside the SAC complex.
     dict(id="oat", name="Open Air Theatre (OAT)", short="OAT", lane="OAT", type="outdoor",
-         draw=("circle", 34)),
+         draw=("circle", 24), at=(19.135121, 72.913577)),
     dict(id="conv", name="Convocation Hall", short="Convo Hall", lane="Convo", type="indoor",
          footprint="Convocation Hall"),
     dict(id="lt", name="PC Saxena Auditorium and Lecture Theatres (LT)", short="PC Saxena / LT", lane="LT", type="indoor",
