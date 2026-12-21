@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.3.2";
+  var VERSION = "1.3.3";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -183,7 +183,8 @@
   function planList() { return D().sessions.filter(function (s) { return S.plan[s.id]; }); }
   loadPlan();
   try { var sp = JSON.parse(store("mi-spot") || "null"); if (sp && sp.length === 2) S.spot = sp; } catch (e) {}
-  if (S.from === "spot" && !S.spot) S.from = "auto";
+  // "My spot" and "Closest gate" were dropped from the From list (1.3.3): fall back to the Main Gate.
+  if (S.from === "spot" || S.from === "auto") S.from = "g2";
 
   function isFestivalDay() { return now().date === D().date; }
   function liveMinute() { return Math.floor(now().min); }
@@ -872,7 +873,7 @@
   }
   function clearSpot() {
     S.spot = null; store("mi-spot", null);
-    if (S.from === "spot") { S.from = ME.map ? "me" : "auto"; store("mi-from", S.from); }
+    if (S.from === "spot") { S.from = ME.map ? "me" : "g2"; store("mi-from", S.from); }
     renderGeo();
     if (SETUP.on) { enableSetup(); S.tab = "setup"; drawSetupDots(); var firstT = allTargets().filter(function (t) { return !calibPoints().some(function (p) { return p.id === t.id; }); })[0]; showTarget(firstT ? firstT.id : null, false); } refreshRoute(false); render(true);
   }
@@ -897,12 +898,11 @@
     $("#spotBtn").setAttribute("aria-pressed", String(S.picking));
     // the "from" picker
     var nar = narrowShelf();
-    var sel = $("#fromSel"), opts = [["auto", nar ? "Closest gate" : "From the closest gate"]].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { return [h.id, nar ? h.name : "From " + h.name]; }));
+    var sel = $("#fromSel"), opts = [].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { return [h.id, nar ? h.name : "From " + h.name]; }));
     if (ME.map) opts.unshift(["me", nar ? "Where I am" : "From where I am"]);
-    if (S.spot) opts.splice(ME.map ? 1 : 0, 0, ["spot", nar ? "My spot" : "From my spot"]);
     var html = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
     if (sel.innerHTML !== html) sel.innerHTML = html;
-    if (S.from === "me" && !ME.map) { /* fall back silently */ sel.value = "auto"; } else sel.value = S.from;
+    if (S.from === "me" && !ME.map) { /* fall back silently */ sel.value = "g2"; } else sel.value = S.from;
     // status chip
     var chip = $("#geoChip"), txt = "", acts = "";
     if (S.picking) { txt = "Tap the map where you are standing."; acts = '<button type="button" data-geo="cancel">Cancel</button>'; }

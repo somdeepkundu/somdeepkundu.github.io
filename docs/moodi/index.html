@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css?v=1.3.2">
+<link rel="stylesheet" href="assets/css/app.css?v=1.3.3">
 <script>
   /* Apply the saved theme before first paint so there is no flash. */
   try { var t = localStorage.getItem("mi-theme"); document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); } catch (e) {}
@@ -62,7 +62,7 @@
           <select id="fromSel"><option value="auto">From the closest gate</option></select>
           <span data-icon="chev" class="ico-r"></span>
         </label>
-        <button class="pill-btn" id="spotBtn" type="button" aria-pressed="false" title="Tap the map where you are"><span data-icon="spot"></span><span class="lbl">Set my spot</span></button>
+        <button class="pill-btn" id="spotBtn" type="button" hidden aria-pressed="false" title="Tap the map where you are"><span data-icon="spot"></span><span class="lbl">Set my spot</span></button>
         <button class="pill-btn" id="layerAccess" type="button" aria-pressed="false" title="Step-free entrances and routes" hidden><span data-icon="access"></span><span class="lbl">Step-free</span></button>
         <button class="pill-btn" id="layerAmen" type="button" aria-pressed="false" title="Show food outlets"><span data-icon="pin"></span><span class="lbl">Food</span></button>
       </div>
@@ -161,6 +161,6 @@
 
 <script src="data/programme.js"></script>
 <script src="data/campus.js"></script>
-<script src="assets/js/app.js?v=1.3.2"></script>
+<script src="assets/js/app.js?v=1.3.3"></script>
 </body>
 </html>
