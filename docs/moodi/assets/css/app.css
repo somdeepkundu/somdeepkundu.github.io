@@ -1229,3 +1229,9 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .brand-logo { display: block; height: 34px; width: auto; }
 :root:not([data-theme="dark"]) .brand-logo { filter: brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(4000%) hue-rotate(245deg); }
 @media (max-width: 520px) { .brand-logo { height: 32px; } }
+
+/* Zoomable timeline: clip what falls outside the window, keep the playhead knob */
+.track { clip-path: inset(-24px 0 -24px 0); }
+.track.zoomed { cursor: ew-resize; }
+.shelf-body { position: relative; }
+.tz-reset { position: absolute; left: 0; top: -3px; z-index: 2; height: 20px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-2); font: 600 11px/18px var(--font-ui); cursor: pointer; }
