@@ -222,6 +222,8 @@ def main():
         n = f["properties"].get("name") or ""
         if "Gate" in n and "(Gate" in n:
             continue
+        if n == "Gymkhana Ground":  # drawn as a venue; as a building it would swallow SAC and the OAT
+            continue
         pts = simplify([local(*p) for p in r])
         if len(pts) >= 3:
             buildings.append(pts)
@@ -322,6 +324,12 @@ def main():
     amen = {"1": {"name": "Food and drink (campus outlets)", "at": [e["p"] for e in eat], "names": [e["name"] for e in eat]}}
 
     # ---- extent --------------------------------------------------------------------------------
+    # The OAT sits in the open middle of the old SAC ring, but OSM draws SAC as one solid block.
+    # Cut the OAT out of it (buildings are drawn with fill-rule evenodd).
+    for v in venues:
+        if v["id"] == "oat" and v.get("shape"):
+            buildings.append(v["shape"])
+
     campus_js = {
         "units": "metres east (x) and south (y) of the map centre",
         "viewBox": [round(x0), round(y0), round(W), round(H)],

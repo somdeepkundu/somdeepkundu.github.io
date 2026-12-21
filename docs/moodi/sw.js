@@ -3,7 +3,7 @@
    - Programme and map data are fetched network-first, so a fix published on the day reaches people quickly.
    - Opens the right session when someone taps a reminder notification.
    Bump VERSION whenever you publish a change. */
-var VERSION = "moodi-1.2.1";
+var VERSION = "moodi-1.3.0";
 var SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./assets/css/app.css", "./assets/js/app.js",
@@ -11,7 +11,7 @@ var SHELL = [
   "./assets/icons/icon.svg", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png",
   "./assets/fonts/poppins-latin-400-normal.woff2", "./assets/fonts/poppins-latin-500-normal.woff2",
   "./assets/fonts/poppins-latin-600-normal.woff2", "./assets/fonts/poppins-latin-700-normal.woff2",
-  "./assets/fonts/anton-latin-400-normal.woff2"
+  "./assets/fonts/anton-latin-400-normal.woff2", "./assets/img/moodi-logo.webp"
 ];
 
 self.addEventListener("install", function (e) {

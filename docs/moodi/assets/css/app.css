@@ -246,7 +246,7 @@ svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none;
 .m-wave { fill: none; stroke: var(--sea-line); stroke-width: 3; stroke-linecap: round; }
 .m-ground { fill: var(--ground); }
 .m-wall { fill: none; stroke: var(--wall); stroke-width: 13; }
-.m-building { vector-effect: non-scaling-stroke; fill: var(--building); stroke: var(--building-line); stroke-width: 1; stroke-linejoin: round; }
+.m-building { vector-effect: non-scaling-stroke; fill: var(--building); fill-rule: evenodd; stroke: var(--building-line); stroke-width: 1; stroke-linejoin: round; }
 .m-parking { fill: var(--parking); opacity: .82; }
 .m-path { fill: none; stroke: var(--path); stroke-width: 4; stroke-dasharray: 12 9; stroke-linecap: round; stroke-linejoin: round; }
 .m-title { font-family: var(--font-book); font-style: italic; font-weight: 500; font-size: 46px; fill: var(--ink-3); opacity: .55; }
@@ -1223,3 +1223,9 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .me-halo { fill: color-mix(in srgb, #38BDF8 35%, transparent); }
 .me-acc { fill: color-mix(in srgb, #38BDF8 16%, transparent); stroke: color-mix(in srgb, #38BDF8 60%, transparent); }
 .m-hostel text { font-family: var(--font-display); font-size: 26px; letter-spacing: .04em; fill: var(--ink-2); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Festival logo (white on transparent) in the header */
+.brand-name { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
+.brand-logo { display: block; height: 34px; width: auto; }
+:root:not([data-theme="dark"]) .brand-logo { filter: brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(4000%) hue-rotate(245deg); }
+@media (max-width: 520px) { .brand-logo { height: 32px; } }
