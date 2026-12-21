@@ -15,9 +15,9 @@ import argparse, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "data")
 
-# Map extent: the three gates in the south to the hostel grounds north of the Gymkhana.
-LAT0, LAT1 = 19.1228, 19.1385
-LNG0, LNG1 = 72.9075, 72.9215
+# Map extent: the whole IIT Bombay campus boundary (iitbmap) with a small margin.
+LAT0, LAT1 = 19.1225, 19.1425
+LNG0, LNG1 = 72.9010, 72.9212
 CLAT, CLNG = (LAT0 + LAT1) / 2, (LNG0 + LNG1) / 2
 R = 6371008.0
 RAD = math.pi / 180
@@ -241,6 +241,12 @@ def main():
 
     bring = ring_of(boundary)
     campus = simplify([local(*p) for p in bring], 3.0)
+    # The boundary has more than one part (a separate plot by the lake): draw them all.
+    extra = []
+    if boundary["type"] == "MultiPolygon":
+        for poly in boundary["coordinates"]:
+            if poly[0] is not bring:
+                extra.append(simplify([local(*p) for p in poly[0]], 3.0))
 
     # ---- venues --------------------------------------------------------------------------------
     mv = {v["name"]: v for v in bundle["venues"]}
@@ -287,6 +293,25 @@ def main():
         node = nearest_node(c)
         gates.append({"id": G["id"], "name": G["name"], "hint": G["hint"], "at": node, "side": "bottom"})
 
+    x0, y0 = local(LNG0, LAT1)
+    x1, y1 = local(LNG1, LAT0)
+    W, H = x1 - x0, y1 - y0
+    # ---- hostels: labelled on the map and usable as a starting point for routes ---------------
+    groups = {}
+    for f in bfeat:
+        n = (f["properties"].get("name") or "")
+        m = re.match(r"Hostel(?: No)?\s*(\d+)", n)
+        r = ring_of(f["geometry"])
+        if m and r:
+            groups.setdefault(int(m.group(1)), []).extend(local(*q) for q in r)
+    hostels = []
+    for num in sorted(groups):
+        c = centroid(groups[num])
+        c = [round(c[0], 1), round(c[1], 1)]
+        if not (x0 <= c[0] <= x1 and y0 <= c[1] <= y1):
+            continue
+        hostels.append({"id": "h%d" % num, "name": "Hostel %d" % num, "short": "H%d" % num, "at": c, "node": nearest_node(c)})
+
     # ---- amenities: food outlets inside the festival area ---------------------------------------
     eat = []
     for f in food:
@@ -296,20 +321,19 @@ def main():
     amen = {"1": {"name": "Food and drink (campus outlets)", "at": [e["p"] for e in eat], "names": [e["name"] for e in eat]}}
 
     # ---- extent --------------------------------------------------------------------------------
-    x0, y0 = local(LNG0, LAT1)
-    x1, y1 = local(LNG1, LAT0)
-    W, H = x1 - x0, y1 - y0
     campus_js = {
         "units": "metres east (x) and south (y) of the map centre",
         "viewBox": [round(x0), round(y0), round(W), round(H)],
         "boundary": {"x": round(x0), "y": round(y0), "w": round(W), "h": round(H), "r": 0},
         "campus": campus,
+        "campusExtra": extra,
         "venues": venues,
         "buildings": buildings,
         "grounds": grounds,
         "roads": roadlines,
         "parking": [],
         "gates": gates,
+        "hostels": hostels,
         "paths": paths,
         "amenities": amen,
         "geo": {
@@ -328,10 +352,10 @@ def main():
         "labels": {"title": None},
         "gateNote": "the Main Gate (Gate 2)",
     }
-    # Opening view: every mapped venue and gate, with a margin.
-    pts = [p for v in venues for p in v["shape"]] + [g["at"] for g in gates]
-    campus_js["home"] = [round(min(p[0] for p in pts) - 40), round(min(p[1] for p in pts) - 40),
-                         round(max(p[0] for p in pts) + 40), round(max(p[1] for p in pts) + 40)]
+    # Opening view and the "whole campus" button: the full campus boundary, with a margin.
+    pts = campus + [p for r in extra for p in r]
+    campus_js["home"] = [round(min(p[0] for p in pts) - 20), round(min(p[1] for p in pts) - 20),
+                         round(max(p[0] for p in pts) + 20), round(max(p[1] for p in pts) + 20)]
 
     # ---- programme -----------------------------------------------------------------------------
     days = sorted(bundle["days"], key=lambda d: d["date"])

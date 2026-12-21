@@ -1222,3 +1222,4 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .me-core { fill: #38BDF8; stroke: #FFFFFF; stroke-width: 4.5; }
 .me-halo { fill: color-mix(in srgb, #38BDF8 35%, transparent); }
 .me-acc { fill: color-mix(in srgb, #38BDF8 16%, transparent); stroke: color-mix(in srgb, #38BDF8 60%, transparent); }
+.m-hostel text { font-family: var(--font-display); font-size: 26px; letter-spacing: .04em; fill: var(--ink-2); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; }

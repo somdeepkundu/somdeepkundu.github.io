@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.2.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -353,6 +353,8 @@
   function origins() {
     if (S.from === "me" && ME.map) return [{ pt: ME.map, label: "where you are", kind: "me" }];
     if (S.from === "spot" && S.spot) return [{ pt: S.spot, label: "your spot", kind: "spot" }];
+    var hs = (C.hostels || []).filter(function (h) { return h.id === S.from; });
+    if (hs.length) return [{ pt: hs[0].node, label: hs[0].name, kind: "hostel" }];
     var gs = /^g\d$/.test(S.from) ? C.gates.filter(function (g) { return g.id === S.from; }) : C.gates;
     return gs.map(function (g) { return { pt: g.at, label: g.name, kind: "gate", gate: g }; });
   }
@@ -437,6 +439,7 @@
     sv("rect", { class: "m-outside", x: VB[0] - 2000, y: VB[1] - 2000, width: VB[2] + 4000, height: VB[3] + 4000 }, world);
     if (C.campus) {
       sv("path", { class: "m-ground m-campus", d: polyD(C.campus, true) }, world);
+      (C.campusExtra || []).forEach(function (pts) { sv("path", { class: "m-ground m-campus", d: polyD(pts, true) }, world); });
       (C.grounds || []).forEach(function (pts) { sv("path", { class: "m-green", d: polyD(pts, true) }, world); });
       (C.roads || []).forEach(function (r) { sv("path", { class: "m-road", d: polyD(r.pts), "stroke-width": Math.max(5, Math.min(12, r.w || 8)) }, world); });
     }
@@ -457,6 +460,11 @@
       tt.textContent = C.labels.title.text;
     }
 
+    var hg = sv("g", { id: "hostels" }, world);
+    (C.hostels || []).forEach(function (h) {
+      var g = scalable(sv("g", { class: "m-hostel" }, hg), h.at[0], h.at[1]);
+      var tx = sv("text", { "text-anchor": "middle", y: 5 }, g); tx.textContent = h.short;
+    });
     var vg = sv("g", { id: "venues" }, world);
     C.venues.forEach(function (v) {
       if (v.unmapped) return;
@@ -501,6 +509,7 @@
 
     if (C.campus) sv("path", { class: "m-wall", d: polyD(C.campus, true) }, world);
     else sv("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: b.r, class: "m-wall" }, world);
+    (C.campusExtra || []).forEach(function (pts) { sv("path", { class: "m-wall", d: polyD(pts, true) }, world); });
 
     if (C.labels && C.labels.sea) {
       var st = sv("text", { class: "m-sea-label", x: C.labels.sea.at[0], y: C.labels.sea.at[1], "text-anchor": "middle" }, world);
@@ -712,7 +721,7 @@
     sv("path", { class: "route-casing", d: d }, routeLayer);
     sv("path", { class: "route-line" + (reduceMotion ? "" : " flow"), d: d }, routeLayer);
     var end = r.pts[r.pts.length - 1];
-    if (r.origin.kind === "gate") sv("circle", { class: "route-start", r: 11 }, scalable(sv("g", null, routeLayer), r.pts[0][0], r.pts[0][1]));
+    if (r.origin.kind === "gate" || r.origin.kind === "hostel") sv("circle", { class: "route-start", r: 11 }, scalable(sv("g", null, routeLayer), r.pts[0][0], r.pts[0][1]));
     sv("circle", { class: "route-end", r: 10 }, scalable(sv("g", null, routeLayer), end[0], end[1]));
     updateScalables();
     if (fly) fitBox(bbox(r.pts.concat(extra)), { pad: 0.14, min: 520, maxK: 2 });
@@ -885,7 +894,7 @@
     $("#spotBtn").setAttribute("aria-pressed", String(S.picking));
     // the "from" picker
     var nar = narrowShelf();
-    var sel = $("#fromSel"), opts = [["auto", nar ? "Closest gate" : "From the closest gate"]].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; }));
+    var sel = $("#fromSel"), opts = [["auto", nar ? "Closest gate" : "From the closest gate"]].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { return [h.id, nar ? h.name : "From " + h.name]; }));
     if (ME.map) opts.unshift(["me", nar ? "Where I am" : "From where I am"]);
     if (S.spot) opts.splice(ME.map ? 1 : 0, 0, ["spot", nar ? "My spot" : "From my spot"]);
     var html = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
