@@ -13,7 +13,7 @@ This website is built with
 
 | Where | What |
 |---|---|
-| `docs/` | All content, same as before: Markdown pages, images, PDFs, and the web apps (`pujo-map/`, `epidemic-sim/`, `litfest/`, `gram-suvidha-map/`). Every URL stays the same. |
+| `docs/` | All content, same as before: Markdown pages, images, PDFs, and the web apps (`pujo-map/`, `epidemic-sim/`, `litfest/`, `moodi/`, `gram-suvidha-map/`). Every URL stays the same. |
 | `web/src/data/projects.js` | The project cards on the home page and /projects/. Add a new project here. |
 | `web/src/data/site.js` | Name, nav, social links, skills. |
 | `web/src/components/react/` | The React parts: home page, the live "layers" hero, project grid. |
