@@ -1185,7 +1185,8 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 }
 :root[data-theme="dark"] body { background: linear-gradient(180deg, #0B0826 0%, #17105A 45%, #3A1A86 80%, #6A2FB0 100%) fixed; }
 :root[data-theme="dark"] .top { background: linear-gradient(180deg, #07051C, #120C3E); border-bottom-color: #2A2270; }
-:root[data-theme="dark"] .panel, :root[data-theme="dark"] .sheet { background: transparent; }
+:root[data-theme="dark"] .panel { background: transparent; }
+:root[data-theme="dark"] .sheet { background: #120C40; }
 :root[data-theme="dark"] .panel-scroll { background: linear-gradient(180deg, rgba(13,9,48,.0), rgba(74,30,140,.35)); }
 
 .brand-name {
@@ -1217,3 +1218,7 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .s[data-cat="humourfest"] { --cat: #6EE7A0; } .s[data-cat="world-fiesta"] { --cat: #FFB547; }
 @media (max-width: 520px) { .bn-long { display: none; } }
 :root[data-theme="dark"] .m-path { opacity: .55; }
+/* the "you are here" dot must stand out on the night map */
+.me-core { fill: #38BDF8; stroke: #FFFFFF; stroke-width: 4.5; }
+.me-halo { fill: color-mix(in srgb, #38BDF8 35%, transparent); }
+.me-acc { fill: color-mix(in srgb, #38BDF8 16%, transparent); stroke: color-mix(in srgb, #38BDF8 60%, transparent); }
