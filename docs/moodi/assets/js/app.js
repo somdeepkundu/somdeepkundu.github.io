@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.3.0";
+  var VERSION = "1.3.1";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -1852,7 +1852,7 @@
     var d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 0, 0, 0) + (m - 330) * 60000);
     return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00Z";
   }
-  function icsText(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function icsText(s) { return String(s || "").replace(/\r\n?/g, "\n").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
   function fold(line) { var out = [], i = 0; while (line.length - i > 74) { out.push((i ? " " : "") + line.slice(i, i + 74)); i += 74; } out.push((i ? " " : "") + line.slice(i)); return out.join("\r\n"); }
   function downloadIcs() {
     var list = planList(), d = D();
