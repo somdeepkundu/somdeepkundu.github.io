@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.4.0";
+  var VERSION = "1.5.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -352,6 +352,7 @@
   /* Directions                                                          */
   /* ------------------------------------------------------------------ */
   function origins() {
+    if (S.from === "none") return []; // the visitor turned walking routes off
     if (S.from === "me" && ME.map) return [{ pt: ME.map, label: "where you are", kind: "me" }];
     if (S.from === "spot" && S.spot) return [{ pt: S.spot, label: "your spot", kind: "spot" }];
     var hs = (C.hostels || []).filter(function (h) { return h.id === S.from; });
@@ -842,7 +843,7 @@
     if (m) ME.onCampus = insideCampus(m); // calibrated: use the real campus outline
     else ME.onCampus = metresBetween([c.latitude, c.longitude], GEO.centre || [c.latitude, c.longitude]) <= (GEO.campusRadius || 230);
     ME.map = m && ME.onCampus ? [Math.round(m[0]), Math.round(m[1])] : null;
-    if (ME.map && S.from !== "spot" && !ME.autoFrom) {
+    if (ME.map && S.from !== "spot" && S.from !== "none" && !ME.autoFrom) {
       S.from = "me"; ME.autoFrom = true;
       // First fix on campus: show the visitor where they are.
       if (!routeTarget) fitBox([ME.map[0] - 220, ME.map[1] - 220, ME.map[0] + 220, ME.map[1] + 220], { pad: 0.05, maxK: 2.4 });
@@ -900,16 +901,21 @@
     var nar = narrowShelf();
     var sel = $("#fromSel"), opts = [].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { return [h.id, nar ? h.name : "From " + h.name]; }));
     if (ME.map) opts.unshift(["me", nar ? "Where I am" : "From where I am"]);
+    opts.push(["none", nar ? "No route" : "Don't show a route"]);
     var html = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
     if (sel.innerHTML !== html) sel.innerHTML = html;
     if (S.from === "me" && !ME.map) { /* fall back silently */ sel.value = "g2"; } else sel.value = S.from;
     // status chip
-    var chip = $("#geoChip"), txt = "", acts = "";
+    var chip = $("#geoChip"), txt = "", acts = "", here = null;
     if (S.picking) { txt = "Tap the map where you are standing."; acts = '<button type="button" data-geo="cancel">Cancel</button>'; }
     else if (ME.pending) txt = "Finding your location…";
     else if (ME.msg) { txt = ME.msg; acts = '<button type="button" data-geo="pick">Set my spot</button><button type="button" class="x" data-geo="dismiss" aria-label="Dismiss">' + icon("close") + "</button>"; }
     else if (ME.on && ME.fix && !ME.onCampus) { txt = "You don't seem to be at IIT Bombay right now. Routes start from " + (C.gateNote || "the closest gate") + "."; acts = '<button type="button" class="x" data-geo="stop" aria-label="Stop using location">' + icon("close") + "</button>"; }
     else if (ME.on && ME.fix && !ME.map) { txt = "You're at IIT Bombay. Your exact spot isn't available yet, so tap Set my spot to route from where you are."; acts = '<button type="button" data-geo="pick">Set my spot</button><button type="button" class="x" data-geo="stop" aria-label="Stop using location">' + icon("close") + "</button>"; }
+    else if (ME.on && ME.map && (here = hereNow()) && here.txt) {
+      txt = here.txt;
+      acts = '<button type="button" data-geo="here" data-v="' + esc(here.v.id) + '">Show</button><button type="button" class="x" data-geo="stop" aria-label="Stop using location">' + icon("close") + "</button>";
+    }
     else if (ME.on && ME.map) {
       var acc = Math.round(ME.fix.acc);
       txt = acc > 35 ? "GPS is weak here (about ±" + acc + " m). If the blue dot looks wrong, tap Set my spot." : "Showing where you are, to within about " + acc + " m.";
@@ -1525,6 +1531,33 @@
   /* Live-location setup (organisers): record GPS at known map places     */
   /* ------------------------------------------------------------------ */
   var SETUP = { on: /[?&](setup|calibrate)\b/.test(location.search || ""), target: null, cap: null, picking: false, pick: null, timer: null };
+  // "You're at …": the venue the GPS dot is in or right beside (within ~35 m), with what is on there now.
+  function distToShape(pt, sh) {
+    var best = Infinity;
+    for (var i = 0, j = sh.length - 1; i < sh.length; j = i++) {
+      var ax = sh[j][0], ay = sh[j][1], bx = sh[i][0], by = sh[i][1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+      var u = L ? clamp(((pt[0] - ax) * dx + (pt[1] - ay) * dy) / L, 0, 1) : 0;
+      best = Math.min(best, Math.hypot(pt[0] - ax - u * dx, pt[1] - ay - u * dy));
+    }
+    return best;
+  }
+  function hereNow() {
+    if (!ME.map || !ME.fix || ME.fix.acc > 60) return null;
+    var pt = ME.map, v = venueAt(pt), m = mpu ? mpu() : 1;
+    if (!v) {
+      var bestD = Infinity;
+      C.venues.forEach(function (x) { if (x.unmapped || !(x.shape || []).length) return; var d = distToShape(pt, x.shape) * m; if (d < bestD) { bestD = d; v = x; } });
+      if (bestD > 35) v = null;
+    }
+    if (!v) return null;
+    var t = isFestivalDay() ? liveMinute() : S.t, list = D().sessions.filter(function (s) { return s.venue === v.id; });
+    var on = list.filter(function (s) { return s.s <= t && t < s.e; })[0], next = list.filter(function (s) { return s.s > t; })[0];
+    var txt = "You're at " + v.short + ". ";
+    if (on) txt += "On now: " + on.title + ", till " + fmt(on.e) + ".";
+    else if (next) txt += "Next here: " + next.title + " at " + fmt(next.s) + ".";
+    else txt += "Nothing more here today.";
+    return { v: v, txt: txt };
+  }
   function venueAt(pt) {
     var hit = null;
     C.venues.forEach(function (v) {
@@ -2015,6 +2048,7 @@
     }
     renderClock();
     renderShelf();
+    if (ME.on && ME.map) renderGeo(); // keep "You're at … On now …" current
     checkReminders();
   }
 
@@ -2075,6 +2109,7 @@
       else if (a === "pick") { S.picking = true; mapwrap.classList.add("picking"); renderGeo(); }
       else if (a === "stop") stopLocate();
       else if (a === "dismiss") { ME.msg = ""; renderGeo(); }
+      else if (a === "here") { var hv = VENUES[b.getAttribute("data-v")]; if (hv) selectVenue(hv.id, true); }
     });
     $("#remindBanner").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
