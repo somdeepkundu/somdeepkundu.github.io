@@ -29,3 +29,7 @@ Festival content belongs to the Mood Indigo organisers. Code MIT. Fonts: Poppins
 ## 3D view
 
 The 3D button loads `vendor/maplibre/` (MapLibre GL JS 4.7.1, BSD-3-Clause, see its LICENSE.txt) and `assets/js/map3d.js` only when used. Buildings are extruded by floor count from iitbmap / OpenStreetMap (ODbL). The ground follows `terrain/` (Terrarium tiles from Copernicus DEM GLO-30, © ESA, made for the campus-chanda app). No basemap tiles are fetched.
+
+## Share image
+
+`assets/img/thumbnail.jpg` (the link preview) was generated with Google Gemini from a prompt by Somdeep, then the official Mood Indigo logo was placed over the generated one and the image cropped to 1200 × 630.
