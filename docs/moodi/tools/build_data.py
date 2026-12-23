@@ -77,6 +77,25 @@ def rect(c, w, h, rot=0):
 # coordinates moodi.org publishes ("draw"). Places with no published location have no shape:
 # their events are listed but get no pin or route.
 # ---------------------------------------------------------------------------------------------
+# Buildings worth picking out on the 3D map: own colour and a name label (iitbmap name -> label, colour).
+LANDMARKS = {
+    "Nandan Nilekani Main Building": ("Main Building (MB)", "#E9B949"),
+    "Central Library": ("Central Library", "#2EC4B6"),
+    "Industrial Design Center": ("IDC", "#FF7AC6"),
+    "Lecture Hall Complex 3": ("LHC 3", "#7AA7FF"),
+    "Viktor Menezes Convention Centre": ("VMCC", "#7AD3FF"),
+    "Hospital": ("Hospital", "#F25F5C"),
+    "Gymkhana": ("Gymkhana", "#9BE15D"),
+    "SAC": ("Old SAC", "#C792EA"),
+    "Rahul Bajaj Technology Innovation Centre": ("RBTIC", "#FFB86B"),
+    "Desai Sethi School of Entrepreneurship": ("DSSE", "#FFB86B"),
+    "Padmavihar Guest House": ("Padmavihar Guest House", "#B8C0FF"),
+    "Jal Vihar Guest House": ("Jal Vihar Guest House", "#B8C0FF"),
+    "Kendriya Vidyalaya": ("Kendriya Vidyalaya", "#B8C0FF"),
+}
+# Hostel nicknames: add only ones checked against a source (H14: facebook.com/siliconship).
+HOSTEL_NICK = {14: "Silicon Ship"}
+
 PLACES = [
     dict(id="gym", name="Gymkhana Ground", short="Gymkhana Ground", lane="Gymkhana", type="outdoor",
          footprint="Gymkhana Ground", note="Main stage for the nights (Pronites)."),
@@ -214,7 +233,7 @@ def main():
         return min(netpts, key=lambda q: math.hypot(q[0] - p[0], q[1] - p[1]))
 
     # ---- buildings and grounds for orientation --------------------------------------------------
-    buildings, grounds, blevels = [], [], []
+    buildings, grounds, blevels, binfo = [], [], [], []
     for f in bfeat:
         r = ring_of(f["geometry"])
         if not r or not inside(*centroid(r)):
@@ -228,6 +247,16 @@ def main():
         if len(pts) >= 3:
             buildings.append(pts)
             blevels.append(int(f["properties"].get("levels") or 0))
+            # 3D colour/label: landmark, hostel ("h"), department with a short name ("d"), or plain ("")
+            pr = f["properties"]
+            if n in LANDMARKS:
+                binfo.append({"k": "l", "name": LANDMARKS[n][0], "col": LANDMARKS[n][1]})
+            elif re.match(r"Hostel(?: No)?\s*\d+", n):
+                binfo.append({"k": "h"})
+            elif pr.get("short") or re.search(r"Department|Centre|Center|School", n):
+                binfo.append({"k": "d", "name": pr.get("short") or n})
+            else:
+                binfo.append(None)
     for f in sports:
         r = ring_of(f["geometry"])
         if not r or f["geometry"]["type"] not in ("Polygon", "MultiPolygon") or not inside(*centroid(r)):
@@ -316,7 +345,10 @@ def main():
         c = [round(c[0], 1), round(c[1], 1)]
         if not (x0 <= c[0] <= x1 and y0 <= c[1] <= y1):
             continue
-        hostels.append({"id": "h%d" % num, "name": "Hostel %d" % num, "short": "H%d" % num, "at": c, "node": nearest_node(c)})
+        h = {"id": "h%d" % num, "name": "Hostel %d" % num, "short": "H%d" % num, "at": c, "node": nearest_node(c)}
+        if num in HOSTEL_NICK:
+            h["nick"] = HOSTEL_NICK[num]
+        hostels.append(h)
 
     # ---- amenities: food outlets inside the festival area ---------------------------------------
     eat = []
@@ -333,6 +365,7 @@ def main():
         if v["id"] == "oat" and v.get("shape"):
             buildings.append(v["shape"])
             blevels.append(-1)  # a hole, not a building: the 3D view skips it
+            binfo.append(None)
 
     campus_js = {
         "units": "metres east (x) and south (y) of the map centre",
@@ -343,6 +376,7 @@ def main():
         "venues": venues,
         "buildings": buildings,
         "buildingLevels": blevels,
+        "buildingInfo": binfo,
         "grounds": grounds,
         "roads": roadlines,
         "parking": [],

@@ -1263,3 +1263,14 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .brand-credit { margin: 2px 0 0; font: 500 11px/1.2 var(--font-ui); letter-spacing: .02em; color: var(--ink-3); white-space: nowrap; }
 .brand-credit .heart { font-size: 11px; }
 :root[data-theme="dark"] .brand-credit { color: #B9B2E6; }
+
+/* 3D building names (landmarks, departments, hostels) */
+.m3-name { pointer-events: none; display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity .15s; }
+.m3-name b { font: 600 11px/1.1 var(--font-ui); color: #D9D3FF; text-shadow: 0 1px 2px #000, 0 0 6px rgba(7,5,26,.9); white-space: nowrap; }
+.m3-name i { font: italic 500 10px/1.1 var(--font-ui); color: #F7D23E; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+.m3-name.lm b { font-size: 12px; color: var(--lm, #fff); }
+.m3-name.dept b { font-size: 10px; color: #A79FDF; }
+.m3-name.hostel b { color: #AFC0FF; }
+.m3-name.hide, .m3-name.off { visibility: hidden !important; }
+.m3-names-btn { font: 700 13px/1 var(--font-ui) !important; color: #F7D23E !important; }
+.m3-names-btn[aria-pressed="false"] { color: #8E86C8 !important; text-decoration: line-through; }
