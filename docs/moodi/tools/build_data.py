@@ -93,8 +93,12 @@ LANDMARKS = {
     "Jal Vihar Guest House": ("Jal Vihar Guest House", "#B8C0FF"),
     "Kendriya Vidyalaya": ("Kendriya Vidyalaya", "#B8C0FF"),
 }
-# Hostel nicknames: add only ones checked against a source (H14: facebook.com/siliconship).
-HOSTEL_NICK = {14: "Silicon Ship"}
+# Hostel nicknames: only sourced ones. H14 from facebook.com/siliconship; the rest from the list Somdeep
+# sent on 23 Dec 2026 (Hostel Affairs directory gymkhana.iitb.ac.in/~hostelaffairs/hostels/ and hostel
+# Instagram handles). Hostels without a widely used nickname keep their number.
+HOSTEL_NICK = {3: "Vitruvians", 4: "Madhouse", 5: "Penthouse", 6: "Vikings", 10: "Phoenix",
+               12: "Crown of the Campus", 14: "Silicon Ship", 15: "Trident", 16: "Olympus",
+               17: "Cordelia", 18: "Lycans"}
 
 PLACES = [
     dict(id="gym", name="Gymkhana Ground", short="Gymkhana Ground", lane="Gymkhana", type="outdoor",
