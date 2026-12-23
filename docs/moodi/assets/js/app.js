@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.8.1";
+  var VERSION = "1.9.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -736,6 +736,40 @@
   }
   function refreshRoute(fly) { if (routeTarget) paintRoute(fly); }
 
+  /* Crowd caution: venues that are on now or start within 30 min, close to the route (within 70 m)
+     or to the destination. Two or more of them together make a crowded stretch. */
+  var CROWD_NEAR = 70, CROWD_SOON = 30;
+  function busyVenues(t) {
+    return C.venues.filter(function (v) {
+      if (v.unmapped || !v.label) return false;
+      var st = venueStatus(v.id, t);
+      return st.state === "live" || (st.state === "soon" && st.session && st.session.s - t <= CROWD_SOON);
+    }).map(function (v) { var st = venueStatus(v.id, t); return { v: v, st: st, live: st.state === "live" }; });
+  }
+  function crowdOnRoute(r, destId) {
+    if (!r || !r.pts || r.pts.length < 2) return null;
+    var near = busyVenues(S.t).filter(function (b) {
+      for (var i = 0; i < r.pts.length; i++) if (Math.hypot(r.pts[i][0] - b.v.label[0], r.pts[i][1] - b.v.label[1]) <= CROWD_NEAR) return true;
+      return b.v.id === destId;
+    });
+    if (!near.length) return null;
+    var dest = near.filter(function (b) { return b.v.id === destId; })[0];
+    if (near.length === 1 && !(dest && dest.live)) return null; // one quiet "soon" spot is not a crowd
+    var names = near.map(function (b) { return b.v.short || b.v.name; });
+    var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+    var text = near.length > 1
+      ? "Crowded stretch: " + list + " have shows on or starting soon along this route. Expect crowds and allow about " + Math.min(15, 5 * near.length) + " extra minutes."
+      : list + " has a show on now, so expect a crowd at the entrance. Allow about 5 extra minutes.";
+    return { venues: near.map(function (b) { return { id: b.v.id, at: b.v.label, live: b.live }; }), text: text };
+  }
+  function walk3d() {
+    var r = lastRoute; if (!r) return;
+    revealMap();
+    var go = function () { if (M3 && M3.walk) M3.walk(r.pts); else setTimeout(go, 250); };
+    if (!mapwrap.classList.contains("is-3d")) set3d(true);
+    go();
+  }
+
   // Pointer interaction: pan, pinch, wheel, tap
   var pointers = {}, gesture = null;
   function pcount() { return Object.keys(pointers).length; }
@@ -931,6 +965,7 @@
         status: m3status,
         selected: function () { var sel = S.selected ? D().byId[S.selected] : null; return sel ? sel.venue : S.venue; },
         route: function () { return lastRoute; },
+        crowd: function () { var sel = S.selected ? D().byId[S.selected] : null; var vid = sel ? sel.venue : (routeTarget && routeTarget.venue ? routeTarget.venue.id : null); return lastRoute ? crowdOnRoute(lastRoute, vid) : null; },
         me: function () { return ME.on && ME.map ? ME.map : null; },
         focus: function () { var v = S.venue && VENUES[S.venue]; return v ? v.label : ((ME.on && ME.map) || null); },
         openVenue: function (id) { if (S.venue !== id || S.selected) selectVenue(id, true); }
@@ -1398,7 +1433,9 @@
     if (s.about) h += '<p class="about-s">' + esc(s.about) + "</p>";
     if (v.unmapped) h += '<p class="note">' + icon("pin") + "<span>" + esc(v.note || "This venue isn't on the map yet.") + "</span></p>";
     if (r) {
-      h += '<p class="note">' + icon("walk") + "<span>About " + walkMin(r.len) + " min walk from " + esc(fromText(r)) + " to the " + (r.stepFree ? "step-free entrance of " + esc(v.short) : esc(v.short) + " entrance") + ". The route is on the map." + (v.note ? " " + esc(v.note) : "") + "</span></p>";
+      h += '<p class="note">' + icon("walk") + "<span>About " + walkMin(r.len) + " min walk from " + esc(fromText(r)) + " to the " + (r.stepFree ? "step-free entrance of " + esc(v.short) : esc(v.short) + " entrance") + ". The route is on the map." + (v.note ? " " + esc(v.note) : "") + ' <button class="link" type="button" data-act="walk3d">Walk it in 3D</button></span></p>';
+      var cr = crowdOnRoute(r, v.id);
+      if (cr) h += '<p class="note crowd">' + icon("alert") + "<span>" + esc(cr.text) + "</span></p>";
     }
     if (v.access && v.access.length) {
       if (!S.access) h += '<p class="note">' + icon("access") + '<span>This venue has a marked step-free entrance. <button class="link" type="button" data-act="stepfree">Route me there</button></span></p>';
@@ -1870,6 +1907,7 @@
       else if (act === "amen") flashAmenity(b.getAttribute("data-n"));
       else if (act === "amenroute") { var an = b.getAttribute("data-n"); revealMap(); flashAmenity(an, true); routeAmenity(an, true); }
       else if (act === "stepfree" || act === "stepfreetoggle") { setAccess(act === "stepfree" ? true : b.checked); }
+      else if (act === "walk3d") walk3d();
       else if (act === "remindon") setReminders(true);
       else if (act === "remindtoggle") setReminders(b.checked);
       else if (act === "testremind") { var ps = planList()[0]; if (ps) fireReminder(ps, remindAt(ps), true); }
