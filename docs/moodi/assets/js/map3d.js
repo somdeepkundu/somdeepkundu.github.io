@@ -15,8 +15,21 @@
     function line(pts, props) { return { type: "Feature", properties: props || {}, geometry: { type: "LineString", coordinates: pts.map(ll) } }; }
     function fc(f) { return { type: "FeatureCollection", features: f }; }
 
-    var lv = C.buildingLevels || [];
-    var buildings = fc(C.buildings.map(function (b, i) { return lv[i] === -1 ? null : poly(b, { h: Math.max(1, lv[i] || 2) * 3.2 }); }).filter(Boolean));
+    var lv = C.buildingLevels || [], info = C.buildingInfo || [];
+    var HOSTEL = "#4A63C9", DEPT = "#3A3096";
+    function centre(pts) { var x = 0, y = 0; pts.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / pts.length, y / pts.length]; }
+    var names = []; // name labels for landmarks and departments (hostels come from C.hostels)
+    var buildings = fc(C.buildings.map(function (b, i) {
+      if (lv[i] === -1) return null;
+      var bi = info[i] || {}, col = bi.k === "l" ? bi.col : bi.k === "h" ? HOSTEL : bi.k === "d" ? DEPT : null;
+      if (bi.k === "l" || bi.k === "d") names.push({ text: bi.name, at: centre(b), pri: bi.k === "l" ? 3 : 1, cls: bi.k === "l" ? "lm" : "dept", col: bi.k === "l" ? bi.col : null });
+      var props = { h: Math.max(1, lv[i] || 2) * 3.2 };
+      if (col) props.col = col;
+      return poly(b, props);
+    }).filter(Boolean));
+    // One label per name (a landmark split over several footprints gets one label).
+    var seenName = {};
+    names = names.filter(function (n) { if (seenName[n.text]) return false; seenName[n.text] = 1; return true; });
     var campus = fc([poly(C.campus)].concat((C.campusExtra || []).map(function (r) { return poly(r); })));
     var grounds = fc((C.grounds || []).map(function (g) { return poly(g); }));
     var roads = fc((C.roads || []).map(function (r) { return line(r.pts, { w: r.w || 8 }); }));
@@ -42,11 +55,50 @@
       var mk = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(ll(v.label || v.shape[0])).addTo(map);
       return { mk: mk, el: el };
     }
-    function hostelLabels() {
+    // Building names (landmarks, departments, hostels): on/off switch, and never two on top of each other.
+    var nameEls = [], namesOn = true;
+    try { namesOn = localStorage.getItem("mi-names3d") !== "off"; } catch (e) {}
+    function nameLabels() {
       (C.hostels || []).forEach(function (h) {
-        var el = document.createElement("div"); el.className = "m3-hostel"; el.textContent = h.short;
+        var el = document.createElement("div"); el.className = "m3-name hostel";
+        el.innerHTML = "<b></b>" + (h.nick ? "<i></i>" : "");
+        el.querySelector("b").textContent = h.short;
+        if (h.nick) el.querySelector("i").textContent = h.nick;
         new maplibregl.Marker({ element: el }).setLngLat(ll(h.at)).addTo(map);
+        nameEls.push({ el: el, pri: h.nick ? 2.5 : 2 });
       });
+      names.forEach(function (n) {
+        var el = document.createElement("div"); el.className = "m3-name " + n.cls;
+        el.innerHTML = "<b></b>"; el.querySelector("b").textContent = n.text;
+        if (n.col) el.style.setProperty("--lm", n.col);
+        new maplibregl.Marker({ element: el }).setLngLat(ll(n.at)).addTo(map);
+        nameEls.push({ el: el, pri: n.pri });
+      });
+      nameEls.sort(function (a, b) { return b.pri - a.pri; });
+    }
+    var declT = 0, declDone = false;
+    function declutter() {
+      clearTimeout(declT);
+      declT = setTimeout(function () {
+        var boxes = [];
+        mapped.forEach(function (v) { var L = markers[v.id]; if (L) boxes.push(L.el.getBoundingClientRect()); });
+        nameEls.forEach(function (n) {
+          n.el.classList.remove("hide");
+          if (!namesOn) { n.el.classList.add("off"); return; }
+          n.el.classList.remove("off");
+          var r = n.el.getBoundingClientRect();
+          var hit = r.width === 0 || boxes.some(function (b) { return r.left < b.right + 2 && r.right > b.left - 2 && r.top < b.bottom + 2 && r.bottom > b.top - 2; });
+          if (hit) n.el.classList.add("hide"); else boxes.push(r);
+        });
+      }, 60);
+    }
+    function namesControl() {
+      var box = document.createElement("div"); box.className = "maplibregl-ctrl maplibregl-ctrl-group m3-names-ctrl";
+      var b = document.createElement("button"); b.type = "button"; b.className = "m3-names-btn"; b.textContent = "Aa";
+      function sync() { b.setAttribute("aria-pressed", String(namesOn)); b.title = namesOn ? "Hide building names" : "Show building names"; b.setAttribute("aria-label", b.title); }
+      b.addEventListener("click", function () { namesOn = !namesOn; try { localStorage.setItem("mi-names3d", namesOn ? "on" : "off"); } catch (e) {} sync(); declutter(); });
+      sync(); box.appendChild(b);
+      return { onAdd: function () { return box; }, onRemove: function () { box.remove(); } };
     }
 
     function update() {
@@ -93,18 +145,22 @@
             { id: "roads", type: "line", source: "roads", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#3A3192", "line-width": ["interpolate", ["exponential", 2], ["zoom"], 14, 1, 17, 6, 19, 22] } },
             { id: "paths", type: "line", source: "paths", paint: { "line-color": "#46B3C2", "line-opacity": 0.35, "line-width": 1, "line-dasharray": [2, 2] } },
             { id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F7D23E", "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2.5, 18, 7] } },
-            { id: "bld", type: "fill-extrusion", source: "bld", paint: { "fill-extrusion-color": ["interpolate", ["linear"], ["get", "h"], 3, "#1F1858", 20, "#30278A", 40, "#4536AE"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } },
+            { id: "bld", type: "fill-extrusion", source: "bld", paint: { "fill-extrusion-color": ["coalesce", ["get", "col"], ["interpolate", ["linear"], ["get", "h"], 3, "#1F1858", 20, "#30278A", 40, "#4536AE"]], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } },
             { id: "venues", type: "fill-extrusion", source: "venues", paint: { "fill-extrusion-color": ["get", "col"], "fill-extrusion-height": ["+", ["get", "h"], ["*", ["get", "sel"], 4]], "fill-extrusion-opacity": 0.95 } }
           ]
         }
       });
       if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+      map.addControl(namesControl(), "top-right");
+      map.on("moveend", declutter);
+      map.on("idle", function () { if (!declDone) { declDone = true; declutter(); } });
+      map.on("movestart", function () { declDone = false; });
       map.on("click", "venues", function (e) { var f = e.features && e.features[0]; if (f) api.openVenue(f.properties.id); });
       map.on("mouseenter", "venues", function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", "venues", function () { map.getCanvas().style.cursor = ""; });
       map.on("load", function () {
-        ready = true; hostelLabels(); update();
+        ready = true; nameLabels(); update(); declutter();
         var at = container && document.querySelector("#" + container + " .maplibregl-ctrl-attrib");
         if (at) at.classList.remove("maplibregl-compact-show");
       });

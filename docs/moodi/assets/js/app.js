@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.6.1";
+  var VERSION = "1.7.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -947,7 +947,7 @@
     $("#spotBtn").setAttribute("aria-pressed", String(S.picking));
     // the "from" picker
     var nar = narrowShelf();
-    var sel = $("#fromSel"), opts = [].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { return [h.id, nar ? h.name : "From " + h.name]; }));
+    var sel = $("#fromSel"), opts = [].concat(C.gates.map(function (g) { return [g.id, nar ? g.name : "From " + g.name]; })).concat((C.hostels || []).map(function (h) { var nm = h.name + (h.nick ? " (" + h.nick + ")" : ""); return [h.id, nar ? nm : "From " + nm]; }));
     if (ME.map) opts.unshift(["me", nar ? "Where I am" : "From where I am"]);
     opts.push(["none", nar ? "No route" : "Don't show a route"]);
     var html = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
