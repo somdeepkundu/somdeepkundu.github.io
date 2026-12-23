@@ -32,4 +32,4 @@ The 3D button loads `vendor/maplibre/` (MapLibre GL JS 4.7.1, BSD-3-Clause, see 
 
 ## Share image
 
-`assets/img/thumbnail.jpg` (the link preview) was generated with Google Gemini from a prompt by Somdeep, then the official Mood Indigo logo was placed over the generated one and the image cropped to 1200 × 630.
+`assets/img/thumbnail.jpg` (the link preview) was generated with Google Gemini (Neon model) from a prompt by Somdeep, then the official Mood Indigo logo was placed over the generated one and the image cropped to 1200 × 630.
