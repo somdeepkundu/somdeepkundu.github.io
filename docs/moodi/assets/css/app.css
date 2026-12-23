@@ -1274,3 +1274,12 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .m3-name.hide, .m3-name.off { visibility: hidden !important; }
 .m3-names-btn { font: 700 13px/1 var(--font-ui) !important; color: #F7D23E !important; }
 .m3-names-btn[aria-pressed="false"] { color: #8E86C8 !important; text-decoration: line-through; }
+
+/* Crowd caution under the walking route */
+.note.crowd { color: #FF8FA3; }
+.note.crowd svg.i { color: #FF4D6D; }
+.m3-crowd { pointer-events: none; padding: 2px 8px 2px 20px; border-radius: 999px; font: 600 11px/1.5 var(--font-ui, system-ui, sans-serif);
+  color: #fff; background: rgba(255, 77, 109, .78); border: 1px solid #FF4D6D; position: relative; white-space: nowrap; }
+.m3-crowd::before { content: "!"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; color: #FF4D6D; font-size: 9px; line-height: 10px; text-align: center; font-weight: 800; }
+.m3-crowd.live { background: rgba(255, 77, 109, .95); }
