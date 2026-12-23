@@ -1258,3 +1258,8 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .m3-label.sel .n { color: #F7D23E; }
 .m3-hostel { font: 600 10px/1 var(--font-ui); color: #B9B2E6; text-shadow: 0 1px 2px #000; pointer-events: none; }
 .m3-me { width: 18px; height: 18px; border-radius: 50%; background: #38BDF8; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(56,189,248,.25); }
+
+/* Credit line under the logo */
+.brand-credit { margin: 2px 0 0; font: 500 11px/1.2 var(--font-ui); letter-spacing: .02em; color: var(--ink-3); white-space: nowrap; }
+.brand-credit .heart { font-size: 11px; }
+:root[data-theme="dark"] .brand-credit { color: #B9B2E6; }
