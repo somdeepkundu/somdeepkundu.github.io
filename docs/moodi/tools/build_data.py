@@ -119,8 +119,10 @@ PLACES = [
     # moodi.org puts NCC Ground on the Gymkhana pin; this point is from Somdeep (21 Dec 2026).
     dict(id="ncc", name="NCC Ground", short="NCC Ground", lane="NCC Gr.", type="outdoor",
          draw=("rect", 70, 50, 0), at=(19.1335431, 72.9138190)),
-    dict(id="spl", name="SPL", short="SPL", lane="SPL", type="indoor", unmapped=True,
-         note="Somewhere on the IIT Bombay campus: moodi.org doesn't give the exact spot yet. Ask a volunteer."),
+    # SPL spot from Somdeep's geotagged photo (CropView, 23 Dec 2026, 19.135621, 72.914474, looking at the
+    # crowd and stage): the open ground just in front of Domino's, beside Old SAC.
+    dict(id="spl", name="SPL (in front of Domino's)", short="SPL", lane="SPL", type="outdoor",
+         draw=("rect", 40, 28, 0), at=(19.13570, 72.91440), note="In front of Domino's, next to Old SAC."),
     dict(id="osp", name="OSP", short="OSP", lane="OSP", type="outdoor", unmapped=True,
          note="Somewhere on the IIT Bombay campus: moodi.org doesn't give the exact spot yet. Ask a volunteer."),
 ]
