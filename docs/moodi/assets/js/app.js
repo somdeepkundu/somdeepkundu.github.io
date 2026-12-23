@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.5.0";
+  var VERSION = "1.6.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -706,6 +706,7 @@
     });
     $$(".m-entry", svg).forEach(function (e) { e.classList.toggle("dim", !!focusVenue && e.getAttribute("data-venue") !== focusVenue); });
     placeLabels();
+    if (M3) M3.update();
   }
 
   var lastRoute = null, routeTarget = null;
@@ -729,6 +730,7 @@
     if (r.origin.kind === "gate" || r.origin.kind === "hostel") sv("circle", { class: "route-start", r: 11 }, scalable(sv("g", null, routeLayer), r.pts[0][0], r.pts[0][1]));
     sv("circle", { class: "route-end", r: 10 }, scalable(sv("g", null, routeLayer), end[0], end[1]));
     updateScalables();
+    if (M3) { M3.update(); if (fly && routeTarget.venue) M3.fly(routeTarget.venue.label); }
     if (fly) fitBox(bbox(r.pts.concat(extra)), { pad: 0.14, min: 520, maxK: 2 });
     return r;
   }
@@ -808,6 +810,7 @@
     $("#zoomIn").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1.5); });
     $("#zoomOut").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1 / 1.5); });
     $("#zoomReset").addEventListener("click", function () { home(false); });
+    $("#view3d").addEventListener("click", function () { set3d(!mapwrap.classList.contains("is-3d")); });
     if (window.ResizeObserver) new ResizeObserver(function () { measure(); clampView(view); applyView(); }).observe(svg);
     else window.addEventListener("resize", function () { measure(); applyView(); });
   }
@@ -853,6 +856,7 @@
     if (SETUP.on) { enableSetup(); S.tab = "setup"; drawSetupDots(); var firstT = allTargets().filter(function (t) { return !calibPoints().some(function (p) { return p.id === t.id; }); })[0]; showTarget(firstT ? firstT.id : null, false); }
     var moved = !lastGeoRender || !ME.map || Math.hypot(ME.map[0] - lastGeoRender[0], ME.map[1] - lastGeoRender[1]) > 12;
     if (moved) { lastGeoRender = ME.map; if (S.from === "me") refreshRoute(false); render(true); }
+    if (M3) M3.update();
   }
   function onPosErr(e) {
     ME.pending = false;
@@ -878,6 +882,50 @@
     renderGeo();
     if (SETUP.on) { enableSetup(); S.tab = "setup"; drawSetupDots(); var firstT = allTargets().filter(function (t) { return !calibPoints().some(function (p) { return p.id === t.id; }); })[0]; showTarget(firstT ? firstT.id : null, false); } refreshRoute(false); render(true);
   }
+  /* 3D view (MapLibre, loaded on first use; see assets/js/map3d.js) */
+  var M3 = null, M3loading = false;
+  function loadOnce(tag, attrs) {
+    return new Promise(function (ok, no) {
+      var el = document.createElement(tag); Object.keys(attrs).forEach(function (k) { el[k] = attrs[k]; });
+      el.onload = ok; el.onerror = no; document.head.appendChild(el);
+    });
+  }
+  function m3status(id) {
+    var st = venueStatus(id, S.t), t = S.t, text = "", cls = "";
+    if (st.state === "live") { text = st.session.title; cls = "live"; }
+    else if (st.state === "soon") { text = st.session.title.length > 22 ? relIn(st.session.s - t) : st.session.title + ", " + relIn(st.session.s - t); cls = "soon"; }
+    else if (st.state === "open") { text = "Next " + fmt(st.session.s); cls = "soon"; }
+    else { text = "Done for today"; cls = "done"; }
+    return { state: st.state, text: text, cls: cls };
+  }
+  function set3d(on) {
+    on = !!on;
+    $("#view3d").setAttribute("aria-pressed", String(on));
+    $("#view3d").textContent = on ? "2D" : "3D";
+    mapwrap.classList.toggle("is-3d", on);
+    $("#map3d").hidden = !on;
+    if (!on) return;
+    if (M3) { M3.resize(); M3.update(); return; }
+    if (M3loading) return;
+    M3loading = true;
+    Promise.all([
+      loadOnce("link", { rel: "stylesheet", href: "vendor/maplibre/maplibre-gl.css" }),
+      loadOnce("script", { src: "vendor/maplibre/maplibre-gl-csp.js" })
+    ]).then(function () { return loadOnce("script", { src: "assets/js/map3d.js?v=" + VERSION }); }).then(function () {
+      M3 = window.MoodIndigo3D({
+        C: C, base: "",
+        inset: function () { return (typeof mapInsetBottom === "function" ? mapInsetBottom() : 0) + (isPhone() ? 70 : 0); },
+        status: m3status,
+        selected: function () { var sel = S.selected ? D().byId[S.selected] : null; return sel ? sel.venue : S.venue; },
+        route: function () { return lastRoute; },
+        me: function () { return ME.on && ME.map ? ME.map : null; },
+        focus: function () { var v = S.venue && VENUES[S.venue]; return v ? v.label : ((ME.on && ME.map) || null); },
+        openVenue: function (id) { if (S.venue !== id || S.selected) selectVenue(id, true); }
+      });
+      try { M3.open("map3d"); } catch (e) { M3 = null; toast("3D doesn't work on this device. Showing the flat map."); set3d(false); }
+    }).catch(function () { toast("Couldn't load the 3D map. Showing the flat map."); set3d(false); }).then(function () { M3loading = false; });
+  }
+
   function renderGeo() {
     // marker layer
     var showDot = !!(ME.on && ME.map);

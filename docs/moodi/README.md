@@ -25,3 +25,7 @@ python3 tools/build_data.py --bundle /tmp/bundle.json --iitbmap /tmp/iitbmap/src
 After a data or code change, bump `VERSION` in `sw.js` and `assets/js/app.js`.
 
 Festival content belongs to the Mood Indigo organisers. Code MIT. Fonts: Poppins and Anton (OFL).
+
+## 3D view
+
+The 3D button loads `vendor/maplibre/` (MapLibre GL JS 4.7.1, BSD-3-Clause, see its LICENSE.txt) and `assets/js/map3d.js` only when used. Buildings are extruded by floor count from iitbmap / OpenStreetMap (ODbL). The ground follows `terrain/` (Terrarium tiles from Copernicus DEM GLO-30, © ESA, made for the campus-chanda app). No basemap tiles are fetched.
