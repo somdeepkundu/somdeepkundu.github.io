@@ -21,7 +21,7 @@
     var names = []; // name labels for landmarks and departments (hostels come from C.hostels)
     var buildings = fc(C.buildings.map(function (b, i) {
       if (lv[i] === -1) return null;
-      var bi = info[i] || {}, col = bi.k === "l" ? bi.col : bi.k === "h" ? HOSTEL : bi.k === "d" ? DEPT : null;
+      var bi = info[i] || {}, col = bi.k === "l" ? bi.col : bi.k === "h" ? HOSTEL : null; // departments and the rest get the glass texture
       if (bi.k === "l" || bi.k === "d") names.push({ text: bi.name, at: centre(b), pri: bi.k === "l" ? 3 : 1, cls: bi.k === "l" ? "lm" : "dept", col: bi.k === "l" ? bi.col : null });
       var props = { h: Math.max(1, lv[i] || 2) * 3.2 };
       if (col) props.col = col;
@@ -145,12 +145,30 @@
             { id: "roads", type: "line", source: "roads", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#3A3192", "line-width": ["interpolate", ["exponential", 2], ["zoom"], 14, 1, 17, 6, 19, 22] } },
             { id: "paths", type: "line", source: "paths", paint: { "line-color": "#46B3C2", "line-opacity": 0.35, "line-width": 1, "line-dasharray": [2, 2] } },
             { id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F7D23E", "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2.5, 18, 7] } },
-            { id: "bld", type: "fill-extrusion", source: "bld", paint: { "fill-extrusion-color": ["coalesce", ["get", "col"], ["interpolate", ["linear"], ["get", "h"], 3, "#1F1858", 20, "#30278A", 40, "#4536AE"]], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } },
+            // Ordinary buildings: see-through glass with a faint window grid (OpenMapTiles-style 3D buildings).
+            { id: "bld", type: "fill-extrusion", source: "bld", filter: ["!", ["has", "col"]], paint: { "fill-extrusion-pattern": "mi-win", "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.62 } },
+            // Landmarks, hostels and departments keep their own colours, a little more solid.
+            { id: "bld-col", type: "fill-extrusion", source: "bld", filter: ["has", "col"], paint: { "fill-extrusion-color": ["get", "col"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.82, "fill-extrusion-vertical-gradient": true } },
             { id: "venues", type: "fill-extrusion", source: "venues", paint: { "fill-extrusion-color": ["get", "col"], "fill-extrusion-height": ["+", ["get", "h"], ["*", ["get", "sel"], 4]], "fill-extrusion-opacity": 0.95 } }
           ]
         }
       });
       if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() });
+      // The window texture is drawn here (no sprite file to fetch): indigo glass, lighter mullions, a few lit windows.
+      map.on("styleimagemissing", function (e) {
+        if (e.id !== "mi-win" || map.hasImage("mi-win")) return;
+        var n = 64, cv = document.createElement("canvas"); cv.width = cv.height = n;
+        var g = cv.getContext("2d");
+        g.fillStyle = "#29226F"; g.fillRect(0, 0, n, n);
+        // 4 x 4 windows per tile; a few warm or cool ones are lit
+        var lit = { 1: "rgba(247,210,62,.45)", 6: "rgba(122,167,255,.35)", 11: "rgba(247,210,62,.3)", 14: "rgba(255,122,198,.3)" };
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+          g.fillStyle = lit[r * 4 + c] || "rgba(20,16,56,.75)";
+          g.fillRect(c * 16 + 5, r * 16 + 4, 7, 8);
+        }
+        var d = g.getImageData(0, 0, n, n);
+        map.addImage("mi-win", { width: n, height: n, data: new Uint8Array(d.data.buffer) });
+      });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
       map.addControl(namesControl(), "top-right");
       map.on("moveend", declutter);

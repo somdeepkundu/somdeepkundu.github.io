@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.7.0";
+  var VERSION = "1.8.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -810,7 +810,13 @@
     $("#zoomIn").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1.5); });
     $("#zoomOut").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1 / 1.5); });
     $("#zoomReset").addEventListener("click", function () { home(false); });
-    $("#view3d").addEventListener("click", function () { set3d(!mapwrap.classList.contains("is-3d")); });
+    $("#view3d").addEventListener("click", function () { var on = !mapwrap.classList.contains("is-3d"); store("mi-3d", on ? "1" : "0"); set3d(on); });
+    // 3D is the default view (Somdeep, 23 Dec); the flat map stays one tap away and is remembered.
+    // Without WebGL the app stays on the flat map.
+    (function () {
+      var gl = false; try { var cv = document.createElement("canvas"); gl = !!(cv.getContext("webgl2") || cv.getContext("webgl")); } catch (e) {}
+      if (gl && store("mi-3d") !== "0" && !SETUP.on) setTimeout(function () { set3d(true); }, 0);
+    })();
     if (window.ResizeObserver) new ResizeObserver(function () { measure(); clampView(view); applyView(); }).observe(svg);
     else window.addEventListener("resize", function () { measure(); applyView(); });
   }
