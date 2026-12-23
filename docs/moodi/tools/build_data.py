@@ -214,7 +214,7 @@ def main():
         return min(netpts, key=lambda q: math.hypot(q[0] - p[0], q[1] - p[1]))
 
     # ---- buildings and grounds for orientation --------------------------------------------------
-    buildings, grounds = [], []
+    buildings, grounds, blevels = [], [], []
     for f in bfeat:
         r = ring_of(f["geometry"])
         if not r or not inside(*centroid(r)):
@@ -227,6 +227,7 @@ def main():
         pts = simplify([local(*p) for p in r])
         if len(pts) >= 3:
             buildings.append(pts)
+            blevels.append(int(f["properties"].get("levels") or 0))
     for f in sports:
         r = ring_of(f["geometry"])
         if not r or f["geometry"]["type"] not in ("Polygon", "MultiPolygon") or not inside(*centroid(r)):
@@ -270,6 +271,8 @@ def main():
             if not f:
                 sys.exit("No footprint named %r in iitbmap" % P["footprint"])
             shape = simplify([local(*p) for p in ring_of(f["geometry"])])
+            if f["properties"].get("levels"):
+                v["levels"] = int(f["properties"]["levels"])
         else:
             if P.get("at"):
                 c = local(P["at"][1], P["at"][0])
@@ -329,6 +332,7 @@ def main():
     for v in venues:
         if v["id"] == "oat" and v.get("shape"):
             buildings.append(v["shape"])
+            blevels.append(-1)  # a hole, not a building: the 3D view skips it
 
     campus_js = {
         "units": "metres east (x) and south (y) of the map centre",
@@ -338,6 +342,7 @@ def main():
         "campusExtra": extra,
         "venues": venues,
         "buildings": buildings,
+        "buildingLevels": blevels,
         "grounds": grounds,
         "roads": roadlines,
         "parking": [],

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mZHAwrct/4w6W3/zyLNqapOjZ9Sx6/e/efB+oFNJ+Fo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mZHAwrct/4w6W3/zyLNqapOjZ9Sx6/e/efB+oFNJ+Fo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css?v=1.5.0">
+<link rel="stylesheet" href="assets/css/app.css?v=1.6.0">
 <script>
   /* Apply the saved theme before first paint so there is no flash. */
   try { var t = localStorage.getItem("mi-theme"); document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); } catch (e) {}
@@ -54,6 +54,7 @@
     <section class="mapwrap" id="mapwrap" aria-label="Interactive map of the IIT Bombay campus">
       <svg class="map-svg" id="mapSvg" role="group" aria-label="Campus map. Venues are buttons." xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="map-labels" id="mapLabels"></div>
+      <div class="map3d" id="map3d" hidden></div>
 
       <div class="map-ctrl tl">
         <label class="select-wrap" title="Where directions start">
@@ -69,9 +70,12 @@
 
       <div class="map-ctrl br">
         <div class="ctrl-group">
-          <button type="button" id="locateBtn" class="locate" aria-label="Show where I am" aria-pressed="false"></button>
+          <button type="button" id="view3d" class="view3d" aria-pressed="false" title="3D view of the campus">3D</button>
         </div>
         <div class="ctrl-group">
+          <button type="button" id="locateBtn" class="locate" aria-label="Show where I am" aria-pressed="false"></button>
+        </div>
+        <div class="ctrl-group g2d">
           <button type="button" id="zoomIn" aria-label="Zoom in"></button>
           <button type="button" id="zoomOut" aria-label="Zoom out"></button>
           <button type="button" id="zoomReset" aria-label="Show the whole campus"></button>
@@ -162,6 +166,6 @@
 
 <script src="data/programme.js"></script>
 <script src="data/campus.js"></script>
-<script src="assets/js/app.js?v=1.5.0"></script>
+<script src="assets/js/app.js?v=1.6.0"></script>
 </body>
 </html>
