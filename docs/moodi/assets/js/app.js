@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.8.0";
+  var VERSION = "1.8.1";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -833,6 +833,12 @@
       ME.watch = navigator.geolocation.watchPosition(onPos, onPosErr, { enableHighAccuracy: true, maximumAge: SETUP.on ? 0 : 10000, timeout: 25000 });
     } catch (e) { onPosErr({ code: 0 }); }
   }
+  function goToMe() {
+    ME.wantGo = false;
+    if (!ME.map) { renderGeo(); return; } // off campus or no exact spot: the chip already says why
+    fitBox([ME.map[0] - 160, ME.map[1] - 160, ME.map[0] + 160, ME.map[1] + 160], { pad: 0.05, maxK: 3 });
+    if (M3) M3.fly(ME.map);
+  }
   function stopLocate(silent) {
     if (ME.watch != null && navigator.geolocation) navigator.geolocation.clearWatch(ME.watch);
     ME = { on: false, watch: null, pending: false, fix: null, map: null, onCampus: false, msg: "" };
@@ -863,6 +869,7 @@
     var moved = !lastGeoRender || !ME.map || Math.hypot(ME.map[0] - lastGeoRender[0], ME.map[1] - lastGeoRender[1]) > 12;
     if (moved) { lastGeoRender = ME.map; if (S.from === "me") refreshRoute(false); render(true); }
     if (M3) M3.update();
+    if (ME.wantGo) goToMe();
   }
   function onPosErr(e) {
     ME.pending = false;
@@ -2147,7 +2154,8 @@
       render(true);
     });
     $("#locateBtn").innerHTML = icon("locate");
-    $("#locateBtn").addEventListener("click", function () { if (ME.on) { store("mi-geo", "0"); stopLocate(); } else { store("mi-geo", "1"); startLocate(); } });
+    // The locate button takes you to where you are (2D and 3D). GPS is turned off from the x on the location chip.
+    $("#locateBtn").addEventListener("click", function () { if (ME.on && ME.fix) goToMe(); else { ME.wantGo = true; if (!ME.on) { store("mi-geo", "1"); startLocate(); } } });
     // Use GPS from the start, unless the visitor turned it off or refused it before.
     if (store("mi-geo") !== "0" && navigator.geolocation && ENV === "web") { startLocate(); ME.auto = true; }
     $("#spotBtn").addEventListener("click", function () {
