@@ -77,6 +77,9 @@
     spot: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><path d="M12 8v5M9.5 10.5h5"/>',
     bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
     hands: '<path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10.5V5a1.5 1.5 0 0 1 3 0v5.5M13 10.5V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4.2-1.4-5.4-3.6L3.3 14a1.4 1.4 0 0 1 2.3-1.5L7 14.5"/>',
+    note: '<path d="M9 18.5A2.5 2.5 0 1 1 7 16V5.5l12-2v12A2.5 2.5 0 1 1 17 13V7.2L9 8.6Z"/>',
+    mute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>',
+    sound: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
     calm: '<path d="M3 20 12 5l9 15z"/><path d="M9.5 20 12 15.5l2.5 4.5"/>',
     aid: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5h6v2M12 10.5v5.5M9.2 13.2h5.6"/>',
     walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6.5L14 17v4M8 12l2.5-4.5 4 1 2 3.5M10.5 7.5 9 14"/>'
@@ -824,6 +827,50 @@
   /* ------------------------------------------------------------------ */
   /* Live location and "my spot" (UI)                                    */
   /* ------------------------------------------------------------------ */
+  /* Music (same pattern as the Mission Para Kali Pujo app): a short, quiet clip that starts on the
+     first tap anywhere unless the visitor muted it before; the button mutes or plays; it pauses when
+     the tab is hidden. Volume fades in so it never jumps out of a phone speaker. */
+  function initMusic() {
+    var a = $("#song"), b = $("#musicBtn"), tip = $("#mtip"), VOL = 0.35, fadeT = null, tipT = null, starting = false;
+    if (!a || !b) return;
+    var want = store("mi-music") !== "off";
+    function show() {
+      var on = !a.paused;
+      b.classList.toggle("playing", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "Mute music" : "Play music");
+      b.innerHTML = icon(on ? "sound" : "mute");
+    }
+    function fadeIn() {
+      clearInterval(fadeT); a.volume = 0;
+      fadeT = setInterval(function () { a.volume = Math.min(VOL, a.volume + VOL / 20); if (a.volume >= VOL) clearInterval(fadeT); }, 80);
+    }
+    function play(quiet) { starting = !quiet; fadeIn(); var p = a.play(); if (p && p.catch) p.catch(function () { starting = false; show(); }); }
+    function say(txt, live) {
+      clearTimeout(tipT);
+      tip.innerHTML = (live ? '<span class="eq"><i></i><i></i><i></i></span>' : icon("note")) + "<span>" + esc(txt) + "</span>";
+      tip.classList.toggle("live", !!live); tip.classList.add("on");
+      tipT = setTimeout(function () { tip.classList.remove("on"); }, 3600);
+    }
+    b.addEventListener("click", function () {
+      if (a.paused) { want = true; store("mi-music", "on"); play(); }
+      else { want = false; store("mi-music", "off"); a.pause(); tip.classList.remove("on"); }
+    });
+    a.addEventListener("play", show); a.addEventListener("pause", show);
+    a.addEventListener("playing", function () { if (starting) { starting = false; say("Now playing: " + ($("#songCredit") ? $("#songCredit").textContent : "music") + ". Tap to mute", true); } });
+    function first(e) {
+      if (b.contains(e.target)) return;
+      ["pointerdown", "keydown"].forEach(function (k) { removeEventListener(k, first, true); });
+      if (want && a.paused) play();
+    }
+    ["pointerdown", "keydown"].forEach(function (k) { addEventListener(k, first, true); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { if (!a.paused) { a.pause(); a.dataset.resume = "1"; } }
+      else if (a.dataset.resume) { delete a.dataset.resume; if (want) play(true); }
+    });
+    if (store("mi-music-tip") !== "1") { store("mi-music-tip", "1"); setTimeout(function () { if (a.paused) say("Music on or off", false); }, 1500); }
+    show();
+  }
+
   function startLocate() {
     if (!navigator.geolocation) { ME.on = false; ME.msg = "This browser can't share its location. Tap Set my spot instead."; renderGeo(); return; }
     ME.on = true; ME.pending = true; ME.msg = "";
@@ -2190,6 +2237,7 @@
     placeControls();
     if (isPhone()) { setSheet("peek", true); requestAnimationFrame(function () { setSheet("peek", true); home(true); }); }
     if (window.matchMedia) { var nq = window.matchMedia("(max-width: 820px)"); if (nq.addEventListener) nq.addEventListener("change", function () { placeControls(); buildShelf(); renderGeo(); render(true); if (isPhone()) setSheet(SHEET.state, true); else { $("#stage").style.removeProperty("--sheet-vis"); } setTimeout(function () { measure(); home(true); }, 50); }); }
+    initMusic();
     $("#themeBtn").addEventListener("click", function () {
       var next = effectiveTheme() === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);

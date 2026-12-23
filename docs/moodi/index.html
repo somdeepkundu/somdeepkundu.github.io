@@ -47,9 +47,12 @@
     </div>
     <div class="days" id="days" hidden></div>
     <div class="clock" id="clock" data-mode="preview" role="status" aria-live="polite"><span class="dot"></span><span id="clockText">Preview</span></div>
+    <button class="icon-btn music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play music"></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"></button>
     <button class="icon-btn" id="aboutBtn" type="button" aria-label="About this app"></button>
+    <span class="mtip" id="mtip" aria-hidden="true"></span>
   </header>
+  <audio id="song" src="assets/audio/moodi-theme.mp3" loop preload="none"></audio>
 
   <main class="stage" id="stage">
     <section class="mapwrap" id="mapwrap" aria-label="Interactive map of the IIT Bombay campus">
@@ -144,6 +147,7 @@
       <li>Arrive-by times leave 15 minutes to find your seat. Day visitors enter only by the Main Gate (Gate 2).</li>
     </ul>
     <p>This is an unofficial companion, not affiliated with the festival organisers. The programme comes from <a href="https://moodi.org/schedule" target="_blank" rel="noopener">moodi.org/schedule</a>. The campus map is from <a href="https://github.com/iitb-oss/iitbmap" target="_blank" rel="noopener">iitbmap</a> (MIT) and &copy; OpenStreetMap contributors (ODbL). Check moodi.org for last-minute changes.</p>
+    <p class="music-credit">Music: <span id="songCredit">SONG_CREDIT</span>. <a href="https://www.youtube.com/watch?v=ifD0f0crTTU" target="_blank" rel="noopener">Listen on YouTube</a></p>
     <div class="credit">
       <p>Developed by <b>Somdeep Kundu</b>, a PhD student of IIT Bombay working on Agriculture and Rural Water Management using Earth Observation and bottom-up ground data.</p>
     </div>

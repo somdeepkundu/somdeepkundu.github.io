@@ -1274,3 +1274,20 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .m3-name.hide, .m3-name.off { visibility: hidden !important; }
 .m3-names-btn { font: 700 13px/1 var(--font-ui) !important; color: #F7D23E !important; }
 .m3-names-btn[aria-pressed="false"] { color: #8E86C8 !important; text-decoration: line-through; }
+
+/* Music button and its short label (as in the Kali Pujo app) */
+.music-btn.playing { color: var(--accent, #F7D23E); border-color: currentColor; }
+.mtip { position: absolute; top: 100%; right: 56px; margin-top: 6px; z-index: 40; pointer-events: none;
+  display: flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px;
+  background: rgba(20, 14, 60, .9); color: #fff; font-size: .78rem; white-space: nowrap;
+  opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; }
+.mtip.on { opacity: .95; transform: none; }
+.mtip svg { width: 13px; height: 13px; fill: #F7D23E; stroke: none; flex: none; }
+.top { position: relative; }
+.mtip .eq { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+.mtip .eq i { display: block; width: 2px; height: 100%; background: #F7D23E; border-radius: 1px; transform-origin: 50% 100%; animation: mi-eq .9s ease-in-out infinite alternate; }
+.mtip .eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.3s; }
+.mtip .eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.5s; }
+@keyframes mi-eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .mtip .eq i { animation: none; transform: scaleY(.7); } }
+.music-credit { font-size: .85rem; opacity: .85; }
