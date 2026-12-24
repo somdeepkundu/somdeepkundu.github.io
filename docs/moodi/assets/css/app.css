@@ -1326,3 +1326,10 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
   .spk i:nth-child(n+5) { display: none; }
 }
 .m3-label .st.live { box-shadow: 0 0 0 1.5px #fff, 0 0 12px rgba(255,77,109,.8); }
+
+/* Scale bar (2D: own; 3D: MapLibre's, styled to match) */
+.scale2d { position: absolute; left: 12px; bottom: 12px; z-index: 5; pointer-events: none; display: flex; align-items: center; gap: 6px;
+  font: 600 11px/1 var(--font-ui); color: var(--ink); text-shadow: 0 0 3px var(--surface), 0 0 6px var(--surface); }
+.scale2d .bar { display: block; height: 6px; border: 2px solid currentColor; border-top: 0; box-sizing: border-box; }
+.map3d .maplibregl-ctrl-scale { background: rgba(11,8,38,.7); color: #E6E1FF; border-color: #E6E1FF; font: 600 11px/1.4 var(--font-ui); }
+.map3d.light .maplibregl-ctrl-scale { background: rgba(255,253,246,.85); color: #1B1450; border-color: #1B1450; }
