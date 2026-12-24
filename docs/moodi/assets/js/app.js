@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.10.0";
+  var VERSION = "1.10.1";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -411,6 +411,17 @@
     world.setAttribute("transform", "translate(" + view.tx.toFixed(2) + " " + view.ty.toFixed(2) + ") scale(" + view.k.toFixed(4) + ")");
     updateScalables();
     placeLabels();
+    drawScale();
+  }
+  // Scale bar: the longest round distance that fits in about 110 px at the current zoom (map units are metres).
+  var SCALE_STEPS = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000];
+  function drawScale() {
+    var el = document.getElementById("scale2d"); if (!el) return;
+    var pxPerM = metrics.s * view.k * (C.geo && C.geo.metresPerUnit ? 1 / C.geo.metresPerUnit : 1), m = SCALE_STEPS[0];
+    for (var i = 0; i < SCALE_STEPS.length; i++) if (SCALE_STEPS[i] * pxPerM <= 110) m = SCALE_STEPS[i];
+    el.firstChild.style.width = Math.round(m * pxPerM) + "px";
+    el.lastChild.textContent = m >= 1000 ? (m / 1000) + " km" : m + " m";
+    el.style.bottom = (12 + (typeof mapInsetBottom === "function" ? mapInsetBottom() : 0)) + "px";
   }
 
   function sv(tag, attrs, parent) {

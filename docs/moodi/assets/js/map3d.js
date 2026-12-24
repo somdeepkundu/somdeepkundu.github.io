@@ -212,6 +212,8 @@
       });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
       map.addControl(namesControl(), "top-right");
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+      liftBottom();
       map.on("moveend", declutter);
       map.on("idle", function () { if (!declDone) { declDone = true; declutter(); } });
       map.on("movestart", function () { declDone = false; });
@@ -226,7 +228,9 @@
       return map;
     }
     function fly(p) { if (map && p) map.easeTo({ center: ll(p), zoom: Math.max(map.getZoom(), 16.6), duration: 700 }); }
-    function resize() { if (map) { map.resize(); if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() }); } }
+    // keep the scale bar above the phone's bottom sheet
+    function liftBottom() { var el = map && map.getContainer().querySelector(".maplibregl-ctrl-bottom-left"); if (el) el.style.bottom = (api.inset ? api.inset() : 0) + "px"; }
+    function resize() { if (map) { map.resize(); if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() }); liftBottom(); } }
     /* Walk the route in 3D: the camera starts behind the walker at the start, faces along each
        stretch of path and glides to the destination, then tilts back. Any touch stops it. */
     var walking = null;
