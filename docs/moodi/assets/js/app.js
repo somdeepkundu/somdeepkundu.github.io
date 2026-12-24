@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.9.1";
+  var VERSION = "1.10.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -554,6 +554,7 @@
       el.addEventListener("click", function () { selectVenue(v.id, true); });
       labelsEl.appendChild(el);
       labelEls[v.id] = { el: el, n: el.firstChild, st: el.lastChild, v: v };
+      el.insertAdjacentHTML("afterbegin", '<span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'); // glitter while a show is on
     });
     C.gates.forEach(function (g) {
       var el = document.createElement("div");
@@ -697,6 +698,7 @@
       else if (st.state === "open") { text = "Next " + fmt(st.session.s); cls = "soon"; label += ", next " + fmt(st.session.s); }
       else if (st.state === "idle") { text = "Done for today"; cls = "done"; }
       g.setAttribute("aria-label", label);
+      L.el.classList.toggle("live-now", st.state === "live");
       if (L.st.textContent !== text || L.cls !== cls) {
         L.st.textContent = text; L.st.className = "st " + cls; L.st.hidden = !text; L.cls = cls; L.dirty = true;
       }
@@ -971,7 +973,9 @@
     M3loading = true;
     Promise.all([
       loadOnce("link", { rel: "stylesheet", href: "vendor/maplibre/maplibre-gl.css" }),
-      loadOnce("script", { src: "vendor/maplibre/maplibre-gl-csp.js" })
+      loadOnce("script", { src: "vendor/maplibre/maplibre-gl-csp.js" }),
+      loadOnce("script", { src: "vendor/pmtiles/pmtiles.js" }),
+      loadOnce("script", { src: "basemap/paper-layers.js?v=" + VERSION })
     ]).then(function () { return loadOnce("script", { src: "assets/js/map3d.js?v=" + VERSION }); }).then(function () {
       M3 = window.MoodIndigo3D({
         C: C, base: "",
@@ -979,6 +983,7 @@
         status: m3status,
         selected: function () { var sel = S.selected ? D().byId[S.selected] : null; return sel ? sel.venue : S.venue; },
         route: function () { return lastRoute; },
+        theme: effectiveTheme,
         crowd: function () { var sel = S.selected ? D().byId[S.selected] : null; var vid = sel ? sel.venue : (routeTarget && routeTarget.venue ? routeTarget.venue.id : null); return lastRoute ? crowdOnRoute(lastRoute, vid) : null; },
         me: function () { return ME.on && ME.map ? ME.map : null; },
         focus: function () { var v = S.venue && VENUES[S.venue]; return v ? v.label : ((ME.on && ME.map) || null); },
@@ -2247,6 +2252,7 @@
       document.documentElement.setAttribute("data-theme", next);
       store("mi-theme", next);
       renderThemeBtn();
+      if (M3 && M3.setTheme) M3.setTheme(next);
     });
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
