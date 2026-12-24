@@ -61,7 +61,7 @@
       el.innerHTML = '<span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' + '<span class="n"></span><span class="st"></span>';
       el.querySelector(".n").textContent = v.short;
       el.addEventListener("click", function (e) { e.stopPropagation(); api.openVenue(v.id); });
-      var mk = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(ll(v.label || v.shape[0])).addTo(map);
+      var mk = marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(ll(v.label || v.shape[0])).addTo(map);
       return { mk: mk, el: el };
     }
     // Building names (landmarks, departments, hostels): on/off switch, and never two on top of each other.
@@ -73,18 +73,39 @@
         el.innerHTML = "<b></b>" + (h.nick ? "<i></i>" : "");
         el.querySelector("b").textContent = h.short;
         if (h.nick) el.querySelector("i").textContent = h.nick;
-        new maplibregl.Marker({ element: el }).setLngLat(ll(h.at)).addTo(map);
+        marker({ element: el }).setLngLat(ll(h.at)).addTo(map);
         nameEls.push({ el: el, pri: h.nick ? 2.5 : 2 });
       });
       names.forEach(function (n) {
         var el = document.createElement("div"); el.className = "m3-name " + n.cls;
         el.innerHTML = "<b></b>"; el.querySelector("b").textContent = n.text;
         if (n.col) el.style.setProperty("--lm", n.col);
-        new maplibregl.Marker({ element: el }).setLngLat(ll(n.at)).addTo(map);
+        marker({ element: el }).setLngLat(ll(n.at)).addTo(map);
         nameEls.push({ el: el, pri: n.pri });
       });
       nameEls.sort(function (a, b) { return b.pri - a.pri; });
     }
+    /* MapLibre fades a marker hidden behind terrain by reading one pixel back from the GPU, twice per marker
+       every 100 ms. With 70 labels that is over a thousand GPU stalls a second while the camera moves, which
+       made "Walk it in 3D" stutter after a few turns. Labels here are never hidden by the ground, so skip it. */
+    /* Scale bar worked out from the zoom and latitude. MapLibre's own one calls unproject() on every move,
+       which over terrain reads pixels back from the GPU and stalls each frame of a camera glide. */
+    function scaleControl() {
+      var el = document.createElement("div"); el.className = "maplibregl-ctrl maplibregl-ctrl-scale";
+      var steps = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000], raf = 0;
+      function draw() {
+        raf = 0;
+        var mpp = 78271.517 * Math.cos(map.getCenter().lat * RAD) / Math.pow(2, map.getZoom()), m = steps[0];
+        for (var i = 0; i < steps.length; i++) if (steps[i] / mpp <= 110) m = steps[i];
+        el.style.width = Math.round(m / mpp) + "px";
+        el.textContent = m >= 1000 ? (m / 1000) + " km" : m + " m";
+      }
+      return {
+        onAdd: function () { map.on("move", function () { if (!raf) raf = requestAnimationFrame(draw); }); draw(); return el; },
+        onRemove: function () { el.remove(); }
+      };
+    }
+    function marker(o) { var m = new maplibregl.Marker(o); m._updateOpacity = function () {}; return m; }
     var declT = 0, declDone = false;
     function declutter() {
       clearTimeout(declT);
@@ -124,7 +145,7 @@
       var cr = api.crowd ? api.crowd() : null, want = {};
       (cr ? cr.venues : []).forEach(function (v) {
         want[v.id] = 1;
-        if (!crowdMk[v.id]) { var d = document.createElement("div"); d.className = "m3-crowd"; d.textContent = "Crowded"; crowdMk[v.id] = new maplibregl.Marker({ element: d, anchor: "top", offset: [0, 14] }).setLngLat(ll(v.at)).addTo(map); }
+        if (!crowdMk[v.id]) { var d = document.createElement("div"); d.className = "m3-crowd"; d.textContent = "Crowded"; crowdMk[v.id] = marker({ element: d, anchor: "top", offset: [0, 14] }).setLngLat(ll(v.at)).addTo(map); }
         crowdMk[v.id].getElement().classList.toggle("live", !!v.live);
       });
       Object.keys(crowdMk).forEach(function (id) { if (!want[id]) { crowdMk[id].remove(); delete crowdMk[id]; } });
@@ -138,7 +159,7 @@
       });
       var me = api.me();
       if (me) {
-        if (!meMk) { var d = document.createElement("div"); d.className = "m3-me"; meMk = new maplibregl.Marker({ element: d }).setLngLat(ll(me)).addTo(map); }
+        if (!meMk) { var d = document.createElement("div"); d.className = "m3-me"; meMk = marker({ element: d }).setLngLat(ll(me)).addTo(map); }
         else meMk.setLngLat(ll(me));
       } else if (meMk) { meMk.remove(); meMk = null; }
     }
@@ -222,9 +243,9 @@
       });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
       map.addControl(namesControl(), "top-right");
-      map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+      map.addControl(scaleControl(), "bottom-left");
       liftBottom();
-      map.on("moveend", declutter);
+      map.on("moveend", function () { if (!walking) declutter(); }); // during a walk, once at the end
       map.on("idle", function () { if (!declDone) { declDone = true; declutter(); } });
       map.on("movestart", function () { declDone = false; });
       map.on("click", "venues", function (e) { var f = e.features && e.features[0]; if (f) api.openVenue(f.properties.id); });
@@ -255,14 +276,14 @@
       var bearing = function (a, b) { return (Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI + 360) % 360; };
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       var w = walking = { i: 0, stop: false };
-      var stop = function () { w.stop = true; };
+      var stop = function () { w.stop = true; if (walking === w) walking = null; };
       ["mousedown", "touchstart", "wheel"].forEach(function (k) { map.once(k, stop); });
       if (reduce) { map.jumpTo({ center: ll(p[p.length - 1]), zoom: 17.2, pitch: 60, bearing: bearing(p[0], p[p.length - 1]) }); return; }
       map.easeTo({ center: ll(p[0]), zoom: 18, pitch: 68, bearing: bearing(p[0], p[1]), duration: 1200 });
       var step = function () {
         if (w.stop || walking !== w) return;
         w.i++;
-        if (w.i >= p.length) { map.easeTo({ zoom: 17, pitch: 55, duration: 1200 }); walking = null; return; }
+        if (w.i >= p.length) { walking = null; map.easeTo({ zoom: 17, pitch: 55, duration: 1200 }); return; }
         var a = p[w.i - 1], b = p[w.i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
         var nb = w.i + 1 < p.length ? bearing(b, p[w.i + 1]) : bearing(a, b);
         map.easeTo({ center: ll(b), bearing: nb, zoom: 18, pitch: 68, duration: Math.max(500, Math.min(2600, d * 22)), easing: function (t) { return t; } });
