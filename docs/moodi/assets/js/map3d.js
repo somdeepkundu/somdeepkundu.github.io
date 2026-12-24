@@ -235,6 +235,18 @@
       map.once("moveend", step);
     }
     function stopWalk() { if (walking) walking.stop = true; walking = null; }
-    return { open: open, update: update, fly: fly, resize: resize, walk: walk };
+    // Shared place with the flat map: centre in map metres and the width shown in metres.
+    function unll(lnglat) { return [(lnglat.lng - c0[1]) * RAD * R * Math.cos(c0[0] * RAD), (c0[0] - lnglat.lat) * RAD * R]; }
+    function view() {
+      if (!map) return null;
+      var w = map.getContainer().clientWidth || 1, mpp = 78271.517 * Math.cos(c0[0] * RAD) / Math.pow(2, map.getZoom());
+      return { c: unll(map.getCenter()), span: w * mpp };
+    }
+    function setView(v) {
+      if (!map || !v) return;
+      var w = map.getContainer().clientWidth || 1, mpp = v.span / w;
+      map.jumpTo({ center: ll(v.c), zoom: Math.log(78271.517 * Math.cos(c0[0] * RAD) / mpp) / Math.LN2 });
+    }
+    return { open: open, update: update, fly: fly, resize: resize, walk: walk, view: view, setView: setView };
   };
 })();

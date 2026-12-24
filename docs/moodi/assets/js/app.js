@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.9.0";
+  var VERSION = "1.9.1";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -844,7 +844,7 @@
     $("#zoomIn").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1.5); });
     $("#zoomOut").addEventListener("click", function () { measure(); zoomAt(metrics.w / 2, metrics.h / 2, 1 / 1.5); });
     $("#zoomReset").addEventListener("click", function () { home(false); });
-    $("#view3d").addEventListener("click", function () { var on = !mapwrap.classList.contains("is-3d"); store("mi-3d", on ? "1" : "0"); set3d(on); });
+    $("#view3d").addEventListener("click", function () { var on = !mapwrap.classList.contains("is-3d"); store("mi-3d", on ? "1" : "0"); set3d(on, true); });
     // 3D is the default view (Somdeep, 23 Dec); the flat map stays one tap away and is remembered.
     // Without WebGL the app stays on the flat map.
     (function () {
@@ -945,14 +945,28 @@
     else { text = "Done for today"; cls = "done"; }
     return { state: st.state, text: text, cls: cls };
   }
-  function set3d(on) {
+  // The 2D and 3D views share one place: centre (map metres) and the width shown (metres).
+  function view2d() {
+    measure();
+    var inset = typeof mapInsetBottom === "function" ? mapInsetBottom() : 0, vh = Math.max(120, metrics.h - inset);
+    var uc = toUser(metrics.w / 2, vh / 2);
+    return { c: [(uc[0] - view.tx) / view.k, (uc[1] - view.ty) / view.k], span: metrics.w / (metrics.s * view.k) };
+  }
+  function setView2d(v) {
+    measure();
+    var inset = typeof mapInsetBottom === "function" ? mapInsetBottom() : 0, vh = Math.max(120, metrics.h - inset);
+    var k = clamp(metrics.w / (metrics.s * v.span), KMIN, KMAX), uc = toUser(metrics.w / 2, vh / 2);
+    animateTo({ k: k, tx: uc[0] - k * v.c[0], ty: uc[1] - k * v.c[1] }, 0);
+  }
+  function set3d(on, byUser) {
     on = !!on;
+    var was3d = mapwrap.classList.contains("is-3d"), from3d = was3d && !on && M3 && M3.view ? M3.view() : null, from2d = !was3d && on ? view2d() : null;
     $("#view3d").setAttribute("aria-pressed", String(on));
     $("#view3d").textContent = on ? "2D" : "3D";
     mapwrap.classList.toggle("is-3d", on);
     $("#map3d").hidden = !on;
-    if (!on) return;
-    if (M3) { M3.resize(); M3.update(); return; }
+    if (!on) { if (from3d) setView2d(from3d); return; }
+    if (M3) { M3.resize(); M3.update(); if (from2d && M3.setView) M3.setView(from2d); return; }
     if (M3loading) return;
     M3loading = true;
     Promise.all([
@@ -970,7 +984,7 @@
         focus: function () { var v = S.venue && VENUES[S.venue]; return v ? v.label : ((ME.on && ME.map) || null); },
         openVenue: function (id) { if (S.venue !== id || S.selected) selectVenue(id, true); }
       });
-      try { M3.open("map3d"); } catch (e) { M3 = null; toast("3D doesn't work on this device. Showing the flat map."); set3d(false); }
+      try { M3.open("map3d"); if (from2d && byUser) M3.setView(from2d); } catch (e) { M3 = null; toast("3D doesn't work on this device. Showing the flat map."); set3d(false); }
     }).catch(function () { toast("Couldn't load the 3D map. Showing the flat map."); set3d(false); }).then(function () { M3loading = false; });
   }
 
