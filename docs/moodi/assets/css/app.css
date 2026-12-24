@@ -904,7 +904,7 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); fon
   font-variant-numeric: tabular-nums;
 }
 .badge.live { background: var(--live); color: #fff; }
-.badge.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: blink 1.6s steps(2, start) infinite; }
+.badge.live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: blink 1.6s steps(2, start) infinite; }
 .badge.soon { background: var(--soon-soft); color: var(--soon); }
 .badge.done { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--rule); }
 .badge.kind { background: transparent; color: var(--ink-2); border: 1px solid var(--rule-strong); font-weight: 500; }
@@ -1283,3 +1283,46 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .m3-crowd::before { content: "!"; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%;
   background: #fff; color: #FF4D6D; font-size: 9px; line-height: 10px; text-align: center; font-weight: 800; }
 .m3-crowd.live { background: rgba(255, 77, 109, .95); }
+
+/* 3D on the paper basemap (light theme): dark ink labels with a cream halo */
+.map3d.light .m3-label .n { color: #1B1450; text-shadow: 0 0 3px #FFFDF6, 0 0 8px rgba(255,253,246,.95); }
+.map3d.light .m3-label .st { background: #fff; color: #1B1450; box-shadow: 0 1px 0 rgba(27,20,80,.25); border: 1px solid rgba(27,20,80,.25); }
+.map3d.light .m3-label .st.live { background: #D2122E; color: #fff; border-color: #D2122E; }
+.map3d.light .m3-label .st.soon { background: #F2B33D; color: #1B1450; border-color: #D79A1F; }
+.map3d.light .m3-label.sel .n { color: #D2122E; }
+.map3d.light .m3-name b { color: #3A3096; text-shadow: 0 0 3px #FFFDF6, 0 0 6px rgba(255,253,246,.95); }
+.map3d.light .m3-name.dept b { color: #5A5390; }
+.map3d.light .m3-name.hostel b { color: #2F46A8; }
+.map3d.light .m3-name i { color: #B3261E; text-shadow: 0 0 3px #FFFDF6; }
+.map3d.light .m3-name.lm b { text-shadow: 0 0 2px #1B1450, 0 0 6px rgba(255,253,246,.9); }
+.map3d.light .maplibregl-ctrl-attrib, .map3d.light .maplibregl-ctrl-attrib.maplibregl-compact-show { background: rgba(255,253,246,.9) !important; color: #5A5390; }
+
+/* Glitter sparks around a venue while a show is on (2D and 3D labels) */
+.m3-label { position: relative; }
+.spk { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; display: none; z-index: -1; }
+.live-now .spk { display: block; }
+.spk i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; opacity: 0; filter: drop-shadow(0 0 4px rgba(247,210,62,.9));
+  background: #F7D23E; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: mi-spark 1.8s cubic-bezier(.2,.7,.2,1) infinite; }
+.spk i:nth-child(1)  { --dx: -62px; --dy: -40px; animation-delay: 0s; }
+.spk i:nth-child(2)  { --dx: 59px; --dy: -46px; animation-delay: .18s; background: #FF7AC6; }
+.spk i:nth-child(3)  { --dx: -78px; --dy: 5px;   animation-delay: .36s; background: #fff; width: 10px; height: 10px; }
+.spk i:nth-child(4)  { --dx: 81px; --dy: 3px;   animation-delay: .54s; }
+.spk i:nth-child(5)  { --dx: -40px; --dy: 40px;  animation-delay: .72s; background: #7AD3FF; }
+.spk i:nth-child(6)  { --dx: 46px; --dy: 38px;  animation-delay: .9s;  background: #fff; width: 10px; height: 10px; }
+.spk i:nth-child(7)  { --dx: -11px; --dy: -65px; animation-delay: 1.08s; background: #FF4D6D; }
+.spk i:nth-child(8)  { --dx: 19px; --dy: -59px; animation-delay: 1.26s; width: 18px; height: 18px; }
+.spk i:nth-child(9)  { --dx: -86px; --dy: -19px; animation-delay: 1.44s; background: #FF7AC6; width: 10px; height: 10px; }
+.spk i:nth-child(10) { --dx: 89px; --dy: -22px; animation-delay: 1.62s; background: #fff; }
+@keyframes mi-spark {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0deg); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); }
+}
+.map3d.light .spk i:nth-child(3), .map3d.light .spk i:nth-child(6), .map3d.light .spk i:nth-child(10) { background: #D2122E; }
+:root[data-theme="light"] .mlabel .spk i:nth-child(3), :root[data-theme="light"] .mlabel .spk i:nth-child(6), :root[data-theme="light"] .mlabel .spk i:nth-child(10) { background: #D2122E; }
+@media (prefers-reduced-motion: reduce) {
+  .spk i { animation: none; opacity: .9; transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .6)); }
+  .spk i:nth-child(n+5) { display: none; }
+}
+.m3-label .st.live { box-shadow: 0 0 0 1.5px #fff, 0 0 12px rgba(255,77,109,.8); }

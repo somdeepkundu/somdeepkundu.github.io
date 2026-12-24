@@ -58,7 +58,7 @@
     function labelFor(v) {
       var el = document.createElement("button");
       el.type = "button"; el.className = "m3-label";
-      el.innerHTML = '<span class="n"></span><span class="st"></span>';
+      el.innerHTML = '<span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' + '<span class="n"></span><span class="st"></span>';
       el.querySelector(".n").textContent = v.short;
       el.addEventListener("click", function (e) { e.stopPropagation(); api.openVenue(v.id); });
       var mk = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(ll(v.label || v.shape[0])).addTo(map);
@@ -128,6 +128,7 @@
         var st = L.el.querySelector(".st");
         st.textContent = s.text; st.className = "st " + s.cls; st.hidden = !s.text;
         L.el.classList.toggle("sel", api.selected() === v.id);
+        L.el.classList.toggle("live-now", s.cls === "live");
         L.el.classList.toggle("quiet", s.cls === "done" && api.selected() !== v.id);
       });
       var me = api.me();
@@ -137,18 +138,24 @@
       } else if (meMk) { meMk.remove(); meMk = null; }
     }
 
-    function open(container) {
-      maplibregl.setWorkerUrl(api.base + "vendor/maplibre/maplibre-gl-csp-worker.js");
-      var dem = { type: "raster-dem", tiles: [new URL(api.base + "terrain/{z}/{x}/{y}.png", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}")], encoding: "terrarium", tileSize: 256, minzoom: 11, maxzoom: 14, bounds: [72.9, 19.118, 72.926, 19.146], attribution: "Terrain: Copernicus DEM GLO-30 (ESA)" };
-      var focus = api.focus();
-      map = new maplibregl.Map({
-        container: container, center: focus ? ll(focus) : [72.9133, 19.1330], zoom: focus ? 16.6 : 15.4, pitch: 58, bearing: -20,
-        maxPitch: 72, minZoom: 14, maxZoom: 19.5, maxBounds: [[72.892, 19.112], [72.934, 19.152]],
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: { compact: true },
-        style: {
+    /* Two looks: night (dark theme) and paper (light theme, on the Protomaps OpenStreetMap basemap). */
+    var THEMES = {
+      dark: { bg: "#07051A", campus: "#141038", campusOp: 1, hsEx: 0.55, hsShadow: "#03020C", hsLight: "#3B2C8C", hsAccent: "#1A1448",
+        grounds: "#1E5A4E", groundsOp: 0.45, ownRoads: true, roads: "#3A3192", paths: "#46B3C2", pathsOp: 0.35,
+        route: "#F7D23E", routeCasing: "rgba(7,5,26,.85)", win: "mi-win", winOp: 0.62, paper: false },
+      light: { bg: "#F4EFE4", campus: "#EFE6D2", campusOp: 0.35, hsEx: 0.35, hsShadow: "#9C8F78", hsLight: "#FFFDF6", hsAccent: "#D8CCB3",
+        grounds: "#B9D49A", groundsOp: 0.55, ownRoads: false, roads: "#FFFDF7", paths: "#2F8E9B", pathsOp: 0.55,
+        route: "#D2122E", routeCasing: "#FFFDF7", win: "mi-win-l", winOp: 0.9, paper: true }
+    };
+    var theme = api.theme && api.theme() === "light" ? "light" : "dark";
+    var dem = { type: "raster-dem", tiles: [new URL(api.base + "terrain/{z}/{x}/{y}.png", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}")], encoding: "terrarium", tileSize: 256, minzoom: 11, maxzoom: 14, bounds: [72.9, 19.118, 72.926, 19.146], attribution: "Terrain: Copernicus DEM GLO-30 (ESA)" };
+    function styleFor(t) {
+      var P = THEMES[t];
+      return {
           version: 8,
           sources: {
             dem: dem, hs: Object.assign({}, dem, { attribution: "" }),
+            protomaps: { type: "vector", url: "pmtiles://" + new URL(api.base + "basemap/campus.pmtiles", location.href).href, attribution: "Basemap: © OpenStreetMap contributors, Protomaps" },
             campus: { type: "geojson", data: campus }, grounds: { type: "geojson", data: grounds },
             roads: { type: "geojson", data: roads }, paths: { type: "geojson", data: paths },
             bld: { type: "geojson", data: buildings, attribution: "Buildings: iitbmap, © OpenStreetMap contributors" },
@@ -156,38 +163,52 @@
           },
           terrain: { source: "dem", exaggeration: 1.4 },
           layers: [
-            { id: "bg", type: "background", paint: { "background-color": "#07051A" } },
-            { id: "campus", type: "fill", source: "campus", paint: { "fill-color": "#141038" } },
-            { id: "hs", type: "hillshade", source: "hs", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "#03020C", "hillshade-highlight-color": "#3B2C8C", "hillshade-accent-color": "#1A1448" } },
-            { id: "grounds", type: "fill", source: "grounds", paint: { "fill-color": "#1E5A4E", "fill-opacity": 0.45 } },
-            { id: "roads", type: "line", source: "roads", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#3A3192", "line-width": ["interpolate", ["exponential", 2], ["zoom"], 14, 1, 17, 6, 19, 22] } },
-            { id: "paths", type: "line", source: "paths", paint: { "line-color": "#46B3C2", "line-opacity": 0.35, "line-width": 1, "line-dasharray": [2, 2] } },
+            { id: "bg", type: "background", paint: { "background-color": P.bg } },
+          ].concat(P.paper ? (window.MI_PAPER_LAYERS || []).filter(function (l) { return l.id !== "background"; }) : []).concat([
+            { id: "campus", type: "fill", source: "campus", paint: { "fill-color": P.campus, "fill-opacity": P.campusOp } },
+            { id: "hs", type: "hillshade", source: "hs", paint: { "hillshade-exaggeration": P.hsEx, "hillshade-shadow-color": P.hsShadow, "hillshade-highlight-color": P.hsLight, "hillshade-accent-color": P.hsAccent } },
+            { id: "grounds", type: "fill", source: "grounds", paint: { "fill-color": P.grounds, "fill-opacity": P.groundsOp } },
+            { id: "roads", type: "line", source: "roads", layout: { "line-cap": "round", "line-join": "round", visibility: P.ownRoads ? "visible" : "none" }, paint: { "line-color": P.roads, "line-width": ["interpolate", ["exponential", 2], ["zoom"], 14, 1, 17, 6, 19, 22] } },
+            { id: "paths", type: "line", source: "paths", paint: { "line-color": P.paths, "line-opacity": P.pathsOp, "line-width": 1, "line-dasharray": [2, 2] } },
             { id: "crowd", type: "fill", source: "crowd", paint: { "fill-color": "#FF4D6D", "fill-opacity": ["case", ["==", ["get", "live"], 1], 0.32, 0.18] } },
             { id: "crowd-edge", type: "line", source: "crowd", paint: { "line-color": "#FF4D6D", "line-width": 1.5, "line-dasharray": [2, 2], "line-opacity": 0.8 } },
-            { id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F7D23E", "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2.5, 18, 7] } },
+            { id: "route-casing", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": P.routeCasing, "line-width": ["interpolate", ["linear"], ["zoom"], 14, 5, 18, 12] } },
+            { id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": P.route, "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2.5, 18, 7] } },
             // Ordinary buildings: see-through glass with a faint window grid (OpenMapTiles-style 3D buildings).
-            { id: "bld", type: "fill-extrusion", source: "bld", filter: ["!", ["has", "col"]], paint: { "fill-extrusion-pattern": "mi-win", "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.62 } },
+            { id: "bld", type: "fill-extrusion", source: "bld", filter: ["!", ["has", "col"]], paint: { "fill-extrusion-pattern": P.win, "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": P.winOp } },
             // Landmarks, hostels and departments keep their own colours, a little more solid.
             { id: "bld-col", type: "fill-extrusion", source: "bld", filter: ["has", "col"], paint: { "fill-extrusion-color": ["get", "col"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.82, "fill-extrusion-vertical-gradient": true } },
             { id: "venues", type: "fill-extrusion", source: "venues", paint: { "fill-extrusion-color": ["get", "col"], "fill-extrusion-height": ["+", ["get", "h"], ["*", ["get", "sel"], 4]], "fill-extrusion-opacity": 0.95 } }
-          ]
-        }
+          ])
+        };
+    }
+    function open(container) {
+      maplibregl.setWorkerUrl(api.base + "vendor/maplibre/maplibre-gl-csp-worker.js");
+      if (window.pmtiles && !window.__miPm) { window.__miPm = true; maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); }
+      document.getElementById(container).classList.toggle("light", theme === "light");
+      var focus = api.focus();
+      map = new maplibregl.Map({
+        container: container, center: focus ? ll(focus) : [72.9133, 19.1330], zoom: focus ? 16.6 : 15.4, pitch: 58, bearing: -20,
+        maxPitch: 72, minZoom: 14, maxZoom: 19.5, maxBounds: [[72.892, 19.112], [72.934, 19.152]],
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: { compact: true },
+        style: styleFor(theme)
       });
       if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() });
       // The window texture is drawn here (no sprite file to fetch): indigo glass, lighter mullions, a few lit windows.
       map.on("styleimagemissing", function (e) {
-        if (e.id !== "mi-win" || map.hasImage("mi-win")) return;
+        if ((e.id !== "mi-win" && e.id !== "mi-win-l") || map.hasImage(e.id)) return;
+        var lightWin = e.id === "mi-win-l";
         var n = 64, cv = document.createElement("canvas"); cv.width = cv.height = n;
         var g = cv.getContext("2d");
-        g.fillStyle = "#29226F"; g.fillRect(0, 0, n, n);
-        // 4 x 4 windows per tile; a few warm or cool ones are lit
-        var lit = { 1: "rgba(247,210,62,.45)", 6: "rgba(122,167,255,.35)", 11: "rgba(247,210,62,.3)", 14: "rgba(255,122,198,.3)" };
+        // night: indigo glass with a few lit windows; paper: cream walls with slate windows and warm lit ones
+        g.fillStyle = lightWin ? "#F6EEDF" : "#29226F"; g.fillRect(0, 0, n, n);
+        var lit = lightWin ? { 1: "#F2B33D", 11: "#F2B33D" } : { 1: "rgba(247,210,62,.45)", 6: "rgba(122,167,255,.35)", 11: "rgba(247,210,62,.3)", 14: "rgba(255,122,198,.3)" };
         for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
-          g.fillStyle = lit[r * 4 + c] || "rgba(20,16,56,.75)";
+          g.fillStyle = lit[r * 4 + c] || (lightWin ? "#8F97B8" : "rgba(20,16,56,.75)");
           g.fillRect(c * 16 + 5, r * 16 + 4, 7, 8);
         }
         var d = g.getImageData(0, 0, n, n);
-        map.addImage("mi-win", { width: n, height: n, data: new Uint8Array(d.data.buffer) });
+        map.addImage(e.id, { width: n, height: n, data: new Uint8Array(d.data.buffer) });
       });
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
       map.addControl(namesControl(), "top-right");
@@ -247,6 +268,14 @@
       var w = map.getContainer().clientWidth || 1, mpp = v.span / w;
       map.jumpTo({ center: ll(v.c), zoom: Math.log(78271.517 * Math.cos(c0[0] * RAD) / mpp) / Math.LN2 });
     }
-    return { open: open, update: update, fly: fly, resize: resize, walk: walk, view: view, setView: setView };
+    function setTheme(t) {
+      t = t === "light" ? "light" : "dark";
+      if (!map || t === theme) return;
+      theme = t;
+      map.getContainer().classList.toggle("light", t === "light");
+      map.setStyle(styleFor(t));
+      map.once("styledata", function () { update(); });
+    }
+    return { open: open, update: update, fly: fly, resize: resize, walk: walk, view: view, setView: setView, setTheme: setTheme };
   };
 })();

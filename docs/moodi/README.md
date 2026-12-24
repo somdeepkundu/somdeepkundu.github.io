@@ -30,6 +30,10 @@ Festival content belongs to the Mood Indigo organisers. Code MIT. Fonts: Poppins
 
 The 3D button loads `vendor/maplibre/` (MapLibre GL JS 4.7.1, BSD-3-Clause, see its LICENSE.txt) and `assets/js/map3d.js` only when used. Buildings are extruded by floor count from iitbmap / OpenStreetMap (ODbL). The ground follows `terrain/` (Terrarium tiles from Copernicus DEM GLO-30, © ESA, made for the campus-chanda app). No basemap tiles are fetched.
 
+## Light theme basemap
+
+In the light theme the 3D map sits on `basemap/campus.pmtiles`, a 1.4 MB extract of OpenStreetMap vector tiles for the campus (© OpenStreetMap contributors, ODbL) from the Protomaps daily build of 24 Dec 2026. It is read with `vendor/pmtiles/pmtiles.js` (BSD-3-Clause). `basemap/paper-layers.js` holds the Protomaps basemap layers (BSD-3-Clause) recoloured to a cream "paper" look, with labels and buildings left out because the app draws its own. To refresh it: `pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles basemap/campus.pmtiles --bbox=72.8990,19.1180,72.9260,19.1460 --maxzoom=15`.
+
 ## Share image
 
 `assets/img/thumbnail.jpg` (the link preview) was generated with Google Gemini (Neon model) from a prompt by Somdeep, then the official Mood Indigo logo was placed over the generated one and the image cropped to 1200 × 630.
