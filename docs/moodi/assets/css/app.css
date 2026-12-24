@@ -1240,6 +1240,10 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .map3d, .map3d.maplibregl-map { position: absolute; inset: 0; z-index: 3; background: #07051A; }
 .mapwrap.is-3d .map-svg, .mapwrap.is-3d .map-labels, .mapwrap.is-3d .legend, .mapwrap.is-3d .g2d { visibility: hidden; }
 .mapwrap.is-3d .map-ctrl { z-index: 6; }
+.map3d.off { visibility: hidden; pointer-events: none; }
+/* sparks only where they can be seen: none on the hidden map, and each on its own layer */
+.mapwrap.is-3d .map-labels .spk, .map3d.off .spk { display: none !important; }
+.spk i { will-change: transform, opacity; }
 .view3d { font: 400 15px/1 "Anton", var(--font-ui), sans-serif; letter-spacing: .04em; color: #F7D23E !important; }
 .map3d .maplibregl-ctrl-group { background: #1B1450; }
 .map3d .maplibregl-ctrl-group button + button { border-top-color: rgba(255,255,255,.12); }
@@ -1333,3 +1337,30 @@ path.m-wall { stroke-width: 5; stroke-dasharray: 2 0; opacity: .7; }
 .scale2d .bar { display: block; height: 6px; border: 2px solid currentColor; border-top: 0; box-sizing: border-box; }
 .map3d .maplibregl-ctrl-scale { background: rgba(11,8,38,.7); color: #E6E1FF; border-color: #E6E1FF; font: 600 11px/1.4 var(--font-ui); }
 .map3d.light .maplibregl-ctrl-scale { background: rgba(255,253,246,.85); color: #1B1450; border-color: #1B1450; }
+
+/* "That's a wrap" popup after the last show */
+dialog.wrap { max-width: 440px; text-align: left; }
+.wrap .wrap-kick { font-size: var(--fs-12); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.wrap h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 8vw, 46px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; color: #F7D23E; margin: 0;
+  text-shadow: 0 2px 0 #4B2C86, 0 0 18px rgba(247,210,62,.35); }
+:root[data-theme="light"] .wrap h2 { color: #4B2C86; text-shadow: 0 2px 0 #F7D23E; }
+.wrap .wrap-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.wrap .wrap-act .btn { text-decoration: none; }
+
+/* Contact rail at the left edge: LinkedIn, GitHub, email, contact page */
+.contact-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 5px; background: rgba(27,20,80,.78); border: 1px solid rgba(255,255,255,.14); border-left: 0; border-radius: 0 12px 12px 0;
+  box-shadow: 0 8px 24px -12px rgba(0,0,0,.6); }
+.contact-rail a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #E6E1FF; transition: background .15s, color .15s, transform .15s; }
+.contact-rail a:hover, .contact-rail a:focus-visible { background: rgba(247,210,62,.18); color: #F7D23E; transform: translateX(2px); }
+.contact-rail svg { width: 18px; height: 18px; }
+:root[data-theme="light"] .contact-rail { background: rgba(255,253,246,.9); border-color: rgba(27,20,80,.18); }
+:root[data-theme="light"] .contact-rail a { color: #1B1450; }
+:root[data-theme="light"] .contact-rail a:hover { color: #4B2C86; background: rgba(75,44,134,.1); }
+@media (max-width: 760px) {
+  .contact-rail { top: 33%; padding: 5px 3px; }
+  .contact-rail a { width: 28px; height: 28px; }
+  .contact-rail svg { width: 15px; height: 15px; }
+}
+@media print { .contact-rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .contact-rail a { transition: none; } .contact-rail a:hover { transform: none; } }

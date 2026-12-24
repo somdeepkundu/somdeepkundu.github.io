@@ -4,6 +4,12 @@ import '../styles/global.css';
 import '../styles/prose.css';
 import '../styles/latex.css';
 import { site, nav, social } from '../data/site.js';
+const rail = [
+  social.find((x) => x.label === 'LinkedIn'),
+  social.find((x) => x.label === 'GitHub'),
+  social.find((x) => x.label === 'Email'),
+  { label: 'Contact and CV', icon: 'material-card-account-details-outline', href: '/contact/' },
+].filter(Boolean);
 import { iconSvg } from '../lib/remark-mkdocs.mjs';
 
 interface Props { title?: string; description?: string; image?: string; imageAlt?: string; }
@@ -84,6 +90,11 @@ const year = new Date().getFullYear();
       </button>
     </div>
   </header>
+
+  <!-- Contact rail: always at the left edge, like a business card on the side of every page -->
+  <nav class="contact-rail" aria-label="Contact" transition:persist>
+    {rail.map((s) => <a href={s.href} aria-label={s.label} title={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined} set:html={iconSvg(s.icon)} />)}
+  </nav>
 
   <main id="main" transition:name="main">
     <slot />
