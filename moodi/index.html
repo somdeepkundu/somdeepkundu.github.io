@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mZHAwrct/4w6W3/zyLNqapOjZ9Sx6/e/efB+oFNJ+Fo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mood Indigo Companion</title>
+<meta name="description" content="Live programme and interactive IIT Bombay campus map for Mood Indigo 2026, 20 to 24 December. Unofficial companion.">
+<meta name="theme-color" content="#0B0826">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mood Indigo Companion">
+<meta property="og:title" content="Mood Indigo Companion: IIT Bombay, 20 to 24 December">
+<meta property="og:description" content="What's on now, where it is, and how to get there. Interactive campus map and live programme for Mood Indigo 2026 at IIT Bombay.">
+<meta property="og:url" content="https://somdeepkundu.github.io/moodi/">
+<meta property="og:image" content="https://somdeepkundu.github.io/moodi/assets/img/thumbnail.jpg?v=2">
+<meta property="og:image:alt" content="Mood Indigo Companion: a 3D night map of the IIT Bombay campus with a live stage and a route to it">
+<meta name="twitter:image" content="https://somdeepkundu.github.io/moodi/assets/img/thumbnail.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moodi">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css?v=1.12.1">
+<script>
+  /* Apply the saved theme before first paint so there is no flash. */
+  try { var t = localStorage.getItem("mi-theme"); document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); } catch (e) {}
+</script>
+</head>
+<body>
+<!--APP-->
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-text">
+        <h1 class="brand-name"><img class="brand-logo" src="assets/img/moodi-logo.webp" width="144" height="32" alt="Mood Indigo"><span class="bn-long"> Companion</span></h1>
+        <p class="brand-sub" id="brandSub">20 to 24 December, IIT Bombay</p>
+        <p class="brand-credit">Made by Somdeep with <span class="heart" role="img" aria-label="love">💙</span></p>
+      </div>
+    </div>
+    <div class="days" id="days" hidden></div>
+    <div class="clock" id="clock" data-mode="preview" role="status" aria-live="polite"><span class="dot"></span><span id="clockText">Preview</span></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"></button>
+    <button class="icon-btn" id="helpBtn" type="button" aria-label="How to use this app" title="How to use"></button>
+    <button class="icon-btn" id="aboutBtn" type="button" aria-label="About this app"></button>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="mapwrap" id="mapwrap" aria-label="Interactive map of the IIT Bombay campus">
+      <svg class="map-svg" id="mapSvg" role="group" aria-label="Campus map. Venues are buttons." xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="map-labels" id="mapLabels"></div>
+      <div class="map3d" id="map3d" hidden></div>
+      <div class="scale2d g2d" id="scale2d" aria-hidden="true"><span class="bar"></span><span class="txt"></span></div>
+
+      <div class="map-ctrl tl">
+        <label class="select-wrap" title="Where directions start">
+          <span class="sr-only">Directions start</span>
+          <span data-icon="walk" class="ico-l"></span>
+          <select id="fromSel"><option value="auto">From the closest gate</option></select>
+          <span data-icon="chev" class="ico-r"></span>
+        </label>
+        <button class="pill-btn" id="spotBtn" type="button" hidden aria-pressed="false" title="Tap the map where you are"><span data-icon="spot"></span><span class="lbl">Set my spot</span></button>
+        <button class="pill-btn" id="layerAccess" type="button" aria-pressed="false" title="Step-free entrances and routes" hidden><span data-icon="access"></span><span class="lbl">Step-free</span></button>
+        <button class="pill-btn" id="layerAmen" type="button" aria-pressed="false" title="Show food outlets"><span data-icon="pin"></span><span class="lbl">Food</span></button>
+      </div>
+
+      <div class="map-ctrl br">
+        <div class="ctrl-group">
+          <button type="button" id="view3d" class="view3d" aria-pressed="false" title="3D view of the campus">3D</button>
+        </div>
+        <div class="ctrl-group">
+          <button type="button" id="locateBtn" class="locate" aria-label="Show where I am" aria-pressed="false"></button>
+        </div>
+        <div class="ctrl-group g2d">
+          <button type="button" id="zoomIn" aria-label="Zoom in"></button>
+          <button type="button" id="zoomOut" aria-label="Zoom out"></button>
+          <button type="button" id="zoomReset" aria-label="Show the whole campus"></button>
+        </div>
+      </div>
+
+      <details class="legend" id="legend" open>
+        <summary>Map key <span data-icon="chev"></span></summary>
+        <ul>
+          <li><span class="sw indoor"></span>Indoor venue</li>
+          <li><span class="sw outdoor"></span>Outdoor venue</li>
+          <li><span class="sw live"></span>Session on now</li>
+          <li><span class="sw entry"></span>Venue entry</li>
+          <li><span class="sw path"></span>Walkway</li>
+          <li><span class="sw green"></span>Grounds</li>
+        </ul>
+      </details>
+
+      <div class="geo-chip" id="geoChip" role="status" aria-live="polite" hidden></div>
+
+      <div class="preview-bar" id="previewBar" hidden>
+        <span id="previewText">Previewing 3:00 PM</span>
+        <button type="button" id="backToNow">Back to now</button>
+      </div>
+    </section>
+
+    <div class="sheet" id="sheet">
+    <button class="grabber" id="grabber" type="button" aria-label="Show more of the list"><span></span></button>
+    <section class="shelf" id="shelf" aria-label="Day timeline">
+      <div class="shelf-head">
+        <div class="shelf-time" id="shelfTime">11:30 AM</div>
+        <div class="spacer"></div>
+        <button class="chip-btn" id="nowBtn" type="button" hidden><span data-icon="clock"></span>Now</button>
+      </div>
+      <div class="shelf-body">
+        <button class="tz-reset" id="tzReset" type="button" hidden title="Show the whole day">Whole day</button>
+        <div class="lane-names" id="laneNames" aria-hidden="true"></div>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="600" aria-valuemax="1260" aria-valuenow="690" aria-valuetext="11:30 AM"></div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Programme">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-programme" aria-selected="true" aria-controls="panelScroll" data-tab="programme">Programme <span class="count" id="countProg">0</span></button>
+        <button class="tab" role="tab" id="tab-plan" aria-selected="false" aria-controls="panelScroll" data-tab="plan">My plan <span class="count" id="countPlan">0</span></button>
+        <button class="tab" role="tab" id="tab-around" aria-selected="false" aria-controls="panelScroll" data-tab="around">Info</button>
+      </div>
+      <div class="panel-scroll" id="panelScroll" role="tabpanel"></div>
+    </aside>
+    </div>
+  </main>
+</div>
+
+<dialog class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="about-in">
+    <button class="icon-btn x" type="button" id="aboutClose" aria-label="Close"></button>
+    <h2 id="aboutTitle">About Mood Indigo Companion</h2>
+    <p class="lede">What's on now, where it is, and how to get there, for Mood Indigo 2026 at IIT Bombay, 20 to 24 December.</p>
+    <ul>
+      <li>Drag the timeline to see what's happening at any hour. On the day it follows the clock.</li>
+      <li>Tap a venue on the map, or a session in the list, to see the route from your gate.</li>
+      <li>Bookmark sessions to build your plan. It stays on this device, flags clashes, and can remind you when it's time to walk over.</li>
+      <li>Tap the location button to see where you are on campus, or Set my spot if GPS is weak indoors.</li>
+      <li>The map is drawn to scale from OpenStreetMap, so the blue dot works anywhere on campus without setup.</li>
+      <li>Arrive-by times leave 15 minutes to find your seat. Day visitors enter only by the Main Gate (Gate 2).</li>
+    </ul>
+    <p>This is an unofficial companion, not affiliated with the festival organisers. The programme comes from <a href="https://moodi.org/schedule" target="_blank" rel="noopener">moodi.org/schedule</a>. The campus map is from <a href="https://github.com/iitb-oss/iitbmap" target="_blank" rel="noopener">iitbmap</a> (MIT) and &copy; OpenStreetMap contributors (ODbL). Check moodi.org for last-minute changes.</p>
+    <p>The share preview image was made with Google Gemini (Neon model), with the official Mood Indigo logo added.</p>
+    <div class="credit">
+      <p>Developed by <b>Somdeep Kundu</b>, a PhD student of IIT Bombay working on Agriculture and Rural Water Management using Earth Observation and bottom-up ground data.</p>
+    </div>
+    <div class="contact">
+      <a href="https://www.somdeepkundu.in/" target="_blank" rel="noopener">somdeepkundu.in</a>
+      <a href="https://www.linkedin.com/in/somdeep-kundu" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/somdeeplearning" target="_blank" rel="noopener">Instagram @somdeeplearning</a>
+      <span class="sel">somdeepkundu@gmail.com</span>
+    </div>
+    <p id="versionLine">Version 1.0.0</p>
+  </div>
+</dialog>
+
+<dialog class="about wrap" id="wrapUp" aria-labelledby="wrapTitle">
+  <div class="about-in">
+    <button class="icon-btn x" type="button" id="wrapClose" aria-label="Close"></button>
+    <p class="wrap-kick">Mood Indigo 2026</p>
+    <h2 id="wrapTitle">That's a wrap!</h2>
+    <p class="lede">Five days, 20 to 24 December, are done. Thank you for walking IIT Bombay with this app. See you next year!</p>
+    <p>The 2026 programme and the campus map stay here to look back on.</p>
+    <div class="wrap-act">
+      <button class="btn primary" type="button" id="wrapTour">How to use this app</button>
+      <button class="btn" type="button" id="wrapLook">Look back at 2026</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Guided tour (same pattern as the Durga Pujo map): a spotlight on the real control and a card beside it -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-shield"></div>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="sr-only" id="tourStep"></p>
+      <h2 id="tourTitle"></h2>
+      <p class="tour-text" id="tourText"></p>
+    </div>
+    <div class="tour-foot"><button type="button" class="tour-skip" id="tourSkip">Skip</button><span class="tour-nav"><button type="button" class="tour-back" id="tourBack">Back</button><button type="button" class="tour-next" id="tourNext">Next</button></span></div>
+  </div>
+</div>
+
+<!-- Contact rail, as on Somdeep's main site -->
+<nav class="contact-rail" aria-label="Contact Somdeep">
+  <a href="https://www.linkedin.com/in/somdeep-kundu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></a>
+  <a href="https://github.com/somdeepkundu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3Z"/></svg></a>
+  <a href="mailto:somdeepkundu@gmail.com" aria-label="Email" title="somdeepkundu@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 5.5h17v13h-17zM3.8 6l8.2 7 8.2-7"/></svg></a>
+  <a href="https://somdeepkundu.github.io/contact/" aria-label="Contact page" title="Contact and CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5h18v14H3z"/><circle cx="9" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5.5 16.5c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4M14.5 10h4M14.5 13.5h3"/></svg></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="remind-banner" id="remindBanner" role="alert" hidden>
+  <span class="rb-ic" data-icon="bell"></span>
+  <div class="rb-txt"><b class="rb-t"></b><span class="rb-b"></span></div>
+  <div class="rb-act"><button type="button" class="btn primary" data-rb="show">Show</button><button type="button" class="icon-btn" id="rbClose" aria-label="Dismiss"></button></div>
+</div>
+<!--/APP-->
+
+<script src="data/programme.js"></script>
+<script src="data/campus.js"></script>
+<script src="assets/js/app.js?v=1.12.1"></script>
+</body>
+</html>
