@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css?v=1.11.0">
+<link rel="stylesheet" href="assets/css/app.css?v=1.12.0">
 <script>
   /* Apply the saved theme before first paint so there is no flash. */
   try { var t = localStorage.getItem("mi-theme"); document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); } catch (e) {}
@@ -50,6 +50,7 @@
     <div class="days" id="days" hidden></div>
     <div class="clock" id="clock" data-mode="preview" role="status" aria-live="polite"><span class="dot"></span><span id="clockText">Preview</span></div>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"></button>
+    <button class="icon-btn" id="helpBtn" type="button" aria-label="How to use this app" title="How to use"></button>
     <button class="icon-btn" id="aboutBtn" type="button" aria-label="About this app"></button>
   </header>
 
@@ -148,7 +149,6 @@
     </ul>
     <p>This is an unofficial companion, not affiliated with the festival organisers. The programme comes from <a href="https://moodi.org/schedule" target="_blank" rel="noopener">moodi.org/schedule</a>. The campus map is from <a href="https://github.com/iitb-oss/iitbmap" target="_blank" rel="noopener">iitbmap</a> (MIT) and &copy; OpenStreetMap contributors (ODbL). Check moodi.org for last-minute changes.</p>
     <p>The share preview image was made with Google Gemini (Neon model), with the official Mood Indigo logo added.</p>
-    <p><a href="tutorial.html">How this app was built</a>: a step-by-step tutorial to make one for your own event.</p>
     <div class="credit">
       <p>Developed by <b>Somdeep Kundu</b>, a PhD student of IIT Bombay working on Agriculture and Rural Water Management using Earth Observation and bottom-up ground data.</p>
     </div>
@@ -170,11 +170,26 @@
     <p class="lede">Five days, 20 to 24 December, are done. Thank you for walking IIT Bombay with this app. See you next year!</p>
     <p>The 2026 programme and the campus map stay here to look back on.</p>
     <div class="wrap-act">
-      <a class="btn primary" href="tutorial.html">How this app was built</a>
+      <button class="btn primary" type="button" id="wrapTour">How to use this app</button>
       <button class="btn" type="button" id="wrapLook">Look back at 2026</button>
     </div>
   </div>
 </dialog>
+
+<!-- Guided tour (same pattern as the Durga Pujo map): a spotlight on the real control and a card beside it -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-shield"></div>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="sr-only" id="tourStep"></p>
+      <h2 id="tourTitle"></h2>
+      <p class="tour-text" id="tourText"></p>
+    </div>
+    <div class="tour-foot"><button type="button" class="tour-skip" id="tourSkip">Skip</button><span class="tour-nav"><button type="button" class="tour-back" id="tourBack">Back</button><button type="button" class="tour-next" id="tourNext">Next</button></span></div>
+  </div>
+</div>
 
 <!-- Contact rail, as on Somdeep's main site -->
 <nav class="contact-rail" aria-label="Contact Somdeep">
@@ -194,6 +209,6 @@
 
 <script src="data/programme.js"></script>
 <script src="data/campus.js"></script>
-<script src="assets/js/app.js?v=1.11.0"></script>
+<script src="assets/js/app.js?v=1.12.0"></script>
 </body>
 </html>

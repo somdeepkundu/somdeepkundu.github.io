@@ -38,6 +38,6 @@ In the light theme the 3D map sits on `basemap/campus.pmtiles`, a 1.4 MB extract
 
 `assets/img/thumbnail.jpg` (the link preview) was generated with Google Gemini (Neon model) from a prompt by Somdeep, then the official Mood Indigo logo was placed over the generated one and the image cropped to 1200 × 630.
 
-## After the fest and the tutorial
+## How-to tour and after the fest
 
-After the last show on 24 December the app opens a "That's a wrap" popup with a link to `tutorial.html` (how the app was built). Closing it keeps it closed on that phone (`mi-wrap-2026` in local storage). Add `?wrap` to the address to see it any time. A contact bar (LinkedIn, GitHub, email, contact page) sits at the left edge, as on the main site.
+A guided tour (spotlight on each real control with a card beside it, the pattern from the Durga Pujo map) opens on a first visit and from the ? button. After the last show on 24 December the app opens a "That's a wrap" popup whose main button starts the tour. Closing it keeps it closed on that phone (`mi-wrap-2026` in local storage). Add `?wrap` to the address to see it any time. A contact bar (LinkedIn, GitHub, email, contact page) sits at the left edge, as on the main site.

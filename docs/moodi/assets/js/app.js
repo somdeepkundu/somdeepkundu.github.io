@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.11.0";
+  var VERSION = "1.12.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -60,6 +60,7 @@
     fit: '<path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.6v.2"/>',
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>',
@@ -2130,7 +2131,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", dark ? "#191623" : "#4B2C86");
   }
-  /* After the last show: a "That's a wrap" popup with the tutorial link. Closing it keeps it closed on this
+  /* After the last show: a "That's a wrap" popup whose main button starts the how-to tour. Closing it keeps it closed on this
      device. ?wrap shows it any time (for testing). */
   function festOver() {
     var n = now(), last = DAYS[DAYS.length - 1];
@@ -2142,11 +2143,101 @@
     var close = function () { store("mi-wrap-2026", "seen"); if (d.close) d.close(); else d.removeAttribute("open"); };
     $("#wrapClose").addEventListener("click", close);
     $("#wrapLook").addEventListener("click", close);
+    $("#wrapTour").addEventListener("click", function () { close(); startTour(); });
     d.addEventListener("click", function (e) { if (e.target === d) close(); });
     d.addEventListener("cancel", function () { store("mi-wrap-2026", "seen"); });
     var force = /[?&]wrap\b/.test(location.search);
     if (!force && (!festOver() || store("mi-wrap-2026") === "seen")) return;
     setTimeout(function () { if (d.showModal) { try { d.showModal(); return; } catch (e) {} } d.setAttribute("open", ""); }, 600);
+  }
+  /* How-to tour: a spotlight on each real control with a short card, Back/Next/Skip, arrow keys and Esc.
+     Opens by itself on a first visit during the fest; the ? button and the wrap-up popup bring it back. */
+  var TOUR = [
+    [null, "Welcome to the Mood Indigo Companion", "What's on now, where it is, and how to walk there. A one-minute look at how it works."],
+    ["#days", "Pick a day", "Day 0 to Day 4, 20 to 24 December. On a festival day the app opens on today."],
+    ["#mapwrap", "Tap a venue", "Every stage is on a map of the whole campus. Tap one to see what's on there and the walking route. Venues with a show on now sparkle."],
+    ["#view3d", "3D or flat map", "Switch between the 3D campus and the flat map. You stay on the same spot at the same zoom."],
+    ["#locateBtn", "Where am I?", "Shows your blue dot and takes the map to you. Routes can then start from where you are."],
+    [".map-ctrl.tl .select-wrap", "Where your walk starts", "The Main Gate for day visitors, your hostel, or your location. Routes warn you about crowded stages on the way."],
+    ["#shelf", "Drag through the day", "Drag the timeline to see any hour, and pinch or scroll to zoom it. On the day it follows the clock, and Now brings you back."],
+    [".panel .tabs", "Programme and My plan", "Search artists and events, and tap the bookmark to save a show. My plan flags clashes and can remind you when to start walking."],
+    ["themehelp", "Light, dark and help", "Switch the theme here. The ? button brings this tour back any time."],
+    [null, "Enjoy the fest", "That's it. Tap anywhere on the map to start."]
+  ];
+  var tour = { on: false, i: 0, back: null, inert: null };
+  function tourRect(el, pad) { var r = el.getBoundingClientRect(); return { x: r.left - pad, y: r.top - pad, w: r.width + 2 * pad, h: r.height + 2 * pad, r: 12 }; }
+  function tourTarget(key) {
+    if (!key) return null;
+    if (key === "themehelp") {
+      var a = $("#themeBtn").getBoundingClientRect(), b = $("#aboutBtn").getBoundingClientRect();
+      return { x: Math.min(a.left, b.left) - 6, y: Math.min(a.top, b.top) - 6, w: Math.max(a.right, b.right) - Math.min(a.left, b.left) + 12, h: Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top) + 12, r: 14 };
+    }
+    var el = document.querySelector(key);
+    if (!el || el.hidden || !el.getClientRects().length) return null;
+    var t = tourRect(el, 6), vw = window.innerWidth, vh = window.innerHeight;
+    // keep big areas (the map) inside the screen
+    t.x = Math.max(4, t.x); t.y = Math.max(4, t.y); t.w = Math.min(t.w, vw - t.x - 4); t.h = Math.min(t.h, vh - t.y - 4);
+    return t.w > 0 && t.h > 0 ? t : null;
+  }
+  function placeTour(tg) {
+    var hole = $("#tourHole"), card = $("#tourCard"), vw = window.innerWidth, vh = window.innerHeight;
+    if (tg) { hole.className = "tour-hole"; hole.style.cssText = "left:" + tg.x + "px;top:" + tg.y + "px;width:" + tg.w + "px;height:" + tg.h + "px;border-radius:" + tg.r + "px"; }
+    else { hole.className = "tour-hole none"; hole.style.cssText = "left:" + vw / 2 + "px;top:" + vh / 2 + "px;width:0;height:0"; }
+    var cw = Math.min(340, vw - 24); card.style.width = cw + "px";
+    var ch = card.offsetHeight, x, y;
+    if (!tg) { x = (vw - cw) / 2; y = (vh - ch) / 2; }
+    else {
+      x = Math.max(12, Math.min(vw - cw - 12, tg.x + tg.w / 2 - cw / 2));
+      if (tg.y + tg.h + 14 + ch <= vh - 12) y = tg.y + tg.h + 14;
+      else if (tg.y - 14 - ch >= 12) y = tg.y - 14 - ch;
+      else y = Math.max(12, Math.min(vh - ch - 12, tg.y + tg.h / 2 - ch / 2)); // big target: card sits over it
+    }
+    card.style.left = x + "px"; card.style.top = y + "px";
+  }
+  function showTour(i) {
+    var n = TOUR.length; tour.i = i;
+    $("#tourStep").textContent = "Step " + (i + 1) + " of " + n;
+    $("#tourDots").innerHTML = TOUR.map(function (_, k) { return '<i class="' + (k < i ? "is-done" : k === i ? "is-now" : "") + '"></i>'; }).join("");
+    $("#tourTitle").textContent = TOUR[i][1]; $("#tourText").textContent = TOUR[i][2];
+    $("#tourBack").hidden = i === 0; $("#tourSkip").hidden = i === n - 1;
+    $("#tourNext").textContent = i === n - 1 ? "Start exploring" : "Next";
+    placeTour(tourTarget(TOUR[i][0]));
+    $("#tourNext").focus({ preventScroll: true });
+  }
+  function startTour() {
+    if (tour.on) return;
+    ["#about", "#wrapUp"].forEach(function (s) { var d = $(s); if (d && d.open) { if (d.close) d.close(); else d.removeAttribute("open"); } });
+    tour.on = true; tour.back = document.activeElement; $("#tour").hidden = false;
+    tour.inert = [].filter.call(document.body.children, function (el) { return el.id !== "tour" && !/^(SCRIPT|STYLE)$/.test(el.tagName) && !el.inert; });
+    tour.inert.forEach(function (el) { el.inert = true; });
+    showTour(0);
+  }
+  function endTour() {
+    if (!tour.on) return;
+    tour.on = false; $("#tour").hidden = true;
+    (tour.inert || []).forEach(function (el) { el.inert = false; }); tour.inert = null;
+    store("mi-tour", "done");
+    if (tour.back && tour.back.focus) { try { tour.back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function tourGo(d) { var j = tour.i + d; if (j >= TOUR.length) endTour(); else if (j >= 0) showTour(j); }
+  function initTour() {
+    $("#tourNext").addEventListener("click", function () { tourGo(1); });
+    $("#tourBack").addEventListener("click", function () { tourGo(-1); });
+    $("#tourSkip").addEventListener("click", endTour);
+    window.addEventListener("keydown", function (e) {
+      if (!tour.on) return;
+      if (e.key === "Escape") { e.preventDefault(); endTour(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); tourGo(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); tourGo(-1); }
+      else if (e.key === "Tab") {
+        var bs = ["#tourSkip", "#tourBack", "#tourNext"].map(function (q) { return $(q); }).filter(function (b) { return !b.hidden; }), at = bs.indexOf(document.activeElement);
+        e.preventDefault(); bs[(at + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus();
+      }
+    }, true);
+    window.addEventListener("resize", function () { if (tour.on) showTour(tour.i); });
+    // first visit during the fest (after it, the wrap-up popup offers the tour instead)
+    var force = /[?&]tour\b/.test(location.search);
+    if (force || (!festOver() && store("mi-tour") !== "done" && !SETUP.on)) setTimeout(function () { if (!tour.on && !$("#about").open) startTour(); }, force ? 800 : 2400);
   }
   function openAbout() {
     var d = $("#about");
@@ -2290,6 +2381,9 @@
     }
     renderThemeBtn();
     $("#aboutBtn").addEventListener("click", openAbout);
+    $("#helpBtn").innerHTML = icon("help");
+    $("#helpBtn").addEventListener("click", startTour);
+    initTour();
     initWrap();
     $("#aboutClose").addEventListener("click", function () { var d = $("#about"); if (d.close) d.close(); else d.removeAttribute("open"); });
     $("#about").addEventListener("click", function (e) { if (e.target === this && this.close) this.close(); });

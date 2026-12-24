@@ -1364,3 +1364,36 @@ dialog.wrap { max-width: 440px; text-align: left; }
 }
 @media print { .contact-rail { display: none; } }
 @media (prefers-reduced-motion: reduce) { .contact-rail a { transition: none; } .contact-rail a:hover { transform: none; } }
+
+/* How-to tour: spotlight on the real control and a small card beside it (pattern from the Durga Pujo map) */
+.tour { position: fixed; inset: 0; z-index: 3000; }
+.tour[hidden] { display: none; }
+.tour-shield { position: absolute; inset: 0; }
+.tour-hole { position: absolute; pointer-events: none; box-shadow: 0 0 0 9999px rgba(7,5,26,.66); outline: 2px solid #F7D23E; outline-offset: -1px;
+  transition: left .4s cubic-bezier(.2,.7,.2,1), top .4s cubic-bezier(.2,.7,.2,1), width .4s cubic-bezier(.2,.7,.2,1), height .4s cubic-bezier(.2,.7,.2,1); }
+.tour-hole.none { outline-color: transparent; }
+.tour-card { position: absolute; background: #1B1450; color: #F2EFF9; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 16px 18px 18px;
+  box-shadow: 0 14px 44px rgba(0,0,0,.45); transition: left .4s cubic-bezier(.2,.7,.2,1), top .4s cubic-bezier(.2,.7,.2,1); }
+.tour-card h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; color: #F7D23E; }
+.tour-text { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: #E6E1FF; }
+.tour-dots { display: flex; gap: 5px; margin: 0 0 10px; }
+.tour-dots i { display: block; width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.2); transition: width .3s, background-color .3s; }
+.tour-dots i.is-done { background: rgba(247,210,62,.45); }
+.tour-dots i.is-now { width: 22px; background: #F7D23E; }
+.tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tour-nav { display: flex; gap: 8px; }
+.tour-card button { font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; min-height: 44px; padding: 8px 18px; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,.22); background: transparent; color: #F2EFF9; }
+.tour-card .tour-next { background: #F7D23E; border-color: #F7D23E; color: #1B1450; }
+.tour-card .tour-skip { border-color: transparent; color: #B9B2E6; padding-left: 4px; padding-right: 8px; }
+.tour-card button:focus-visible { outline: 2px solid #F7D23E; outline-offset: 2px; }
+.tour-card button[hidden] { display: none; }
+:root[data-theme="light"] .tour-hole { box-shadow: 0 0 0 9999px rgba(27,20,80,.55); outline-color: #D2122E; }
+:root[data-theme="light"] .tour-card { background: #FFFDF6; color: #1B1450; border-color: rgba(27,20,80,.2); }
+:root[data-theme="light"] .tour-card h2 { color: #4B2C86; }
+:root[data-theme="light"] .tour-text { color: #2A2350; }
+:root[data-theme="light"] .tour-card button { color: #1B1450; border-color: rgba(27,20,80,.25); }
+:root[data-theme="light"] .tour-card .tour-skip { color: #5A5390; border-color: transparent; }
+:root[data-theme="light"] .tour-dots i { background: rgba(27,20,80,.18); }
+:root[data-theme="light"] .tour-dots i.is-now, :root[data-theme="light"] .tour-dots i.is-done { background: #D2122E; }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-dots i { transition: none; } }
