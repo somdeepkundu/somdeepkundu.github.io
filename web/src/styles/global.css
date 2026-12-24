@@ -153,3 +153,20 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(main), ::view-transition-new(main) { animation: none; }
 }
+
+/* Contact rail at the left edge (LinkedIn, GitHub, email, contact page) */
+.contact-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 40;
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 7px;
+  background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-left: 0;
+  border-radius: 0 14px 14px 0; box-shadow: var(--shadow); backdrop-filter: blur(6px); }
+.contact-rail a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--ink);
+  transition: background .2s, color .2s, transform .2s; }
+.contact-rail a:hover, .contact-rail a:focus-visible { background: color-mix(in srgb, var(--turmeric) 22%, transparent); color: var(--soil); transform: translateX(2px); }
+.contact-rail svg { width: 20px; height: 20px; }
+@media (max-width: 720px) {
+  .contact-rail { padding: 5px 3px; gap: 1px; }
+  .contact-rail a { width: 30px; height: 30px; }
+  .contact-rail svg { width: 16px; height: 16px; }
+}
+@media print { .contact-rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .contact-rail a { transition: none; } .contact-rail a:hover { transform: none; } }

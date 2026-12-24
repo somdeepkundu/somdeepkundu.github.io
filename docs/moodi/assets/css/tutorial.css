@@ -1,0 +1,40 @@
+/* Tutorial page: same night look as the app, readable long text */
+@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("../fonts/anton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+:root { color-scheme: dark; --bg: #0B0826; --ink: #EDEAFB; --ink-2: #B9B2E6; --line: rgba(255,255,255,.12); --gold: #F7D23E; --pink: #FF7AC6; --card: #16113D; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: radial-gradient(1200px 700px at 80% -10%, #2A1A6E 0, transparent 60%), var(--bg); color: var(--ink);
+  font: 400 clamp(1rem, .96rem + .2vw, 1.08rem)/1.7 "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: #1B1450; padding: 6px 12px; border-radius: 6px; z-index: 50; }
+.skip:focus { left: 8px; }
+.top { max-width: 760px; margin: 0 auto; padding: 18px 20px 0 56px; }
+.back { font-weight: 600; font-size: .92rem; }
+.page { max-width: 760px; margin: 0 auto; padding: 10px 20px 60px 56px; }
+.kick { margin: 26px 0 4px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; color: var(--gold); letter-spacing: .01em;
+  font-size: clamp(2.2rem, 1.4rem + 4vw, 3.6rem); line-height: 1; margin: 0 0 18px; text-shadow: 0 3px 0 #4B2C86; }
+h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: #fff;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.1; margin: 0 0 10px; }
+.lede { font-size: 1.12em; color: #fff; }
+section { padding: 28px 0 6px; border-top: 1px solid var(--line); margin-top: 22px; scroll-margin-top: 16px; }
+ul { padding-left: 1.2em; } li { margin: .35em 0; }
+b { color: #fff; }
+code { font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255,255,255,.07); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 22px 0 0; }
+.toc ol { margin: 0; padding-left: 1.3em; columns: 2 220px; column-gap: 28px; }
+.toc li { break-inside: avoid; }
+.foot { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 14px; color: var(--ink-2); font-size: .92rem; }
+.contact-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 5px; background: rgba(27,20,80,.85); border: 1px solid rgba(255,255,255,.14); border-left: 0; border-radius: 0 12px 12px 0; }
+.contact-rail a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #E6E1FF; transition: background .15s, color .15s, transform .15s; }
+.contact-rail a:hover, .contact-rail a:focus-visible { background: rgba(247,210,62,.18); color: var(--gold); transform: translateX(2px); }
+.contact-rail svg { width: 18px; height: 18px; }
+@media (max-width: 600px) { .top, .page { padding-left: 46px; padding-right: 16px; } .contact-rail a { width: 30px; height: 30px; } .contact-rail svg { width: 16px; height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .contact-rail a { transition: none; } .contact-rail a:hover { transform: none; } }
+@media print { .contact-rail, .top { display: none; } body { background: #fff; color: #000; } h1, h2, b, .lede { color: #000; text-shadow: none; } a { color: #000; } }

@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.10.1";
+  var VERSION = "1.11.0";
   var P = window.LITFEST_PROGRAMME;
   var C = window.LITFEST_CAMPUS;
   var ENV = window.LITFEST_ENV || "web"; // "web" | "offline" | "artifact"
@@ -977,7 +977,8 @@
     $("#view3d").setAttribute("aria-pressed", String(on));
     $("#view3d").textContent = on ? "2D" : "3D";
     mapwrap.classList.toggle("is-3d", on);
-    $("#map3d").hidden = !on;
+    // once the 3D map exists it is only made invisible, so coming back needs no resize or redraw of the whole canvas
+    if (M3) { $("#map3d").hidden = false; $("#map3d").classList.toggle("off", !on); } else $("#map3d").hidden = !on;
     if (!on) { if (from3d) setView2d(from3d); return; }
     if (M3) { M3.resize(); M3.update(); if (from2d && M3.setView) M3.setView(from2d); return; }
     if (M3loading) return;
@@ -2129,6 +2130,24 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", dark ? "#191623" : "#4B2C86");
   }
+  /* After the last show: a "That's a wrap" popup with the tutorial link. Closing it keeps it closed on this
+     device. ?wrap shows it any time (for testing). */
+  function festOver() {
+    var n = now(), last = DAYS[DAYS.length - 1];
+    return n.date > last.date || (n.date === last.date && n.min > last.w1);
+  }
+  function initWrap() {
+    var d = $("#wrapUp"); if (!d) return;
+    $("#wrapClose").innerHTML = icon("close");
+    var close = function () { store("mi-wrap-2026", "seen"); if (d.close) d.close(); else d.removeAttribute("open"); };
+    $("#wrapClose").addEventListener("click", close);
+    $("#wrapLook").addEventListener("click", close);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    d.addEventListener("cancel", function () { store("mi-wrap-2026", "seen"); });
+    var force = /[?&]wrap\b/.test(location.search);
+    if (!force && (!festOver() || store("mi-wrap-2026") === "seen")) return;
+    setTimeout(function () { if (d.showModal) { try { d.showModal(); return; } catch (e) {} } d.setAttribute("open", ""); }, 600);
+  }
   function openAbout() {
     var d = $("#about");
     if (d.showModal) { try { d.showModal(); return; } catch (e) {} }
@@ -2271,6 +2290,7 @@
     }
     renderThemeBtn();
     $("#aboutBtn").addEventListener("click", openAbout);
+    initWrap();
     $("#aboutClose").addEventListener("click", function () { var d = $("#about"); if (d.close) d.close(); else d.removeAttribute("open"); });
     $("#about").addEventListener("click", function (e) { if (e.target === this && this.close) this.close(); });
 

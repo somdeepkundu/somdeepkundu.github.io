@@ -110,11 +110,16 @@
       return { onAdd: function () { return box; }, onRemove: function () { box.remove(); } };
     }
 
+    var sent = {};
+    function setIf(id, data) {
+      var src = map.getSource(id), key = JSON.stringify(data);
+      if (!src || sent[id] === key) return;
+      sent[id] = key; src.setData(data);
+    }
     function update() {
-      if (!ready) return;
-      map.getSource("venues").setData(venueData());
-      map.getSource("route").setData(routeData());
-      if (map.getSource("crowd")) map.getSource("crowd").setData(crowdData());
+      if (!ready || map.getContainer().classList.contains("off")) return; // hidden: set3d calls update() again when shown
+      // only send data the map does not already have (each setData re-tiles the layer in a worker)
+      setIf("venues", venueData()); setIf("route", routeData()); setIf("crowd", crowdData());
       // a small "Crowded" tag above each busy venue near the route (HTML, so it sits above the buildings)
       var cr = api.crowd ? api.crowd() : null, want = {};
       (cr ? cr.venues : []).forEach(function (v) {
@@ -164,7 +169,10 @@
           terrain: { source: "dem", exaggeration: 1.4 },
           layers: [
             { id: "bg", type: "background", paint: { "background-color": P.bg } },
-          ].concat(P.paper ? (window.MI_PAPER_LAYERS || []).filter(function (l) { return l.id !== "background"; }) : []).concat([
+          ].concat((window.MI_PAPER_LAYERS || []).filter(function (l) { return l.id !== "background"; }).map(function (l) {
+            // paper layers are always in the style and only shown in the light theme, so switching theme is a visibility flip, not a style reload
+            return Object.assign({}, l, { layout: Object.assign({}, l.layout, { visibility: P.paper ? "visible" : "none" }) });
+          })).concat([
             { id: "campus", type: "fill", source: "campus", paint: { "fill-color": P.campus, "fill-opacity": P.campusOp } },
             { id: "hs", type: "hillshade", source: "hs", paint: { "hillshade-exaggeration": P.hsEx, "hillshade-shadow-color": P.hsShadow, "hillshade-highlight-color": P.hsLight, "hillshade-accent-color": P.hsAccent } },
             { id: "grounds", type: "fill", source: "grounds", paint: { "fill-color": P.grounds, "fill-opacity": P.groundsOp } },
@@ -182,6 +190,8 @@
           ])
         };
     }
+    // phones with few cores or little memory draw fewer pixels
+    var weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || !!(navigator.connection && navigator.connection.saveData);
     function open(container) {
       maplibregl.setWorkerUrl(api.base + "vendor/maplibre/maplibre-gl-csp-worker.js");
       if (window.pmtiles && !window.__miPm) { window.__miPm = true; maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); }
@@ -190,7 +200,7 @@
       map = new maplibregl.Map({
         container: container, center: focus ? ll(focus) : [72.9133, 19.1330], zoom: focus ? 16.6 : 15.4, pitch: 58, bearing: -20,
         maxPitch: 72, minZoom: 14, maxZoom: 19.5, maxBounds: [[72.892, 19.112], [72.934, 19.152]],
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: { compact: true },
+        pixelRatio: Math.min(window.devicePixelRatio || 1, weak ? 1.5 : 2), fadeDuration: weak ? 0 : 300, attributionControl: { compact: true },
         style: styleFor(theme)
       });
       if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() });
@@ -230,7 +240,8 @@
     function fly(p) { if (map && p) map.easeTo({ center: ll(p), zoom: Math.max(map.getZoom(), 16.6), duration: 700 }); }
     // keep the scale bar above the phone's bottom sheet
     function liftBottom() { var el = map && map.getContainer().querySelector(".maplibregl-ctrl-bottom-left"); if (el) el.style.bottom = (api.inset ? api.inset() : 0) + "px"; }
-    function resize() { if (map) { map.resize(); if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() }); liftBottom(); } }
+    var lastSize = "";
+    function resize() { if (map) { var c = map.getContainer(), sz = c.clientWidth + "x" + c.clientHeight; if (sz !== lastSize) { lastSize = sz; map.resize(); } if (api.inset) map.setPadding({ top: 0, left: 0, right: 0, bottom: api.inset() }); liftBottom(); } }
     /* Walk the route in 3D: the camera starts behind the walker at the start, faces along each
        stretch of path and glides to the destination, then tilts back. Any touch stops it. */
     var walking = null;
@@ -277,8 +288,15 @@
       if (!map || t === theme) return;
       theme = t;
       map.getContainer().classList.toggle("light", t === "light");
-      map.setStyle(styleFor(t));
-      map.once("styledata", function () { update(); });
+      if (!ready) { sent = {}; map.setStyle(styleFor(t)); return; }
+      // Same sources and layers in both themes: change only colours and which layers show.
+      // A full setStyle re-parsed every tile and froze slower phones for a second or more.
+      styleFor(t).layers.forEach(function (l) {
+        if (!map.getLayer(l.id)) return;
+        Object.keys(l.paint || {}).forEach(function (k) { map.setPaintProperty(l.id, k, l.paint[k]); });
+        var vis = (l.layout && l.layout.visibility) || "visible";
+        if (map.getLayoutProperty(l.id, "visibility") !== vis) map.setLayoutProperty(l.id, "visibility", vis);
+      });
     }
     return { open: open, update: update, fly: fly, resize: resize, walk: walk, view: view, setView: setView, setTheme: setTheme };
   };
